@@ -1,51 +1,35 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
+import { ArrowRight } from '@lucide/vue';
 
 interface Props {
-    eyebrow: string;
     title: string;
     description?: string;
     linkLabel?: string;
     linkHref?: string;
-    centered?: boolean;
-    inverted?: boolean;
 }
 
 withDefaults(defineProps<Props>(), {
     description: undefined,
     linkLabel: undefined,
     linkHref: undefined,
-    centered: false,
-    inverted: false,
 });
 </script>
 
 <template>
-    <div :class="centered ? 'items-center text-center' : 'md:flex-row md:items-end md:justify-between'" class="flex flex-col gap-6">
-        <div :class="centered ? 'items-center' : ''" class="flex max-w-2xl flex-col gap-4">
-            <p :class="inverted ? 'text-white/60' : 'text-primary'" class="text-xs font-semibold tracking-[0.2em] uppercase">
-                {{ eyebrow }}
-            </p>
-            <h2
-                :class="inverted ? 'text-white' : 'text-gray-900'"
-                class="text-3xl leading-[1.1] font-bold tracking-tight text-balance md:text-4xl lg:text-[44px]"
-            >
-                {{ title }}
-            </h2>
-            <p v-if="description" :class="inverted ? 'text-white/70' : 'text-gray-600'" class="text-base leading-relaxed text-pretty lg:text-lg">
-                {{ description }}
-            </p>
+    <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl">
+            <h2 class="heading">{{ title }}</h2>
+            <p v-if="description" class="mt-4 text-lg leading-relaxed text-pretty text-soft">{{ description }}</p>
         </div>
 
         <Link
-            v-if="linkLabel && linkHref && !centered"
+            v-if="linkLabel && linkHref"
             :href="linkHref"
-            class="group hidden shrink-0 items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-dark md:inline-flex"
+            class="group hidden shrink-0 items-center gap-2 pb-1 text-[15px] font-medium text-leaf transition-colors hover:text-primary md:inline-flex"
         >
             {{ linkLabel }}
-            <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6" />
-            </svg>
+            <ArrowRight class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
         </Link>
     </div>
 </template>

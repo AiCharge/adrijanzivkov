@@ -15,14 +15,14 @@ defineOptions({
 
     <PageHero title="Услови на користење" description="Последно ажурирање: март 2026" />
 
-    <AppSection>
+    <AppSection class="pt-10! md:pt-14!">
         <AppContainer>
-            <div v-reveal class="mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-6 sm:p-10 md:p-14">
+            <div v-reveal class="max-w-3xl">
                 <div
-                    class="flex flex-col divide-y divide-gray-100 leading-relaxed text-gray-700 [&_section]:py-8 [&_section:first-child]:pt-0 [&_section:last-child]:pb-0"
+                    class="flex flex-col divide-y divide-ink/10 leading-relaxed text-soft [&_section]:py-8 [&_section:first-child]:pt-0 [&_section:last-child]:pb-0"
                 >
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">1. Општи одредби</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">1. Општи одредби</h2>
                         <p class="leading-relaxed">
                             Добредојдовте на веб-страницата <strong>adrijanzivkov.org</strong> (во натамошниот текст: „Страницата"). Со пристапувањето
                             и користењето на оваа Страница, вие се согласувате со овие Услови на користење. Ве молиме прочитајте ги внимателно пред да
@@ -31,7 +31,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">2. Цел на Страницата</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">2. Цел на Страницата</h2>
                         <p class="leading-relaxed">
                             Страницата служи како платформа преку која Фондацијата ги презентира своите активности, споделува приказни на луѓе кои се
                             соочуваат со тешкотии и овозможува видливост за лицата кои имаат потреба од помош. Целта на Фондацијата е да инспирира
@@ -45,7 +45,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">3. Автентичност на приказните</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">3. Автентичност на приказните</h2>
                         <p class="leading-relaxed">
                             Фондацијата вложува напори за проверка на идентитетот и ситуацијата на лицата чии приказни се објавуваат на Страницата.
                             Сепак,
@@ -61,7 +61,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">4. Донации</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">4. Донации</h2>
                         <p class="leading-relaxed">
                             Фондацијата <strong>не собира, не прима, не обработува и не посредува со парични средства</strong> во никаква форма.
                             Улогата на Фондацијата е исклучиво да ги презентира потребите на лицата кои бараат помош, со цел да им овозможи видливост
@@ -84,7 +84,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">5. Интелектуална сопственост</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">5. Интелектуална сопственост</h2>
                         <p class="leading-relaxed">
                             Сите содржини на Страницата, вклучувајќи текст, фотографии, логоа, графики и дизајн, се сопственост на Фондацијата или се
                             користат со дозвола на нивните сопственици. Забранета е нивна употреба, репродукција, дистрибуција или модификација без
@@ -93,7 +93,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">6. Ограничување на одговорноста</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">6. Ограничување на одговорноста</h2>
                         <p class="leading-relaxed">
                             Страницата се обезбедува „таква каква што е", без гаранции за непрекинат пристап или отсуство на грешки. Фондацијата не
                             сноси одговорност за:
@@ -107,7 +107,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">7. Однесување на корисниците</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">7. Однесување на корисниците</h2>
                         <p class="leading-relaxed">Со користењето на Страницата, корисниците се обврзуваат дека нема да:</p>
                         <ul class="mt-3 list-disc space-y-2 pl-6 leading-relaxed marker:text-primary">
                             <li>шират лажни, навредливи или злонамерни информации;</li>
@@ -118,7 +118,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">8. Измени на условите</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">8. Измени на условите</h2>
                         <p class="leading-relaxed">
                             Фондацијата го задржува правото да ги измени овие Услови на користење во секое време. Измените стапуваат на сила со
                             нивното објавување на Страницата. Продолженото користење на Страницата по објавувањето на измените се смета за прифаќање
@@ -127,7 +127,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">9. Применливо право</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">9. Применливо право</h2>
                         <p class="leading-relaxed">
                             Овие Услови на користење се уредуваат и толкуваат во согласност со законодавството на Република Северна Македонија. За
                             сите спорови кои произлегуваат од или се поврзани со употребата на Страницата, надлежен е судот во Скопје.
@@ -135,7 +135,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">10. Контакт</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">10. Контакт</h2>
                         <p class="leading-relaxed">
                             За прашања поврзани со овие Услови на користење, можете да не контактирате на:
                             <a

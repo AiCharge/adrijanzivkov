@@ -23,7 +23,7 @@ const form = useForm({
 });
 
 const inputClass =
-    'w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-base text-gray-900 transition-colors duration-200 outline-none placeholder:text-gray-400 focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm';
+    'w-full rounded-xl bg-white px-4 py-3 text-base text-ink ring-1 ring-ink/15 transition outline-none placeholder:text-faint hover:ring-ink/30 focus:ring-2 focus:ring-[#1f9d5b]';
 
 function submit(): void {
     form.post(store.url(), {
@@ -36,15 +36,14 @@ function submit(): void {
     <Head title="Сподели ја својата приказна" />
 
     <PageHero
-        eyebrow="Твојата приказна"
         title="Сподели ја својата приказна"
         description="Доколку поминуваш низ тешкотии и имаш потреба од помош, сакаме да слушнеме за тебе. Пополни ја формата подолу и ние ќе се обидеме да стапиме во контакт со тебе."
     />
 
-    <AppSection>
+    <AppSection class="pt-10! md:pt-14!">
         <AppContainer>
-            <div class="mx-auto max-w-2xl">
-                <div v-reveal class="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 md:p-10">
+            <div class="max-w-2xl">
+                <div v-reveal>
                     <!-- Success message -->
                     <Transition
                         enter-active-class="transition duration-500 ease-(--ease-soft)"
@@ -62,45 +61,39 @@ function submit(): void {
                     <!-- Form -->
                     <form @submit.prevent="submit" class="flex flex-col gap-6">
                         <div class="flex flex-col gap-1.5">
-                            <label for="name" class="text-sm font-semibold text-gray-900">Име и презиме <span class="text-red-500">*</span></label>
+                            <label for="name" class="text-sm font-medium text-[#3f5348]">Име и презиме <span class="text-leaf">*</span></label>
                             <input
                                 id="name"
                                 v-model="form.name"
                                 type="text"
                                 placeholder="Вашето име и презиме"
-                                :class="[inputClass, form.errors.name ? 'border-red-400 focus:border-red-400 focus:ring-red-100' : '']"
+                                :class="[inputClass, form.errors.name ? 'ring-[#d6453a]' : '']"
                             />
-                            <p v-if="form.errors.name" class="text-sm text-red-500">{{ form.errors.name }}</p>
+                            <p v-if="form.errors.name" class="text-sm text-[#c2372c]">{{ form.errors.name }}</p>
                         </div>
 
                         <div class="flex flex-col gap-1.5">
-                            <label for="phone" class="text-sm font-semibold text-gray-900">Телефонски број <span class="text-red-500">*</span></label>
+                            <label for="phone" class="text-sm font-medium text-[#3f5348]">Телефонски број <span class="text-leaf">*</span></label>
                             <input
                                 id="phone"
                                 v-model="form.phone"
                                 type="tel"
                                 placeholder="+389 70 000 000"
-                                :class="[inputClass, form.errors.phone ? 'border-red-400 focus:border-red-400 focus:ring-red-100' : '']"
+                                :class="[inputClass, form.errors.phone ? 'ring-[#d6453a]' : '']"
                             />
-                            <p v-if="form.errors.phone" class="text-sm text-red-500">{{ form.errors.phone }}</p>
+                            <p v-if="form.errors.phone" class="text-sm text-[#c2372c]">{{ form.errors.phone }}</p>
                         </div>
 
                         <div class="flex flex-col gap-1.5">
-                            <label for="message" class="text-sm font-semibold text-gray-900"
-                                >Твојата приказна <span class="text-red-500">*</span></label
-                            >
+                            <label for="message" class="text-sm font-medium text-[#3f5348]">Твојата приказна <span class="text-leaf">*</span></label>
                             <textarea
                                 id="message"
                                 v-model="form.message"
                                 rows="7"
                                 placeholder="Раскажи ни ја твојата ситуација и каква помош ти е потребна..."
-                                :class="[
-                                    inputClass,
-                                    'resize-none',
-                                    form.errors.message ? 'border-red-400 focus:border-red-400 focus:ring-red-100' : '',
-                                ]"
+                                :class="[inputClass, 'resize-none', form.errors.message ? 'ring-[#d6453a]' : '']"
                             ></textarea>
-                            <p v-if="form.errors.message" class="text-sm text-red-500">{{ form.errors.message }}</p>
+                            <p v-if="form.errors.message" class="text-sm text-[#c2372c]">{{ form.errors.message }}</p>
                         </div>
 
                         <!-- Legal agreement -->
@@ -112,7 +105,7 @@ function submit(): void {
                                     class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-gray-300 text-primary focus:ring-primary/30"
                                     :class="{ 'border-red-400': form.errors.agreed }"
                                 />
-                                <span class="text-sm leading-relaxed text-gray-600">
+                                <span class="text-sm leading-relaxed text-soft">
                                     Се согласувам со
                                     <Link
                                         :href="terms.url()"
@@ -130,13 +123,13 @@ function submit(): void {
                                     на Фондацијата „Адријан Живков".
                                 </span>
                             </label>
-                            <p v-if="form.errors.agreed" class="text-sm text-red-500">{{ form.errors.agreed }}</p>
+                            <p v-if="form.errors.agreed" class="text-sm text-[#c2372c]">{{ form.errors.agreed }}</p>
                         </div>
 
                         <button
                             type="submit"
                             :disabled="form.processing"
-                            class="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                            class="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-[15px] font-medium text-white transition hover:bg-primary-hover active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                         >
                             <svg v-if="form.processing" class="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />

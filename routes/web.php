@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\CompetitionApplicationController;
 use App\Http\Controllers\DonationNeedController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegalController;
@@ -21,3 +22,9 @@ Route::resource('story-submissions', StorySubmissionController::class)->only(['c
 Route::middleware('throttle:4,1')->group(function () {
     Route::resource('story-submissions', StorySubmissionController::class)->only(['store']);
 });
+
+// The address is printed on the flyer's QR code. Schools share one connection, so the limit leaves room for a whole class.
+Route::get('/natprevar', [CompetitionApplicationController::class, 'create'])->name('competition-applications.create');
+Route::post('/natprevar', [CompetitionApplicationController::class, 'store'])
+    ->middleware('throttle:20,1')
+    ->name('competition-applications.store');

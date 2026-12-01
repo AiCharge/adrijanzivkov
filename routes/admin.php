@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthenticatedSessionController;
+use App\Http\Controllers\Admin\CompetitionApplicationController;
 use App\Http\Controllers\Admin\DonationNeedArchiveController;
 use App\Http\Controllers\Admin\DonationNeedController;
 use App\Http\Controllers\Admin\NewsController;
@@ -34,6 +35,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('news', NewsController::class)->except(['show', 'destroy']);
 
         Route::resource('story-submissions', StorySubmissionController::class)->only(['index', 'edit', 'update']);
+
+        Route::resource('competition-applications', CompetitionApplicationController::class)->only(['index', 'edit', 'update']);
 
         Route::post('rich-content-attachments', [RichContentAttachmentController::class, 'store'])
             ->name('rich-content-attachments.store');

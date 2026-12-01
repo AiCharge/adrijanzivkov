@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
-@import './fonts.css';
+@import '@fontsource-variable/inter/opsz.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -11,11 +11,18 @@
     --color-primary-hover: #065c33;
     --color-primary-muted: #0e5b36;
     --color-primary-light: #e8f5ee;
-    --font-sans: 'Montserrat', sans-serif;
+    --color-ink: #0a1f14;
+    --color-soft: #4c6156;
+    --color-faint: #93a39a;
+    --color-mist: #f4f8f5;
+    --color-leaf: #148c4e;
+    --color-mint: #8ff0b0;
+    --font-sans: 'Inter Variable', sans-serif;
 
     --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
     --animate-rise: rise 0.9s var(--ease-soft) both;
+    --animate-focus-in: focus-in 0.9s var(--ease-soft) both;
     --animate-fade-in: fade-in 1s ease-out both;
     --animate-zoom-out: zoom-out 1.6s var(--ease-soft) both;
 
@@ -27,6 +34,14 @@
         to {
             opacity: 1;
             transform: translateY(0);
+        }
+    }
+
+    @keyframes focus-in {
+        from {
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(10px);
         }
     }
 
@@ -51,20 +66,40 @@
     }
 }
 
+@utility heading-display {
+    font-size: clamp(2.375rem, 5.6vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+}
+
+@utility heading {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
 body {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    color: #161a1d;
+    color: var(--color-ink);
 }
 
 body,
 html {
-    background-color: #f3f3f3;
+    background-color: #fff;
 }
 
 html {
     scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -74,8 +109,8 @@ html {
 }
 
 ::selection {
-    background-color: #054a29;
-    color: #fff;
+    background-color: #8ff0b0;
+    color: #04321d;
 }
 
 .reveal {
@@ -94,6 +129,7 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
     .animate-rise,
+    .animate-focus-in,
     .animate-fade-in,
     .animate-zoom-out {
         animation: none;
@@ -102,12 +138,12 @@ html {
 
 @layer components {
     .prose-content {
-        color: #374151;
+        color: #3f5348;
     }
 
     .prose-content p {
         margin-bottom: 1.5rem;
-        line-height: 1.85;
+        line-height: 1.75;
         font-size: 1.0625rem;
     }
 
@@ -122,7 +158,7 @@ html {
         margin-top: 2.5rem;
         margin-bottom: 1rem;
         font-weight: 700;
-        color: #111827;
+        color: #0a1f14;
         line-height: 1.3;
         letter-spacing: -0.02em;
     }
@@ -168,7 +204,7 @@ html {
 
     .prose-content strong {
         font-weight: 600;
-        color: #111827;
+        color: #0a1f14;
     }
 
     .prose-content a {

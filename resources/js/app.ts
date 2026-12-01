@@ -25,3 +25,8 @@ createInertiaApp({
         color: '#4B5563',
     },
 });
+
+// Installable as an app. Only in a real build, so the dev server is never cached.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+}

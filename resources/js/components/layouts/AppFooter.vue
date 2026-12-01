@@ -23,53 +23,30 @@ const legalLinks = [
 </script>
 
 <template>
-    <footer class="mt-10 border-t border-gray-200 bg-white md:mt-16">
-        <AppContainer class="pt-14 pb-8 md:pt-16">
-            <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
-                <div class="flex flex-col gap-5 md:col-span-6">
-                    <Link :href="HomeController.url()" class="w-fit">
-                        <LogoDark />
-                    </Link>
-                    <p class="max-w-xs text-sm leading-relaxed text-gray-600">
-                        Фондација посветена на помош, надеж и инспирација за луѓе кои имаат потреба.
-                    </p>
-                </div>
-
-                <div class="flex flex-col gap-4 md:col-span-3">
-                    <p class="text-xs font-semibold tracking-[0.2em] text-gray-400 uppercase">Навигација</p>
-                    <nav class="flex flex-col gap-3">
-                        <Link
-                            v-for="link in navigationLinks"
-                            :key="link.label"
-                            :href="link.href"
-                            class="w-fit text-sm text-gray-600 transition-colors hover:text-primary"
-                        >
-                            {{ link.label }}
-                        </Link>
-                        <Link :href="storyCreate.url()" class="w-fit text-sm font-semibold text-primary transition-colors hover:text-primary-dark">
-                            Побарај помош
-                        </Link>
-                    </nav>
-                </div>
-
-                <div class="flex flex-col gap-4 md:col-span-3">
-                    <p class="text-xs font-semibold tracking-[0.2em] text-gray-400 uppercase">Правни информации</p>
-                    <nav class="flex flex-col gap-3">
-                        <Link
-                            v-for="link in legalLinks"
-                            :key="link.label"
-                            :href="link.href"
-                            class="w-fit text-sm text-gray-600 transition-colors hover:text-primary"
-                        >
-                            {{ link.label }}
-                        </Link>
-                    </nav>
-                </div>
+    <footer class="mt-20 border-t border-ink/10 lg:mt-28">
+        <AppContainer class="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto] lg:gap-24">
+            <div class="sm:col-span-2 lg:col-span-1">
+                <Link :href="HomeController.url()" class="block w-fit" aria-label="Почетна">
+                    <LogoDark class="h-9 w-auto" />
+                </Link>
+                <p class="mt-5 max-w-xs leading-relaxed text-soft">Фондација посветена на помош, надеж и инспирација за луѓе кои имаат потреба.</p>
             </div>
 
-            <div class="mt-12 border-t border-gray-200 pt-6 text-xs text-gray-400">
-                &copy; {{ new Date().getFullYear() }} Фондација „Адријан Живков". Сите права задржани.
-            </div>
+            <nav class="flex flex-col gap-3 text-[15px]" aria-label="Навигација">
+                <Link v-for="link in navigationLinks" :key="link.label" :href="link.href" class="w-fit text-soft transition-colors hover:text-ink">
+                    {{ link.label }}
+                </Link>
+                <Link :href="storyCreate.url()" class="w-fit font-medium text-leaf transition-colors hover:text-primary">Побарај помош</Link>
+            </nav>
+
+            <nav class="flex flex-col gap-3 text-[15px]" aria-label="Правни информации">
+                <Link v-for="link in legalLinks" :key="link.label" :href="link.href" class="w-fit text-soft transition-colors hover:text-ink">
+                    {{ link.label }}
+                </Link>
+            </nav>
+        </AppContainer>
+        <AppContainer class="pb-8 text-sm text-soft">
+            &copy; {{ new Date().getFullYear() }} Фондација „Адријан Живков". Сите права задржани.
         </AppContainer>
     </footer>
 </template>

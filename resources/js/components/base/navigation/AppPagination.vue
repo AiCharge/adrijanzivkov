@@ -21,17 +21,11 @@ defineProps<Props>();
                 <Link
                     v-if="link.url"
                     :href="link.url"
-                    :class="
-                        link.active
-                            ? 'border-primary bg-primary text-white'
-                            : 'border-gray-200 bg-white text-gray-700 hover:border-primary hover:text-primary'
-                    "
-                    class="min-w-10 rounded-full border px-4 py-2 text-center text-sm font-semibold transition-colors duration-200"
+                    :class="link.active ? 'bg-primary text-white ring-primary' : 'text-ink ring-ink/10 hover:ring-ink/30'"
+                    class="min-w-10 rounded-xl px-4 py-2 text-center text-sm font-medium ring-1 transition duration-200"
                     ><span v-html="link.label"></span
                 ></Link>
-                <span
-                    v-else
-                    class="min-w-10 cursor-not-allowed rounded-full border border-gray-100 px-4 py-2 text-center text-sm font-semibold text-gray-300"
+                <span v-else class="min-w-10 cursor-not-allowed rounded-xl px-4 py-2 text-center text-sm font-medium text-faint"
                     ><span v-html="link.label"></span
                 ></span>
             </template>

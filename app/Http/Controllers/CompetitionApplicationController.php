@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StoreCompetitionApplicationRequest;
+use App\Models\CompetitionApplication;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class CompetitionApplicationController extends Controller
+{
+    public function create(): Response
+    {
+        return Inertia::render('Competition', [
+            'isOpen' => CompetitionApplication::isOpen(),
+            'closesAt' => CompetitionApplication::closesAt()->toIso8601String(),
+            'minMembers' => config('competition.min_members'),
+            'maxMembers' => config('competition.max_members'),
+        ])->withViewData([
+            'meta' => [
+                'title' => 'Натпревар за идеи на млади',
+                'description' => 'Имаш идеја, ама не знаеш од каде да почнеш? Почни тука. 1.000 евра награди, ментори и бесплатно учество, 22 декември во Кочани.',
+                'image' => url('/images/meta/natprevar.jpg'),
+            ],
+        ]);
+    }
+
+    public function store(StoreCompetitionApplicationRequest $request): RedirectResponse
+    {
+        CompetitionApplication::create($request->safe()->except(['parental_consent', 'agreed']));
+
+        return redirect()->route('competition-applications.create')
+            ->with('success', 'Пријавата е примена.');
+    }
+}

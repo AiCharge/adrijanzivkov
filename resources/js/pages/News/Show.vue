@@ -25,7 +25,7 @@ defineOptions({
             <div class="mx-auto max-w-3xl">
                 <Link
                     :href="newsIndex.url()"
-                    class="group inline-flex animate-rise items-center gap-2 text-sm font-semibold text-gray-600 transition-colors hover:text-primary"
+                    class="group inline-flex animate-rise items-center gap-2 text-[15px] text-soft transition-colors hover:text-ink"
                 >
                     <svg
                         class="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1"
@@ -38,22 +38,17 @@ defineOptions({
                     Назад кон новости
                 </Link>
 
-                <header class="mt-10 flex flex-col gap-5">
-                    <time
-                        :datetime="news.created_at"
-                        class="animate-rise text-xs font-semibold tracking-[0.2em] text-primary uppercase [animation-delay:80ms]"
-                    >
+                <header class="mt-10 flex flex-col gap-3">
+                    <time :datetime="news.created_at" class="animate-rise text-soft [animation-delay:80ms]">
                         {{ dayjs(news.created_at).format('D MMMM YYYY') }}
                     </time>
-                    <h1
-                        class="animate-rise text-3xl leading-[1.1] font-bold tracking-tight text-balance text-gray-900 [animation-delay:160ms] md:text-5xl"
-                    >
+                    <h1 class="animate-rise heading-display [animation-delay:160ms]">
                         {{ news.title }}
                     </h1>
                 </header>
             </div>
 
-            <div class="mx-auto mt-10 max-w-5xl animate-rise overflow-hidden rounded-2xl bg-gray-100 [animation-delay:240ms] md:mt-12">
+            <div class="mx-auto mt-10 max-w-5xl animate-rise overflow-hidden rounded-3xl bg-mist [animation-delay:240ms] md:mt-12">
                 <img :src="news.main_image_url ?? undefined" :alt="news.title" class="aspect-video w-full animate-zoom-out object-cover" />
             </div>
 

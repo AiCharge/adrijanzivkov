@@ -1,0 +1,111 @@
+<script setup lang="ts">
+import { edit, index } from '@/actions/App/Http/Controllers/Admin/CompetitionApplicationController';
+import PageHeader from '@/components/admin/PageHeader.vue';
+import Pagination from '@/components/admin/Pagination.vue';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useAdminFilters } from '@/composables/useAdminFilters';
+import type { PaginatedInterface } from '@/interfaces/paginated-interface';
+import type { CompetitionApplicationInterface, CompetitionApplicationStatusOptionInterface } from '@/interfaces/competition-application-interface';
+import { formatDateTime } from '@/lib/formatters';
+import { Link, router } from '@inertiajs/vue3';
+import { Inbox, Search } from '@lucide/vue';
+
+const props = defineProps<{
+    competitionApplications: PaginatedInterface<CompetitionApplicationInterface>;
+    statuses: CompetitionApplicationStatusOptionInterface[];
+    counts: Record<string, number>;
+    filters: { search: string; status: string };
+}>();
+
+const filters = useAdminFilters(index().url, { ...props.filters });
+
+function statusOption(value: string): CompetitionApplicationStatusOptionInterface | undefined {
+    return props.statuses.find((status) => status.value === value);
+}
+</script>
+
+<template>
+    <div class="space-y-6">
+        <PageHeader title="Пријави за натпревар" description="Тимовите пријавени за Натпреварот за идеи на млади." />
+
+        <Card class="gap-0 py-0">
+            <CardContent class="flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center">
+                <Tabs :model-value="filters.status || 'all'" @update:model-value="(value) => (filters.status = value === 'all' ? '' : String(value))">
+                    <TabsList class="h-auto max-w-full flex-wrap justify-start">
+                        <TabsTrigger value="all">
+                            Сите
+                            <Badge variant="neutral">{{ counts.all ?? 0 }}</Badge>
+                        </TabsTrigger>
+                        <TabsTrigger v-for="status in statuses" :key="status.value" :value="status.value">
+                            {{ status.label }}
+                            <Badge variant="neutral">{{ counts[status.value] ?? 0 }}</Badge>
+                        </TabsTrigger>
+                    </TabsList>
+                </Tabs>
+
+                <div class="relative sm:w-72 lg:ml-auto">
+                    <Search class="text-muted-foreground absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
+                    <Input v-model="filters.search" type="search" placeholder="Тим" class="pl-8" aria-label="Пребарај" />
+                </div>
+            </CardContent>
+
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead class="pl-4">Тим</TableHead>
+                        <TableHead>Членови</TableHead>
+                        <TableHead>Телефон</TableHead>
+                        <TableHead>Идеја</TableHead>
+                        <TableHead>Статус</TableHead>
+                        <TableHead class="pr-4">Примено</TableHead>
+                    </TableRow>
+                </TableHeader>
+
+                <TableBody>
+                    <TableRow
+                        v-for="application in competitionApplications.data"
+                        :key="application.id"
+                        class="cursor-pointer"
+                        @click="router.visit(edit(application.id).url)"
+                    >
+                        <TableCell class="pl-4">
+                            <Link :href="edit(application.id).url" class="font-medium whitespace-nowrap hover:underline" @click.stop>{{
+                                application.team_name
+                            }}</Link>
+                        </TableCell>
+                        <TableCell class="tabular-nums">{{ application.members.length }}</TableCell>
+                        <TableCell class="whitespace-nowrap tabular-nums">{{ application.phone }}</TableCell>
+                        <TableCell class="text-muted-foreground max-w-md">
+                            <p class="truncate" :title="application.idea">{{ application.idea }}</p>
+                        </TableCell>
+                        <TableCell>
+                            <Badge :variant="statusOption(application.status)?.color ?? 'neutral'">{{
+                                statusOption(application.status)?.label ?? application.status
+                            }}</Badge>
+                        </TableCell>
+                        <TableCell class="text-muted-foreground pr-4 whitespace-nowrap tabular-nums">{{
+                            formatDateTime(application.created_at)
+                        }}</TableCell>
+                    </TableRow>
+
+                    <TableRow v-if="competitionApplications.data.length === 0">
+                        <TableCell colspan="6" class="h-40 text-center">
+                            <div class="text-muted-foreground flex flex-col items-center gap-2">
+                                <Inbox class="size-6" />
+                                Нема пријави за овие филтри.
+                            </div>
+                        </TableCell>
+                    </TableRow>
+                </TableBody>
+            </Table>
+
+            <CardContent class="border-t p-4">
+                <Pagination :paginator="competitionApplications" />
+            </CardContent>
+        </Card>
+    </div>
+</template>

@@ -9,7 +9,7 @@ withDefaults(defineProps<Props>(), {
 </script>
 
 <template>
-    <section :id="id" class="py-10 md:py-20">
+    <section :id="id" class="py-16 md:py-24 lg:py-32">
         <slot />
     </section>
 </template>

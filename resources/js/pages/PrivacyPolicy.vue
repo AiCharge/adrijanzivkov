@@ -15,14 +15,14 @@ defineOptions({
 
     <PageHero title="Политика за приватност" description="Последно ажурирање: март 2026" />
 
-    <AppSection>
+    <AppSection class="pt-10! md:pt-14!">
         <AppContainer>
-            <div v-reveal class="mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-6 sm:p-10 md:p-14">
+            <div v-reveal class="max-w-3xl">
                 <div
-                    class="flex flex-col divide-y divide-gray-100 leading-relaxed text-gray-700 [&_section]:py-8 [&_section:first-child]:pt-0 [&_section:last-child]:pb-0"
+                    class="flex flex-col divide-y divide-ink/10 leading-relaxed text-soft [&_section]:py-8 [&_section:first-child]:pt-0 [&_section:last-child]:pb-0"
                 >
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">1. Вовед</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">1. Вовед</h2>
                         <p class="leading-relaxed">
                             Фондацијата „Адријан Живков" (во натамошниот текст: „Фондацијата", „ние", „нас") ја почитува приватноста на сите
                             посетители на оваа веб-страница (во натамошниот текст: „Страницата"). Оваа Политика за приватност ја објаснува нашата
@@ -31,7 +31,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">2. Податоци кои ги собираме</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">2. Податоци кои ги собираме</h2>
                         <p class="leading-relaxed">
                             Фондацијата не собира лични податоци на посетителите автоматски. Не постои регистрација, најава или следење на
                             корисниците.
@@ -49,7 +49,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">3. Колачиња (Cookies)</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">3. Колачиња (Cookies)</h2>
                         <p class="leading-relaxed">
                             Страницата може да користи технички неопходни колачиња исклучиво за обезбедување на основното функционирање. Не користиме
                             колачиња за следење, аналитика или маркетинг. Никакви лични податоци не се собираат преку колачиња.
@@ -57,7 +57,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">4. Донации</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">4. Донации</h2>
                         <p class="leading-relaxed">
                             Фондацијата не учествува во финансиски трансакции. Донациите се вршат директно меѓу донаторот и лицето во потреба, без
                             никакво посредување од страна на Фондацијата. Со тоа, Фондацијата не собира никакви финансиски ни платежни податоци.
@@ -70,7 +70,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">5. Надворешни врски</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">5. Надворешни врски</h2>
                         <p class="leading-relaxed">
                             Страницата може да содржи врски до надворешни веб-страници (на пример профили на социјални мрежи). Фондацијата не сноси
                             одговорност за политиките за приватност на тие страници и ве поттикнуваме сами да се запознаете со нив.
@@ -78,7 +78,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">6. Измени на Политиката</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">6. Измени на Политиката</h2>
                         <p class="leading-relaxed">
                             Оваа Политика за приватност може да се ажурира периодично. Датумот на последното ажурирање е наведен на почетокот на
                             документот. Препорачуваме периодично да ја прегледувате.
@@ -86,7 +86,7 @@ defineOptions({
                     </section>
 
                     <section>
-                        <h2 class="mb-4 text-xl font-bold tracking-tight text-gray-900 md:text-2xl">7. Контакт</h2>
+                        <h2 class="mb-4 text-xl font-semibold tracking-[-0.025em] text-ink md:text-2xl">7. Контакт</h2>
                         <p class="leading-relaxed">За прашања поврзани со оваа Политика за приватност, контактирајте не на:</p>
                         <p class="mt-3 leading-relaxed">
                             <strong>Фондација „Адријан Живков"</strong><br />

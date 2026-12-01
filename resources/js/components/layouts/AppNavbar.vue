@@ -6,20 +6,10 @@ import { index as newsIndex } from '@/actions/App/Http/Controllers/NewsControlle
 import { create as storyCreate } from '@/actions/App/Http/Controllers/StorySubmissionController';
 import AppContainer from '@/components/base/containers/AppContainer.vue';
 import LogoDark from '@/components/logos/LogoDark.vue';
-import LogoLight from '@/components/logos/LogoLight.vue';
-import { NavbarVariant } from '@/enums/navbar-variant';
 import { Link } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
-
-interface Props {
-    variant?: NavbarVariant;
-}
-
-const props = withDefaults(defineProps<Props>(), {
-    variant: NavbarVariant.Light,
-});
-
-const isLight = computed(() => props.variant === NavbarVariant.Light);
+import { useWindowScroll } from '@vueuse/core';
+import { X } from '@lucide/vue';
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
 const links = [
     { label: 'За фондацијата', href: AboutController.url() },
@@ -30,104 +20,175 @@ const links = [
 ];
 
 const isMenuOpen = ref(false);
+const { y } = useWindowScroll();
+const isRaised = computed(() => y.value > 16);
 
-const toggleMenu = () => {
-    isMenuOpen.value = !isMenuOpen.value;
-};
+/** The drawer follows the finger while it is swiped to the right, and closes once it has moved far enough. */
+const drag = ref(0);
+let startX: number | null = null;
+
+function onTouchStart(event: TouchEvent): void {
+    startX = event.touches[0].clientX;
+}
+
+function onTouchMove(event: TouchEvent): void {
+    if (startX !== null) {
+        drag.value = Math.max(0, event.touches[0].clientX - startX);
+    }
+}
+
+function onTouchEnd(): void {
+    if (drag.value > 80) {
+        isMenuOpen.value = false;
+    }
+
+    startX = null;
+    drag.value = 0;
+}
+
+watch(isMenuOpen, (open) => {
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+
+    if (open) {
+        nextTick(() => document.querySelector<HTMLElement>('#site-menu')?.focus());
+    }
+});
+
+onBeforeUnmount(() => (document.documentElement.style.overflow = ''));
 </script>
 
 <template>
-    <nav :class="isLight ? '' : 'rounded-2xl border border-gray-200 bg-white'" class="relative z-40 py-4">
-        <AppContainer class="flex items-center justify-between gap-6">
-            <Link :href="HomeController.url()" class="shrink-0">
-                <LogoLight v-if="isLight" />
-                <LogoDark v-else />
+    <nav
+        class="sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition duration-300"
+        :class="isRaised ? 'bg-white/85 shadow-[0_1px_0_rgba(10,31,20,.08)] backdrop-blur-lg' : 'bg-white'"
+    >
+        <AppContainer class="flex h-[4.5rem] items-center justify-between gap-6">
+            <Link :href="HomeController.url()" class="shrink-0" aria-label="Почетна" @click="isMenuOpen = false">
+                <LogoDark class="h-9 w-auto" />
             </Link>
 
-            <div class="hidden items-center gap-8 xl:flex">
+            <div class="hidden items-center gap-8 lg:flex">
                 <Link
                     v-for="link in links"
                     :key="link.label"
                     :href="link.href"
-                    :class="isLight ? 'text-white/75 hover:text-white' : 'text-gray-600 hover:text-primary'"
-                    class="text-sm font-medium whitespace-nowrap transition-colors duration-200"
+                    class="text-[15px] whitespace-nowrap text-soft transition-colors duration-200 hover:text-ink"
                 >
                     {{ link.label }}
                 </Link>
             </div>
 
-            <div class="hidden shrink-0 items-center gap-3 xl:flex">
-                <Link
-                    :href="storyCreate.url()"
-                    :class="
-                        isLight
-                            ? 'border-white/30 text-white hover:bg-white/10'
-                            : 'border-gray-300 text-gray-900 hover:border-primary hover:text-primary'
-                    "
-                    class="rounded-full border px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors duration-200"
-                >
+            <div class="hidden shrink-0 items-center gap-5 lg:flex">
+                <Link :href="storyCreate.url()" class="text-[15px] font-medium whitespace-nowrap transition-colors duration-200 hover:text-leaf">
                     Побарај помош
                 </Link>
                 <Link
                     :href="HomeController.url() + '#donations'"
-                    :class="isLight ? 'bg-white text-primary hover:bg-primary-light' : 'bg-primary text-white hover:bg-primary-dark'"
-                    class="rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors duration-200"
+                    class="rounded-xl bg-primary px-4 py-2.5 text-[15px] font-medium whitespace-nowrap text-white transition hover:bg-primary-hover active:scale-[.98]"
                 >
                     Донирај
                 </Link>
             </div>
 
             <button
-                @click="toggleMenu"
-                :class="isLight ? 'border-white/30 text-white hover:bg-white/10' : 'border-gray-200 text-gray-700 hover:bg-gray-100'"
-                class="rounded-full border p-2.5 transition-colors focus:outline-none xl:hidden"
+                type="button"
+                class="-mr-2 grid size-11 cursor-pointer place-items-center lg:hidden"
                 :aria-expanded="isMenuOpen"
-                aria-label="Toggle menu"
+                aria-controls="site-menu"
+                aria-label="Отвори мени"
+                @click="isMenuOpen = true"
             >
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path v-if="!isMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
-                    <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+                <span class="flex w-5 flex-col items-end gap-1.5" aria-hidden="true">
+                    <span class="h-0.5 w-5 rounded-full bg-ink"></span>
+                    <span class="h-0.5 w-3.5 rounded-full bg-ink"></span>
+                </span>
             </button>
+        </AppContainer>
 
-            <transition
-                enter-active-class="transition ease-out duration-200"
-                enter-from-class="opacity-0 -translate-y-1"
-                enter-to-class="opacity-100 translate-y-0"
-                leave-active-class="transition ease-in duration-150"
-                leave-from-class="opacity-100 translate-y-0"
-                leave-to-class="opacity-0 -translate-y-1"
+        <Teleport to="body">
+            <Transition
+                enter-active-class="transition duration-300"
+                enter-from-class="opacity-0"
+                leave-active-class="transition duration-250"
+                leave-to-class="opacity-0"
             >
-                <div v-if="isMenuOpen" class="absolute top-full right-3 left-3 z-50 mt-2 rounded-2xl border border-gray-200 bg-white p-3 xl:hidden">
-                    <div class="flex flex-col">
+                <div
+                    v-if="isMenuOpen"
+                    class="fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px] lg:hidden"
+                    aria-hidden="true"
+                    @click="isMenuOpen = false"
+                ></div>
+            </Transition>
+            <Transition
+                enter-active-class="transition duration-400 ease-(--ease-soft) motion-reduce:transition-none"
+                enter-from-class="translate-x-full"
+                leave-active-class="transition duration-250 ease-in motion-reduce:transition-none"
+                leave-to-class="translate-x-full"
+            >
+                <div
+                    v-if="isMenuOpen"
+                    id="site-menu"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Мени"
+                    tabindex="-1"
+                    class="fixed inset-y-0 right-0 z-50 flex w-[min(22rem,86vw)] touch-pan-y flex-col overflow-y-auto overscroll-contain bg-white px-6 pt-[calc(env(safe-area-inset-top)+1rem)] pb-[calc(env(safe-area-inset-bottom)+1.5rem)] shadow-[-20px_0_60px_-20px_rgba(10,31,20,.35)] outline-none lg:hidden"
+                    :class="{ 'transition-none!': drag > 0 }"
+                    :style="drag > 0 ? { transform: `translateX(${drag}px)` } : undefined"
+                    @keydown.esc="isMenuOpen = false"
+                    @touchstart.passive="onTouchStart"
+                    @touchmove.passive="onTouchMove"
+                    @touchend="onTouchEnd"
+                    @touchcancel="onTouchEnd"
+                >
+                    <div class="flex items-center justify-between">
+                        <LogoDark class="h-8 w-auto" />
+                        <button
+                            type="button"
+                            class="-mr-2 grid size-11 cursor-pointer place-items-center"
+                            aria-label="Затвори мени"
+                            @click="isMenuOpen = false"
+                        >
+                            <X class="size-5" />
+                        </button>
+                    </div>
+
+                    <nav class="mt-8 flex flex-col">
                         <Link
-                            v-for="link in links"
+                            v-for="(link, index) in links"
                             :key="link.label"
                             :href="link.href"
-                            @click="toggleMenu"
-                            class="rounded-xl px-4 py-3 text-base font-medium text-gray-700 transition-colors hover:bg-primary-light hover:text-primary"
+                            class="menu-link border-b border-ink/8 py-4 text-2xl font-medium tracking-[-0.03em]"
+                            :style="{ animationDelay: `${120 + index * 50}ms` }"
+                            @click="isMenuOpen = false"
                         >
                             {{ link.label }}
                         </Link>
-                        <Link
-                            :href="storyCreate.url()"
-                            @click="toggleMenu"
-                            class="rounded-xl px-4 py-3 text-base font-semibold text-primary transition-colors hover:bg-primary-light"
+                    </nav>
+
+                    <div class="mt-auto grid gap-3 pt-8 text-center text-[15px] font-medium">
+                        <Link :href="HomeController.url() + '#donations'" class="rounded-xl bg-primary py-3.5 text-white" @click="isMenuOpen = false"
+                            >Донирај</Link
                         >
-                            Побарај помош
-                        </Link>
-                    </div>
-                    <div class="mt-2 border-t border-gray-100 pt-3">
-                        <Link
-                            :href="HomeController.url() + '#donations'"
-                            @click="toggleMenu"
-                            class="block rounded-full bg-primary px-4 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
-                        >
-                            Донирај
-                        </Link>
+                        <Link :href="storyCreate.url()" class="rounded-xl py-3.5 ring-1 ring-ink/15" @click="isMenuOpen = false">Побарај помош</Link>
                     </div>
                 </div>
-            </transition>
-        </AppContainer>
+            </Transition>
+        </Teleport>
     </nav>
 </template>
+
+<style scoped>
+@media (prefers-reduced-motion: no-preference) {
+    .menu-link {
+        animation: menu-link 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+@keyframes menu-link {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+}
+</style>

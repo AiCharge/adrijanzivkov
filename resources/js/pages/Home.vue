@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import AppFooter from '@/components/layouts/AppFooter.vue';
 import BibleVerseSection from '@/components/pages/home/BibleVerseSection.vue';
 import ContactSection from '@/components/pages/home/ContactSection.vue';
 import DonationNeedsSection from '@/components/pages/home/DonationNeedsSection.vue';
@@ -9,7 +8,12 @@ import OurMissionSection from '@/components/pages/home/OurMissionSection.vue';
 import WhoIsAdrijanSection from '@/components/pages/home/WhoIsAdrijanSection.vue';
 import type { DonationNeedInterface } from '@/interfaces/donation-need-interface';
 import type { NewsInterface } from '@/interfaces/news-interface';
+import DefaultLayout from '@/layouts/DefaultLayout.vue';
 import { Head } from '@inertiajs/vue3';
+
+defineOptions({
+    layout: DefaultLayout,
+});
 
 interface Props {
     latestNews?: NewsInterface[];
@@ -21,7 +25,6 @@ defineProps<Props>();
 
 <template>
     <Head title="Почетна" />
-    <Toaster richColors />
 
     <div>
         <HeroSection />
@@ -31,6 +34,5 @@ defineProps<Props>();
         <OurMissionSection />
         <DonationNeedsSection :donation-needs="donationNeeds" />
         <ContactSection />
-        <AppFooter />
     </div>
 </template>
