@@ -37,7 +37,7 @@ const message = computed(() => {
     return `${name ? `${name}, ${text.charAt(0).toLowerCase()}${text.slice(1)}` : text} ${url}`;
 });
 
-const { copy, copied } = useClipboard({ source: message });
+const { copy, copied } = useClipboard({ source: message, legacy: true });
 
 const links = computed(() => [
     {

@@ -3,6 +3,7 @@ import { store } from '@/actions/App/Http/Controllers/CompetitionApplicationCont
 import { privacy, terms } from '@/actions/App/Http/Controllers/LegalController';
 import IdeaPoster from '@/components/pages/competition/IdeaPoster.vue';
 import { useForm } from '@inertiajs/vue3';
+import { useClipboard } from '@vueuse/core';
 import { computed, nextTick, ref } from 'vue';
 
 const props = defineProps<{ minMembers: number; maxMembers: number }>();
@@ -19,7 +20,6 @@ const fieldSteps: Record<string, number> = { idea: 0, team_name: 1, members: 1, 
 
 const step = ref(0);
 const submitted = ref<{ idea: string; teamName: string; members: string[] } | null>(null);
-const shared = ref(false);
 const root = ref<HTMLElement | null>(null);
 
 const form = useForm({
@@ -171,21 +171,30 @@ function start(idea: string): void {
 
 defineExpose({ start, reveal });
 
+const invitation = {
+    title: 'Сподели идеја, изгради бизнис',
+    text: 'Нашиот тим се пријави на „Сподели идеја, изгради бизнис“, натпреварот за идеи на млади во Кочани. Ајде и ти со твојата идеја, се гледаме на 22 декември!',
+    url: 'https://adrijanzivkov.org/natprevar',
+};
+
+/** The legacy fallback copies even where the Clipboard API is missing, such as plain http or older phones. */
+const { copy, copied } = useClipboard({ legacy: true, copiedDuring: 3000 });
+
+/** Opens the phone's share sheet where there is one, and otherwise copies the invitation, so the button always does something. */
 async function share(): Promise<void> {
-    const data = {
-        title: 'Сподели идеја, изгради бизнис',
-        text: 'Нашиот тим се пријави на „Сподели идеја, изгради бизнис“, натпреварот за идеи на млади во Кочани. Ајде и ти со твојата идеја, се гледаме на 22 декември!',
-        url: window.location.href.split('#')[0],
-    };
+    if (navigator.share && (!navigator.canShare || navigator.canShare(invitation))) {
+        try {
+            await navigator.share(invitation);
 
-    if (navigator.share) {
-        await navigator.share(data).catch(() => undefined);
-
-        return;
+            return;
+        } catch (error) {
+            if (error instanceof DOMException && error.name === 'AbortError') {
+                return;
+            }
+        }
     }
 
-    await navigator.clipboard.writeText(data.url);
-    shared.value = true;
+    await copy(`${invitation.text} ${invitation.url}`);
 }
 
 const inputClass =
@@ -208,7 +217,7 @@ const inputClass =
                     class="mt-9 cursor-pointer rounded-full bg-[#054a29] px-7 py-3.5 text-base font-bold text-white shadow-[4px_4px_0_0_#bef264] transition duration-300 hover:-translate-y-0.5 hover:bg-[#0b6a3d] active:scale-95"
                     @click="share"
                 >
-                    {{ shared ? 'Линкот е копиран' : 'Повикај уште некој тим' }}
+                    {{ copied ? 'Пораката е копирана, испрати ја на друг тим' : 'Повикај уште некој тим' }}
                 </button>
             </div>
             <IdeaPoster
