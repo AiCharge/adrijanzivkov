@@ -2,7 +2,6 @@
 /** What every young person takes home from the day. */
 const gains = [
     { value: '1', unit: 'ментор', text: 'до твојот тим цел ден, за идејата да стане вистински план.' },
-    { value: '3', unit: 'минути', text: 'на сцена, пред жири и публика. Искуство што не се учи на час.' },
     { value: '1.000', unit: 'евра', text: 'награди за трите најдобри тима: 500, 300 и 200 €.' },
     { value: '1', unit: 'сертификат', text: 'за секој учесник, за твоето CV и следниот чекор.' },
 ];
@@ -12,7 +11,7 @@ const gains = [
     <div class="mx-auto max-w-6xl">
         <h2 v-reveal class="max-w-2xl text-white">Што <span class="text-[#d9f99d]">добиваш</span> за еден ден</h2>
 
-        <dl class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+        <dl class="mt-10 grid gap-4 sm:grid-cols-3 lg:mt-14">
             <div
                 v-for="(gain, index) in gains"
                 :key="gain.unit"

@@ -14,9 +14,9 @@ whenever(isVisible, () => (target.value = 1), { immediate: true });
 const shown = computed(() => (motion.value === 'reduce' ? 1 : progress.value));
 
 const places = [
-    { place: 'Второ место', amount: 300, height: 62, class: 'bg-white/10 text-white' },
-    { place: 'Прво место', amount: 500, height: 100, class: 'bg-[#8ff0b0] text-[#04321d]' },
-    { place: 'Трето место', amount: 200, height: 42, class: 'bg-white/10 text-white' },
+    { place: 'Второ место', amount: 300, height: 62, class: 'bg-white/10 text-white ring-1 ring-white/20' },
+    { place: 'Прво место', amount: 500, height: 100, class: 'bg-[#bef264] text-[#0a1f14] ring-2 ring-[#0a1f14] shadow-[6px_6px_0_0_#0a1f14]' },
+    { place: 'Трето место', amount: 200, height: 42, class: 'bg-white/10 text-white ring-1 ring-white/20' },
 ];
 </script>
 
@@ -25,14 +25,14 @@ const places = [
         <div
             v-for="prize in places"
             :key="prize.place"
-            class="flex flex-1 flex-col justify-between overflow-hidden rounded-2xl p-3.5 sm:rounded-3xl sm:p-6"
+            class="flex flex-1 flex-col justify-between rounded-2xl p-3.5 sm:rounded-3xl sm:p-6"
             :class="prize.class"
             :style="{ height: `max(${prize.height * shown}%, 6.2rem)` }"
         >
-            <p class="text-2xl font-semibold tracking-[-0.04em] whitespace-nowrap tabular-nums sm:text-5xl">
+            <p class="font-[Montserrat] text-2xl font-black tracking-[-0.04em] whitespace-nowrap tabular-nums sm:text-5xl">
                 {{ Math.round(prize.amount * shown) }} €
             </p>
-            <p class="text-xs font-medium opacity-80 sm:text-base">{{ prize.place }}</p>
+            <p class="font-[Montserrat] text-[10px] font-extrabold tracking-wide uppercase opacity-85 sm:text-sm">{{ prize.place }}</p>
         </div>
     </div>
 </template>

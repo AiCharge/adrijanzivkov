@@ -16,24 +16,32 @@ const open = ref<number | null>(0);
 </script>
 
 <template>
-    <div class="divide-y divide-[#0a1f14]/10">
-        <div v-for="(item, index) in questions" :key="item.question">
+    <div class="space-y-3">
+        <div
+            v-for="(item, index) in questions"
+            :key="item.question"
+            class="rounded-2xl bg-white ring-2 ring-[#0a1f14] transition duration-300"
+            :class="open === index ? 'shadow-[5px_5px_0_0_#bef264]' : 'hover:shadow-[5px_5px_0_0_#054a29]'"
+        >
             <button
                 :id="`faq-${index}`"
                 type="button"
-                class="flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left text-base font-medium tracking-tight sm:text-lg"
+                class="flex w-full cursor-pointer items-center justify-between gap-6 px-5 py-4 text-left text-base font-bold tracking-tight sm:px-6 sm:py-5 sm:text-lg"
                 :aria-expanded="open === index"
                 :aria-controls="`faq-answer-${index}`"
                 @click="open = open === index ? null : index"
             >
                 {{ item.question }}
-                <span class="relative size-4 shrink-0 text-[#148c4e]" aria-hidden="true">
-                    <span class="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rounded-full bg-current"></span>
-                    <span
-                        class="absolute top-0 left-1/2 h-full w-0.5 -translate-x-1/2 rounded-full bg-current transition-transform duration-300"
-                        :class="{ 'scale-y-0': open === index }"
-                    ></span>
-                </span>
+                <span
+                    class="relative grid size-8 shrink-0 place-items-center rounded-full bg-[#bef264] text-[#0a1f14] ring-2 ring-[#0a1f14]"
+                    aria-hidden="true"
+                    ><span class="relative size-3">
+                        <span class="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rounded-full bg-current"></span>
+                        <span
+                            class="absolute top-0 left-1/2 h-full w-0.5 -translate-x-1/2 rounded-full bg-current transition-transform duration-300"
+                            :class="{ 'scale-y-0': open === index }"
+                        ></span> </span
+                ></span>
             </button>
             <div
                 :id="`faq-answer-${index}`"
@@ -43,7 +51,7 @@ const open = ref<number | null>(0);
                 :class="open === index ? 'grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'"
             >
                 <p class="overflow-hidden leading-relaxed text-[#3f5348]">
-                    <span class="block max-w-xl pb-6">{{ item.answer }}</span>
+                    <span class="block max-w-xl px-5 pb-5 sm:px-6 sm:pb-6">{{ item.answer }}</span>
                 </p>
             </div>
         </div>

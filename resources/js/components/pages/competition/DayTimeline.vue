@@ -33,7 +33,10 @@ const current = computed(() => moments[active.value]);
             class="sticky top-16 z-10 -mx-5 self-start bg-white/85 px-5 py-4 backdrop-blur-md sm:-mx-8 sm:px-8 lg:top-32 lg:mx-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none"
         >
             <div class="flex items-baseline justify-between gap-4 lg:block">
-                <div class="flex overflow-hidden text-5xl leading-none font-semibold tracking-[-0.05em] tabular-nums lg:text-8xl" aria-hidden="true">
+                <div
+                    class="flex overflow-hidden font-[Montserrat] text-5xl leading-none font-black tracking-[-0.04em] text-[#16a34a] tabular-nums lg:text-8xl"
+                    aria-hidden="true"
+                >
                     <template v-for="(_, position) in current.time" :key="position">
                         <span class="relative inline-block overflow-hidden" :class="current.time[position] === ':' ? 'w-[.32em]' : 'w-[.62em]'">
                             <Transition name="digit">
@@ -42,12 +45,16 @@ const current = computed(() => moments[active.value]);
                         </span>
                     </template>
                 </div>
-                <p class="text-base font-medium text-[#148c4e] lg:mt-5 lg:text-xl">{{ phases[current.phase] }}</p>
+                <p
+                    class="inline-block rounded-full bg-[#bef264] px-3.5 py-1 font-[Montserrat] text-xs font-extrabold tracking-wide uppercase ring-2 ring-[#0a1f14] lg:mt-5 lg:text-sm"
+                >
+                    {{ phases[current.phase] }}
+                </p>
             </div>
             <div class="mt-4 flex gap-1.5 lg:mt-7">
-                <span v-for="(phase, index) in phases" :key="phase" class="h-1 flex-1 overflow-hidden rounded-full bg-[#0a1f14]/10">
+                <span v-for="(phase, index) in phases" :key="phase" class="h-2 flex-1 overflow-hidden rounded-full bg-[#0a1f14]/10">
                     <span
-                        class="block h-full origin-left rounded-full bg-[#1f9d5b] transition-transform duration-500"
+                        class="block h-full origin-left rounded-full bg-[#16a34a] transition-transform duration-500"
                         :class="index <= current.phase ? 'scale-x-100' : 'scale-x-0'"
                     ></span>
                 </span>
@@ -55,9 +62,9 @@ const current = computed(() => moments[active.value]);
         </div>
 
         <ol ref="list" class="relative">
-            <span class="absolute top-2 bottom-2 left-[5px] w-0.5 rounded-full bg-[#0a1f14]/10" aria-hidden="true"></span>
+            <span class="absolute top-2 bottom-2 left-[7px] w-1 rounded-full bg-[#0a1f14]/10" aria-hidden="true"></span>
             <span
-                class="absolute top-2 bottom-2 left-[5px] w-0.5 origin-top rounded-full bg-[#1f9d5b]"
+                class="absolute top-2 bottom-2 left-[7px] w-1 origin-top rounded-full bg-[#16a34a]"
                 :style="{ transform: `scaleY(${progress})` }"
                 aria-hidden="true"
             ></span>
@@ -68,14 +75,14 @@ const current = computed(() => moments[active.value]);
                 :class="index === active ? 'opacity-100' : 'opacity-55'"
             >
                 <span
-                    class="absolute top-1.5 left-0 size-3 rounded-full ring-4 ring-white transition duration-500"
-                    :class="index <= active ? 'bg-[#1f9d5b]' : 'bg-[#c9d6ce]'"
+                    class="absolute top-1 left-0 size-[18px] rounded-full ring-2 ring-[#0a1f14] transition duration-500"
+                    :class="index <= active ? 'bg-[#bef264]' : 'bg-white'"
                     aria-hidden="true"
                 >
-                    <span v-if="index === active" class="absolute inset-0 animate-ping rounded-full bg-[#1f9d5b] motion-reduce:hidden"></span>
+                    <span v-if="index === active" class="absolute inset-0 animate-ping rounded-full bg-[#bef264] motion-reduce:hidden"></span>
                 </span>
-                <p class="text-sm font-medium text-[#5d7066] tabular-nums">{{ moment.time }}</p>
-                <h3 class="mt-1 text-xl font-semibold tracking-tight lg:text-2xl">{{ moment.title }}</h3>
+                <p class="font-[Montserrat] text-sm font-extrabold text-[#16a34a] tabular-nums">{{ moment.time }}</p>
+                <h3 class="mt-1 font-[Montserrat] text-xl font-black tracking-tight uppercase lg:text-2xl">{{ moment.title }}</h3>
                 <p class="mt-1 max-w-md leading-relaxed text-[#3f5348]">{{ moment.text }}</p>
             </li>
         </ol>

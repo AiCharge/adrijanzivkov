@@ -52,7 +52,9 @@ const active = computed(() => Math.min(2, Math.floor(progress.value * 3)));
             <p v-reveal="80" class="mt-5 max-w-sm text-lg leading-relaxed text-[#4c6156]">
                 Не ти треба совршен говор. Менторите ќе вежбаат со тебе, а сцената е твоја само три минути.
             </p>
-            <p class="mt-8 text-7xl font-semibold tracking-[-0.05em] tabular-nums lg:text-8xl" aria-hidden="true">{{ clock }}</p>
+            <p class="mt-8 font-[Montserrat] text-7xl font-black tracking-[-0.04em] text-[#16a34a] tabular-nums lg:text-8xl" aria-hidden="true">
+                {{ clock }}
+            </p>
         </div>
 
         <ol class="grid gap-3 sm:grid-cols-3 lg:content-end">
@@ -62,13 +64,13 @@ const active = computed(() => Math.min(2, Math.floor(progress.value * 3)));
                 class="relative overflow-hidden rounded-2xl p-6 ring-2 transition duration-500"
                 :class="index === active ? 'bg-[#054a29] text-white shadow-[5px_5px_0_0_#bef264] ring-[#054a29]' : 'bg-white ring-[#0a1f14]'"
             >
-                <p class="text-sm font-medium tabular-nums" :class="index === active ? 'text-[#8ff0b0]' : 'text-[#148c4e]'">
+                <p class="text-sm font-medium tabular-nums" :class="index === active ? 'text-[#bef264]' : 'text-[#16a34a]'">
                     {{ index }}:00 – {{ index + 1 }}:00
                 </p>
-                <h3 class="mt-3 text-xl font-semibold tracking-tight">{{ part.title }}</h3>
+                <h3 class="mt-3 font-[Montserrat] text-lg font-black tracking-tight uppercase">{{ part.title }}</h3>
                 <p class="mt-2 leading-relaxed" :class="index === active ? 'text-white/75' : 'text-[#4c6156]'">{{ part.text }}</p>
                 <span
-                    class="absolute inset-x-0 bottom-0 h-1 origin-left bg-[#8ff0b0]"
+                    class="absolute inset-x-0 bottom-0 h-1.5 origin-left bg-[#bef264]"
                     :style="{ transform: `scaleX(${Math.min(1, Math.max(0, progress * 3 - index))})` }"
                     aria-hidden="true"
                 ></span>

@@ -28,7 +28,7 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICom
                 :href="mapUrl"
                 target="_blank"
                 rel="noopener"
-                class="group mt-8 inline-flex items-center gap-2 rounded-xl bg-[#054a29] px-5 py-3 text-[15px] font-medium text-white transition hover:bg-[#0b6a3d] active:scale-[.98]"
+                class="group mt-8 inline-flex items-center gap-2 rounded-full bg-[#054a29] px-6 py-3.5 text-base font-bold text-white shadow-[4px_4px_0_0_#bef264] transition duration-300 hover:-translate-y-0.5 hover:bg-[#0b6a3d] active:scale-95"
             >
                 <MapPin class="size-4" />
                 Отвори на мапа
@@ -36,7 +36,10 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICom
             </a>
         </div>
 
-        <div v-reveal="100" class="relative isolate grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl bg-[#04321d] text-white">
+        <div
+            v-reveal="100"
+            class="relative isolate grid aspect-[4/3] rotate-1 place-items-center overflow-hidden rounded-[2rem] bg-[#054a29] text-white shadow-[8px_8px_0_0_#bef264] ring-2 ring-[#0a1f14]"
+        >
             <div class="absolute inset-0 -z-10 bg-radial-[at_50%_45%] from-[#16a34a]/45 to-transparent to-70%"></div>
             <div class="text-center">
                 <p class="font-[Montserrat] text-[clamp(3rem,8vw,5.5rem)] leading-none font-black tracking-[-0.03em] uppercase">22.12</p>

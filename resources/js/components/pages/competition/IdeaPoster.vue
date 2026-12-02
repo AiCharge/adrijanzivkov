@@ -35,35 +35,43 @@ function onPointerMove(event: PointerEvent): void {
 
 <template>
     <div
-        class="relative isolate flex aspect-4/5 w-full flex-col overflow-hidden rounded-3xl bg-[#032815] p-7 text-white shadow-[0_30px_60px_-25px_rgba(3,40,21,.6)] transition-transform duration-300 ease-out motion-reduce:transform-none"
-        :style="{ transform: `perspective(900px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)` }"
+        class="relative isolate flex aspect-4/5 w-full flex-col overflow-hidden rounded-[2rem] bg-[#054a29] p-7 text-white shadow-[8px_8px_0_0_#bef264] ring-2 ring-[#0a1f14] transition-transform duration-300 ease-out motion-reduce:transform-none"
+        :style="{ transform: `perspective(900px) rotate(1.5deg) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)` }"
         @pointermove="onPointerMove"
         @pointerleave="tilt = { x: 0, y: 0 }"
     >
         <div
-            class="absolute inset-0 -z-10 bg-radial-[at_50%_62%] from-[#14693f] to-[#032815] to-65%"
+            class="absolute inset-0 -z-10 bg-radial-[at_50%_62%] from-[#16a34a] to-[#054a29] to-65%"
             :style="{ opacity: 0.25 + progress * 0.75 }"
         ></div>
         <WarmthLines :progress="progress" class="absolute top-[62%] left-1/2 -z-10 w-[62%] -translate-x-1/2 -translate-y-1/2" />
 
-        <div class="flex items-center gap-3 text-xs leading-snug font-medium text-white/80">
-            <CompetitionMark class="size-8 text-white" />
-            <span>Сподели идеја,<br />изгради бизнис</span>
+        <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 font-[Montserrat] text-[11px] leading-snug font-extrabold tracking-[0.06em] text-white/85 uppercase">
+                <CompetitionMark class="size-8 text-white" />
+                <span>Сподели идеја,<br />изгради бизнис</span>
+            </div>
+            <span class="rounded-full bg-[#bef264] px-2.5 py-1 font-[Montserrat] text-[10px] font-black tracking-wide text-[#0a1f14] uppercase">
+                22.12
+            </span>
         </div>
 
         <p
-            class="mt-8 leading-tight font-medium tracking-[-0.03em] text-balance wrap-anywhere"
+            class="mt-8 font-[Montserrat] leading-[1.12] font-extrabold tracking-[-0.02em] text-balance wrap-anywhere"
             :class="[ideaSize, ideaText ? 'text-white' : 'text-white/35']"
         >
             {{ ideaText || 'Твојата идеја' }}
         </p>
 
         <div class="mt-auto">
-            <p class="text-lg font-semibold tracking-tight wrap-anywhere" :class="teamName.trim() ? 'text-[#8ff0b0]' : 'text-white/35'">
+            <p
+                class="font-[Montserrat] text-lg font-black tracking-tight wrap-anywhere uppercase"
+                :class="teamName.trim() ? 'text-[#bef264]' : 'text-white/35'"
+            >
                 {{ teamName.trim() || 'Име на тимот' }}
             </p>
             <p class="mt-1 min-h-5 text-sm leading-snug wrap-anywhere text-white/75">{{ filledMembers.join(', ') }}</p>
-            <p class="mt-4 border-t border-white/20 pt-3 text-xs text-white/60">22 декември 2026, Кочани</p>
+            <p class="mt-4 border-t border-white/20 pt-3 text-xs text-white/70">22 декември 2026, Амор, Кочани</p>
         </div>
     </div>
 </template>

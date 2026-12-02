@@ -122,7 +122,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                 <button
                     v-if="isOpen"
                     type="button"
-                    class="hidden cursor-pointer rounded-full bg-[#054a29] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#0b6a3d] sm:block"
+                    class="hidden cursor-pointer rounded-full bg-[#054a29] px-5 py-2 text-sm font-bold text-white shadow-[3px_3px_0_0_#bef264] transition duration-300 hover:-translate-y-0.5 hover:bg-[#0b6a3d] sm:block"
                     @click="start()"
                 >
                     Пријави се
@@ -240,16 +240,16 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
         </section>
 
         <section class="px-3 sm:px-5">
-            <div class="mx-auto max-w-[88rem] overflow-hidden rounded-[2rem] bg-[#04321d] text-white">
+            <div class="mx-auto max-w-[88rem] overflow-hidden rounded-[2.5rem] bg-[#054a29] text-white">
                 <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:items-end lg:gap-20 lg:py-28">
                     <div>
                         <h2 v-reveal class="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
-                            Победуваш <span class="text-[#8ff0b0]">уште кога ќе излезеш на сцена.</span>
+                            Победуваш <span class="text-[#bef264]">уште кога ќе излезеш на сцена.</span>
                         </h2>
                         <p v-reveal="80" class="mt-5 max-w-sm leading-relaxed text-white/70">Ова го носиш дома секако, без разлика на местото:</p>
                         <ul class="mt-7 grid gap-x-6 gap-y-5 sm:grid-cols-2">
                             <li v-for="(gain, index) in gains" :key="gain.title" v-reveal="140 + index * 80" class="border-t border-white/12 pt-4">
-                                <span class="block font-semibold tracking-tight text-[#8ff0b0]">{{ gain.title }}</span>
+                                <span class="block font-[Montserrat] font-extrabold tracking-tight text-[#bef264] uppercase">{{ gain.title }}</span>
                                 <span class="mt-1 block text-sm leading-relaxed text-white/70">{{ gain.text }}</span>
                             </li>
                         </ul>
@@ -267,7 +267,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
 
         <section v-if="isOpen" class="mx-auto max-w-6xl px-5 pt-20 sm:px-8 lg:pt-36">
             <TeamUp :teams="teams" />
-            <DeadlineCountdown :closes-at="closesAt" class="mt-16 border-t border-[#0a1f14]/10 pt-10 lg:mt-24" />
+            <DeadlineCountdown :closes-at="closesAt" class="mt-16 lg:mt-24" @start="start()" />
         </section>
 
         <section id="prijava" ref="formSection" class="scroll-mt-[-2rem]">
@@ -317,7 +317,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                     loading="lazy"
                     width="1066"
                     height="1600"
-                    class="w-full max-w-sm rounded-3xl"
+                    class="w-full max-w-sm -rotate-2 rounded-3xl bg-white p-3 shadow-[8px_8px_0_0_#054a29] ring-2 ring-[#0a1f14]"
                 />
                 <div>
                     <h2 v-reveal class="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">Во чест на Адријан</h2>
@@ -325,7 +325,10 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                         Адријан Живков имаше <span class="font-medium text-[#0a1f14]">брилијантни идеи</span> и секогаш сакаше да помогне. Затоа, во
                         негова чест, сакаме и <span class="font-medium text-[#0a1f14]">твојата идеја</span> да добие шанса.
                     </p>
-                    <p v-reveal="160" class="mt-8 max-w-lg text-2xl leading-snug font-medium tracking-[-0.025em] text-[#148c4e]">
+                    <p
+                        v-reveal="160"
+                        class="mt-8 max-w-lg -rotate-1 rounded-2xl bg-[#bef264] px-6 py-5 text-2xl leading-snug font-bold tracking-[-0.025em] text-[#0a1f14] ring-2 ring-[#0a1f14]"
+                    >
                         „Да внесеме топлина таму каде што е студено.“
                     </p>
                 </div>
@@ -371,7 +374,11 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                 v-if="showsBar"
                 class="fixed inset-x-0 bottom-0 z-40 bg-white/85 p-3 shadow-[0_-1px_0_rgba(10,31,20,.08)] backdrop-blur-lg sm:hidden"
             >
-                <button type="button" class="w-full cursor-pointer rounded-xl bg-[#054a29] py-3.5 text-base font-medium text-white" @click="start()">
+                <button
+                    type="button"
+                    class="w-full cursor-pointer rounded-full bg-[#054a29] py-3.5 text-base font-bold text-white shadow-[4px_4px_0_0_#bef264] active:scale-[.98]"
+                    @click="start()"
+                >
                     Пријави се
                 </button>
             </div>
