@@ -42,21 +42,27 @@ const { copy, copied } = useClipboard({ source: message });
 const links = computed(() => [
     {
         label: 'Испрати на Viber',
+        app: 'viber',
         href: `viber://forward?text=${encodeURIComponent(message.value)}`,
-        class: 'bg-[#7360f2] text-white hover:bg-[#5e4ce0]',
+        class: 'bg-[#7360f2] text-white',
     },
     {
         label: 'Испрати на WhatsApp',
+        app: 'whatsapp',
         href: `https://wa.me/?text=${encodeURIComponent(message.value)}`,
-        class: 'bg-[#25d366] text-[#063b1d] hover:bg-[#1fbf5b]',
+        class: 'bg-[#25d366] text-[#0a1f14]',
     },
 ]);
+
+/** The classic handset, drawn inside each app's bubble. */
+const handset =
+    'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z';
 
 const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријавија ${props.teams} тима. Местата се до 10 тима.` : 'Местата се до 10 тима.'));
 </script>
 
 <template>
-    <div class="grid items-start gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+    <div class="grid items-start gap-10 lg:grid-cols-[0.85fr_1.25fr] lg:gap-14">
         <div class="lg:sticky lg:top-28">
             <h2 v-reveal class="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
                 Кој е првиот што ти паѓа на ум? <span class="text-[#93a39a]">Тој е во твојот тим.</span>
@@ -74,7 +80,7 @@ const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријав
             </p>
         </div>
 
-        <div v-reveal="100" class="rounded-3xl bg-white p-5 shadow-[5px_5px_0_0_#054a29] ring-2 ring-[#0a1f14] sm:p-7">
+        <div v-reveal="100" class="rounded-[2rem] bg-white p-5 shadow-[8px_8px_0_0_#054a29] ring-2 ring-[#0a1f14] sm:p-8 lg:p-9">
             <label for="friend" class="text-sm font-medium text-[#3f5348]">Како се вика?</label>
             <input
                 id="friend"
@@ -83,7 +89,7 @@ const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријав
                 maxlength="40"
                 autocomplete="off"
                 placeholder="Име на другарот"
-                class="mt-1.5 w-full rounded-xl bg-white px-4 py-3 text-base ring-1 ring-[#0a1f14]/15 transition outline-none placeholder:text-[#93a39a] hover:ring-[#0a1f14]/30 focus:ring-2 focus:ring-[#1f9d5b]"
+                class="mt-1.5 w-full rounded-2xl bg-[#f5f9f1] px-4 py-3.5 text-base ring-2 ring-[#0a1f14]/10 transition duration-200 outline-none placeholder:text-[#93a39a] hover:ring-[#0a1f14]/25 focus:bg-white focus:shadow-[4px_4px_0_0_#bef264] focus:ring-[#0a1f14]"
             />
 
             <p class="mt-5 text-sm font-medium text-[#3f5348]">Каква порака?</p>
@@ -93,8 +99,12 @@ const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријав
                     :key="item.name"
                     type="button"
                     :aria-pressed="mood === index"
-                    class="cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 transition duration-200 active:scale-[.97]"
-                    :class="mood === index ? 'bg-[#054a29] text-white ring-[#054a29]' : 'ring-[#0a1f14]/15 hover:ring-[#0a1f14]/40'"
+                    class="cursor-pointer rounded-full px-4 py-2 text-sm font-bold ring-2 transition duration-200 active:scale-[.97]"
+                    :class="
+                        mood === index
+                            ? 'bg-[#054a29] text-white shadow-[3px_3px_0_0_#bef264] ring-[#054a29]'
+                            : 'bg-white ring-[#0a1f14] hover:shadow-[3px_3px_0_0_#054a29]'
+                    "
                     @click="mood = index"
                 >
                     {{ item.name }}
@@ -107,21 +117,44 @@ const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријав
                 </p>
             </div>
 
-            <div class="mt-5 grid gap-2.5 sm:grid-cols-2">
+            <div class="mt-5 grid gap-3">
                 <a
                     v-for="link in links"
                     :key="link.label"
                     :href="link.href"
                     target="_blank"
                     rel="noopener"
-                    class="rounded-xl px-4 py-3 text-center text-[15px] font-medium transition active:scale-[.98]"
+                    class="inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-3.5 text-[15px] font-bold shadow-[4px_4px_0_0_#0a1f14] ring-2 ring-[#0a1f14] transition duration-300 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#0a1f14] active:translate-y-0 active:shadow-[2px_2px_0_0_#0a1f14]"
                     :class="link.class"
-                    >{{ link.label }}</a
                 >
+                    <svg v-if="link.app === 'viber'" viewBox="0 0 24 24" class="size-5 shrink-0" aria-hidden="true">
+                        <path
+                            d="M12 2.5c5.2 0 8.5 2.4 8.5 8s-3.3 8-8.5 8c-.9 0-1.7-.1-2.5-.2L6 21v-3.4C4.2 16.2 3.5 14 3.5 10.5c0-5.6 3.3-8 8.5-8Z"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linejoin="round"
+                        />
+                        <path :d="handset" fill="currentColor" transform="translate(7.6 6.3) scale(.36)" />
+                        <path
+                            d="M13.4 6.6a3 3 0 0 1 2.6 2.7M13.6 4.6a5 5 0 0 1 4.4 4.6"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.4"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+                    <svg v-else viewBox="0 0 24 24" class="size-5 shrink-0" aria-hidden="true">
+                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2.5 21.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                        <path :d="handset" fill="currentColor" transform="translate(7.5 7.4) scale(.38)" />
+                    </svg>
+                    {{ link.label }}
+                </a>
             </div>
             <button
                 type="button"
-                class="mt-2.5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3 text-[15px] font-medium ring-1 ring-[#0a1f14]/15 transition hover:ring-[#0a1f14]/40 active:scale-[.98]"
+                class="mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full py-3.5 text-[15px] font-bold ring-2 ring-[#0a1f14] transition duration-300"
+                :class="copied ? 'bg-[#bef264] shadow-[4px_4px_0_0_#0a1f14]' : 'bg-white hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_#054a29]'"
                 @click="copy()"
             >
                 <component :is="copied ? Check : Copy" class="size-4" />
