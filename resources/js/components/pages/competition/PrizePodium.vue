@@ -21,7 +21,7 @@ const places = [
 </script>
 
 <template>
-    <div ref="element" class="flex h-72 items-end gap-2.5 sm:h-96 sm:gap-4">
+    <div ref="element" class="flex h-60 items-end gap-2.5 sm:h-72 sm:gap-3">
         <div
             v-for="prize in places"
             :key="prize.place"
@@ -29,7 +29,7 @@ const places = [
             :class="prize.class"
             :style="{ height: `max(${prize.height * shown}%, 6.2rem)` }"
         >
-            <p class="text-2xl font-semibold tracking-[-0.04em] whitespace-nowrap tabular-nums sm:text-5xl">
+            <p class="text-2xl font-semibold tracking-[-0.04em] whitespace-nowrap tabular-nums sm:text-4xl">
                 {{ Math.round(prize.amount * shown) }} €
             </p>
             <p class="text-xs font-medium opacity-80 sm:text-base">{{ prize.place }}</p>

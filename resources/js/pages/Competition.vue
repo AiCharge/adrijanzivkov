@@ -123,7 +123,8 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                 </h1>
 
                 <p class="rise mt-5 max-w-md text-lg leading-relaxed text-[#4c6156]" style="--delay: 850ms">
-                    Натпревар за идеи на млади, со <span class="font-medium text-[#0a1f14]">1.000 евра награди</span> и ментори кои ќе ти помогнат.
+                    Еден ден, <span class="font-medium text-[#0a1f14]">ментор до тебе</span> и
+                    <span class="font-medium text-[#0a1f14]">сцена за твојата идеја</span>. Натпревар за идеи на млади во Кочани, во чест на Адријан.
                 </p>
 
                 <HeroIdeaInput v-if="isOpen" class="rise mt-8 max-w-lg" style="--delay: 1000ms" @start="start" />
@@ -178,9 +179,9 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                 <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:items-end lg:gap-20 lg:py-28">
                     <div>
                         <h2 v-reveal class="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
-                            <span class="text-[#8ff0b0]">1.000 евра</span> за идеите што ќе ги издвојат.
+                            Победуваш <span class="text-[#8ff0b0]">уште кога ќе излезеш на сцена.</span>
                         </h2>
-                        <p v-reveal="80" class="mt-5 max-w-sm leading-relaxed text-white/70">И она што останува кај секој, без разлика на местото:</p>
+                        <p v-reveal="80" class="mt-5 max-w-sm leading-relaxed text-white/70">Ова го носиш дома секако, без разлика на местото:</p>
                         <ul class="mt-7 grid gap-x-6 gap-y-5 sm:grid-cols-2">
                             <li v-for="(gain, index) in gains" :key="gain.title" v-reveal="140 + index * 80" class="border-t border-white/12 pt-4">
                                 <span class="block font-semibold tracking-tight text-[#8ff0b0]">{{ gain.title }}</span>
@@ -188,7 +189,12 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                             </li>
                         </ul>
                     </div>
-                    <PrizePodium />
+                    <div>
+                        <p v-reveal class="mb-6 max-w-xs leading-relaxed text-white/70">
+                            А трите најдобри идеи добиваат и награди, за да ги направат следниот чекор.
+                        </p>
+                        <PrizePodium />
+                    </div>
                 </div>
             </div>
         </section>

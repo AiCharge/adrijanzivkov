@@ -168,7 +168,11 @@ function start(idea: string): void {
 defineExpose({ start });
 
 async function share(): Promise<void> {
-    const data = { title: 'Натпревар за идеи на млади', text: 'Ние се пријавивме. Пријави се и ти.', url: window.location.href.split('#')[0] };
+    const data = {
+        title: 'Натпревар за идеи на млади',
+        text: 'Нашиот тим се пријави на Натпреварот за идеи на млади во Кочани. Ајде и ти со твојата идеја, се гледаме на 22 декември!',
+        url: window.location.href.split('#')[0],
+    };
 
     if (navigator.share) {
         await navigator.share(data).catch(() => undefined);
@@ -192,14 +196,15 @@ const inputClass =
                     {{ submitted.teamName }}, <span class="text-[#148c4e]">пријавени сте.</span>
                 </h2>
                 <p class="mt-6 max-w-lg text-lg leading-relaxed text-[#4c6156]">
-                    Ја добивме вашата идеја. Ќе ви се јавиме на телефонот што го оставивте. Се гледаме на 22 декември во Амор, Кочани.
+                    Вашата идеја е тука и едвај чекаме да ја слушнеме. Ќе ви се јавиме на телефонот што го оставивте. Дотогаш, размислувајте, цртајте,
+                    разговарајте. Се гледаме на 22 декември во Амор, Кочани.
                 </p>
                 <button
                     type="button"
                     class="mt-9 cursor-pointer rounded-xl bg-[#054a29] px-6 py-3.5 text-[15px] font-medium text-white transition hover:bg-[#0b6a3d] active:scale-[.98]"
                     @click="share"
                 >
-                    {{ shared ? 'Линкот е копиран' : 'Кажи им и на другите' }}
+                    {{ shared ? 'Линкот е копиран' : 'Повикај уште некој тим' }}
                 </button>
             </div>
             <IdeaPoster class="mx-auto max-w-sm" :idea="submitted.idea" :team-name="submitted.teamName" :members="submitted.members" :progress="1" />
