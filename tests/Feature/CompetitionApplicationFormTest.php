@@ -32,7 +32,16 @@ it('shows the application page at the address printed on the flyer', function ()
             ->component('Competition')
             ->where('isOpen', true)
             ->where('minMembers', 3)
-            ->where('maxMembers', 5));
+            ->where('maxMembers', 5)
+            ->where('teams', 0));
+});
+
+it('counts the teams that applied, without the rejected ones', function () {
+    CompetitionApplication::factory()->count(3)->create();
+    CompetitionApplication::factory()->create(['status' => CompetitionApplicationStatus::Rejected]);
+
+    $this->get(route('competition-applications.create'))
+        ->assertInertia(fn (Assert $page) => $page->where('teams', 3));
 });
 
 it('stores an application as new', function () {

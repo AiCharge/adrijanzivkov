@@ -2,18 +2,22 @@
 import ApplicationForm from '@/components/pages/competition/ApplicationForm.vue';
 import CompetitionMark from '@/components/pages/competition/CompetitionMark.vue';
 import DayTimeline from '@/components/pages/competition/DayTimeline.vue';
+import DeadlineCountdown from '@/components/pages/competition/DeadlineCountdown.vue';
 import FaqList from '@/components/pages/competition/FaqList.vue';
 import FitChecklist from '@/components/pages/competition/FitChecklist.vue';
 import HeroIdeaInput from '@/components/pages/competition/HeroIdeaInput.vue';
+import IdeaSparks from '@/components/pages/competition/IdeaSparks.vue';
+import PitchMinutes from '@/components/pages/competition/PitchMinutes.vue';
 import LivingLines from '@/components/base/effects/LivingLines.vue';
 import PrizePodium from '@/components/pages/competition/PrizePodium.vue';
+import TeamUp from '@/components/pages/competition/TeamUp.vue';
 import WordReveal from '@/components/base/effects/WordReveal.vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { useElementVisibility, useWindowScroll } from '@vueuse/core';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 /** The page behind the flyer's QR code. It has its own look and no site navigation, so nothing leads away from applying. */
-const props = defineProps<{ isOpen: boolean; closesAt: string; minMembers: number; maxMembers: number }>();
+const props = defineProps<{ isOpen: boolean; closesAt: string; minMembers: number; maxMembers: number; teams: number }>();
 
 const headline = [
     { text: 'Имаш', muted: false },
@@ -35,9 +39,10 @@ const facts = [
 ];
 
 const gains = [
-    { title: 'Ментор', text: 'кој работи со вашиот тим' },
-    { title: 'Сертификат', text: 'за секој учесник' },
-    { title: 'Познанства', text: 'со претприемачи и гости' },
+    { title: 'Ментор до тебе', text: 'Претприемач кој цел ден работи со вашиот тим.' },
+    { title: 'Прва сцена', text: 'Твојата идеја пред публика, жири и гости.' },
+    { title: 'Сертификат', text: 'За биографијата и за пријавата на факултет.' },
+    { title: 'Познанства', text: 'Луѓе кои можат да ти отворат врата понатаму.' },
 ];
 
 const form = ref<InstanceType<typeof ApplicationForm> | null>(null);
@@ -151,6 +156,16 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             </div>
         </section>
 
+        <section v-if="isOpen" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-32">
+            <IdeaSparks @start="start" />
+        </section>
+
+        <section class="bg-[#f4f8f5]">
+            <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-32">
+                <PitchMinutes />
+            </div>
+        </section>
+
         <section class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-36">
             <h2 v-reveal class="max-w-2xl text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
                 Наутро идеја. <span class="text-[#93a39a]">Попладне на сцена.</span>
@@ -166,16 +181,21 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                             <span class="text-[#8ff0b0]">1.000 евра</span> за идеите што ќе ги издвојат.
                         </h2>
                         <p v-reveal="80" class="mt-5 max-w-sm leading-relaxed text-white/70">И она што останува кај секој, без разлика на местото:</p>
-                        <ul class="mt-7 divide-y divide-white/10">
-                            <li v-for="(gain, index) in gains" :key="gain.title" v-reveal="140 + index * 80" class="flex items-baseline gap-3 py-3.5">
-                                <span class="font-semibold tracking-tight">{{ gain.title }}</span>
-                                <span class="text-white/65">{{ gain.text }}</span>
+                        <ul class="mt-7 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+                            <li v-for="(gain, index) in gains" :key="gain.title" v-reveal="140 + index * 80" class="border-t border-white/12 pt-4">
+                                <span class="block font-semibold tracking-tight text-[#8ff0b0]">{{ gain.title }}</span>
+                                <span class="mt-1 block text-sm leading-relaxed text-white/70">{{ gain.text }}</span>
                             </li>
                         </ul>
                     </div>
                     <PrizePodium />
                 </div>
             </div>
+        </section>
+
+        <section v-if="isOpen" class="mx-auto max-w-6xl px-5 pt-20 sm:px-8 lg:pt-36">
+            <TeamUp :teams="teams" />
+            <DeadlineCountdown :closes-at="closesAt" class="mt-16 border-t border-[#0a1f14]/10 pt-10 lg:mt-24" />
         </section>
 
         <section id="prijava" ref="formSection" class="scroll-mt-[-2rem]">

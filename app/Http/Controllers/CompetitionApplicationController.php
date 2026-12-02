@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\CompetitionApplicationStatus;
 use App\Http\Requests\StoreCompetitionApplicationRequest;
 use App\Models\CompetitionApplication;
 use Illuminate\Http\RedirectResponse;
@@ -17,6 +18,7 @@ class CompetitionApplicationController extends Controller
             'closesAt' => CompetitionApplication::closesAt()->toIso8601String(),
             'minMembers' => config('competition.min_members'),
             'maxMembers' => config('competition.max_members'),
+            'teams' => CompetitionApplication::query()->whereNot('status', CompetitionApplicationStatus::Rejected)->count(),
         ])->withViewData([
             'meta' => [
                 'title' => 'Натпревар за идеи на млади',
