@@ -32,8 +32,8 @@ const headline = [
 ];
 
 const facts = [
-    { value: '22 декември', label: '11:00–16:30' },
-    { value: 'Амор', label: 'Кочани' },
+    { value: '22 декември', label: 'Амор, Кочани' },
+    { value: '1.000 €', label: 'награди за три тима' },
     { value: '3 до 5', label: 'члена во тим' },
     { value: 'Бесплатно', label: 'учество' },
 ];
@@ -123,8 +123,10 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                 </h1>
 
                 <p class="rise mt-5 max-w-md text-lg leading-relaxed text-[#4c6156]" style="--delay: 850ms">
-                    Еден ден, <span class="font-medium text-[#0a1f14]">ментор до тебе</span> и
-                    <span class="font-medium text-[#0a1f14]">сцена за твојата идеја</span>. Натпревар за идеи на млади во Кочани, во чест на Адријан.
+                    Еден ден, <span class="font-medium text-[#0a1f14]">ментор до тебе</span>,
+                    <span class="font-medium text-[#0a1f14]">сцена за твојата идеја</span> и
+                    <span class="font-medium text-[#0a1f14]">1.000 евра награди</span> за најдобрите три тима. Натпревар за идеи на млади во Кочани,
+                    во чест на Адријан.
                 </p>
 
                 <HeroIdeaInput v-if="isOpen" class="rise mt-8 max-w-lg" style="--delay: 1000ms" @start="start" />
@@ -191,7 +193,8 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                     </div>
                     <div>
                         <p v-reveal class="mb-6 max-w-xs leading-relaxed text-white/70">
-                            А трите најдобри идеи добиваат и награди, за да ги направат следниот чекор.
+                            А трите најдобри идеи добиваат и <span class="font-medium text-white">1.000 евра награди</span>, за да го направат
+                            следниот чекор.
                         </p>
                         <PrizePodium />
                     </div>
