@@ -8,7 +8,7 @@ const gains = [
 </script>
 
 <template>
-    <div class="mx-auto max-w-6xl">
+    <div class="mx-auto max-w-7xl">
         <h2 v-reveal class="max-w-2xl text-white">Што <span class="text-[#d9f99d]">добиваш</span> за еден ден</h2>
 
         <dl class="mt-10 grid gap-4 sm:grid-cols-3 lg:mt-14">

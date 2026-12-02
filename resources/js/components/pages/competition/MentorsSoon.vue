@@ -15,7 +15,7 @@ const seats = [
             aria-hidden="true"
         ></div>
 
-        <div class="mx-auto max-w-6xl">
+        <div class="mx-auto max-w-7xl">
             <p
                 v-reveal
                 class="inline-flex items-center gap-2 rounded-full bg-white/8 px-3.5 py-1.5 font-[Montserrat] text-xs font-extrabold tracking-[0.12em] text-[#bef264] uppercase ring-1 ring-white/15"

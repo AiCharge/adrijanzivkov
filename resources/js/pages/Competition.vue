@@ -125,7 +125,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             class="fixed inset-x-0 top-0 z-40 transition duration-300"
             :class="hasScrolled ? 'bg-white/80 shadow-[0_1px_0_rgba(10,31,20,.08)] backdrop-blur-lg' : ''"
         >
-            <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+            <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
                 <button
                     type="button"
                     class="flex cursor-pointer items-center gap-2.5 text-sm font-medium tracking-tight"
@@ -147,7 +147,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
         </nav>
 
         <header
-            class="relative isolate mx-auto grid min-h-svh max-w-6xl content-center px-5 pt-24 pb-10 sm:px-8 lg:grid-cols-[0.9fr_1fr] lg:items-center lg:gap-12 lg:pt-16"
+            class="relative isolate mx-auto grid min-h-svh max-w-7xl content-center px-5 pt-24 pb-10 sm:px-8 lg:grid-cols-[0.9fr_1fr] lg:items-center lg:gap-12 lg:pt-16"
         >
             <div>
                 <p
@@ -220,12 +220,12 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
         <EventTicker />
 
         <section class="px-3 pt-16 sm:px-5 lg:pt-24">
-            <div class="mx-auto max-w-[88rem] rounded-[2.5rem] bg-[#16a34a] px-5 py-14 text-white sm:px-8 lg:py-20">
+            <div class="mx-auto max-w-[96rem] rounded-[2.5rem] bg-[#16a34a] px-5 py-14 text-white sm:px-8 lg:py-20">
                 <EventNumbers />
             </div>
         </section>
 
-        <section class="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-40">
+        <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-40">
             <WordReveal
                 class="max-w-4xl text-[clamp(1.75rem,4.6vw,3.25rem)] leading-[1.16] font-semibold tracking-[-0.035em]"
                 text="Не ти треба искуство. Не ти треба готов бизнис. Ти треба *идеја,* *тим* и *желба* *да* *пробаш.* Сè друго ќе го градиме заедно."
@@ -233,22 +233,22 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
         </section>
 
         <section class="bg-white/70">
-            <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-32">
+            <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
                 <OpenIdeas @start="start()" />
             </div>
         </section>
 
         <section class="px-3 py-16 sm:px-5 lg:py-24">
-            <MentorsSoon class="mx-auto max-w-[88rem]" />
+            <MentorsSoon class="mx-auto max-w-[96rem]" />
         </section>
 
         <section class="bg-white/70">
-            <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-32">
+            <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
                 <PitchMinutes />
             </div>
         </section>
 
-        <section class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-36">
+        <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-36">
             <h2 v-reveal class="max-w-2xl text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
                 Наутро идеја. <span class="text-[#93a39a]">Попладне на сцена.</span>
             </h2>
@@ -256,8 +256,8 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
         </section>
 
         <section class="px-3 sm:px-5">
-            <div class="mx-auto max-w-[88rem] overflow-hidden rounded-[2.5rem] bg-[#054a29] text-white">
-                <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:items-end lg:gap-20 lg:py-28">
+            <div class="mx-auto max-w-[96rem] overflow-hidden rounded-[2.5rem] bg-[#054a29] text-white">
+                <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:items-end lg:gap-20 lg:py-28">
                     <div>
                         <h2 v-reveal class="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
                             Победуваш <span class="text-[#bef264]">уште кога ќе излезеш на сцена.</span>
@@ -281,13 +281,13 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             </div>
         </section>
 
-        <section v-if="isOpen" class="mx-auto max-w-6xl px-5 pt-20 sm:px-8 lg:pt-36">
+        <section v-if="isOpen" class="mx-auto max-w-7xl px-5 pt-20 sm:px-8 lg:pt-36">
             <TeamUp :teams="teams" />
             <DeadlineCountdown :closes-at="closesAt" class="mt-16 lg:mt-24" @start="start()" />
         </section>
 
         <section id="prijava" ref="formSection" class="scroll-mt-[-2rem]">
-            <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-36">
+            <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-36">
                 <ApplicationForm v-if="isOpen" ref="form" :min-members="minMembers" :max-members="maxMembers" />
                 <p v-else class="max-w-2xl text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
                     Пријавувањето е завршено. <span class="text-[#148c4e]">Дојди на 22 декември и поддржи ги тимовите.</span>
@@ -295,7 +295,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             </div>
         </section>
 
-        <section class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-32">
+        <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
             <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-16">
                 <div>
                     <h2 v-reveal>Кој стои <span class="text-[#93a39a]">зад ова?</span></h2>
@@ -325,7 +325,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
         </section>
 
         <section class="bg-white/70">
-            <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[22rem_1fr] lg:gap-24 lg:py-32">
+            <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[22rem_1fr] lg:gap-24 lg:py-32">
                 <img
                     v-reveal
                     src="/images/pages/about-adrijan/5.webp"
@@ -351,18 +351,18 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             </div>
         </section>
 
-        <section class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-32">
+        <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
             <VenueSection />
         </section>
 
-        <section class="mx-auto grid max-w-6xl gap-8 px-5 py-20 sm:px-8 lg:grid-cols-[18rem_1fr] lg:gap-20 lg:py-32">
+        <section class="mx-auto grid max-w-7xl gap-8 px-5 py-20 sm:px-8 lg:grid-cols-[18rem_1fr] lg:gap-20 lg:py-32">
             <h2 v-reveal class="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">Прашања</h2>
             <FaqList />
         </section>
 
         <footer class="border-t border-[#0a1f14]/10">
             <div
-                class="mx-auto flex max-w-6xl flex-col gap-4 px-5 pt-8 pb-28 text-sm text-[#5d7066] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:pb-8"
+                class="mx-auto flex max-w-7xl flex-col gap-4 px-5 pt-8 pb-28 text-sm text-[#5d7066] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:pb-8"
             >
                 <p>
                     Имаш прашање?
