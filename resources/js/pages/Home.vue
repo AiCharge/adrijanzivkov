@@ -3,6 +3,7 @@ import BibleVerseSection from '@/components/pages/home/BibleVerseSection.vue';
 import ContactSection from '@/components/pages/home/ContactSection.vue';
 import DonationNeedsSection from '@/components/pages/home/DonationNeedsSection.vue';
 import HeroSection from '@/components/pages/home/HeroSection.vue';
+import ImpactSection from '@/components/pages/home/ImpactSection.vue';
 import NewsSection from '@/components/pages/home/NewsSection.vue';
 import OurMissionSection from '@/components/pages/home/OurMissionSection.vue';
 import WhoIsAdrijanSection from '@/components/pages/home/WhoIsAdrijanSection.vue';
@@ -28,6 +29,7 @@ defineProps<Props>();
 
     <div>
         <HeroSection />
+        <ImpactSection />
         <NewsSection :news="latestNews" />
         <WhoIsAdrijanSection />
         <BibleVerseSection />

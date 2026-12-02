@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import AppContainer from '@/components/base/containers/AppContainer.vue';
-import WordReveal from '@/components/base/effects/WordReveal.vue';
 import AppSection from '@/components/base/sections/AppSection.vue';
 import HelpCtaSection from '@/components/base/sections/HelpCtaSection.vue';
 import PageHero from '@/components/base/sections/PageHero.vue';
@@ -38,12 +37,12 @@ const values = [
 
 const principles = [
     {
-        title: 'Финансирани од пријатели и семејство',
-        text: 'Фондацијата е финансирана исклучиво преку доброволни донации од пријателите и семејството на Адријан. Не прифаќаме донации од трети лица.',
+        title: 'Поддржани од пријатели, семејство и добри луѓе',
+        text: 'Фондацијата ја поддржуваат пријателите и семејството на Адријан, а поголемите акции и спонзори и добри луѓе кои сакаат да помогнат.',
     },
     {
         title: 'Донациите одат директно до луѓето',
-        text: 'Фондацијата не собира, не прима и не посредува со пари. Секоја донација оди директно од донаторот до лицето во потреба, без посредник.',
+        text: 'Фондацијата не собира, не прима и не посредува со пари. Секоја донација оди директно од донаторот до лицето во потреба или до добавувачот, без посредник.',
     },
     {
         title: 'Нашата улога е видливост',
@@ -75,10 +74,13 @@ const principles = [
     </PageHero>
 
     <AppContainer class="py-20 lg:py-36">
-        <WordReveal
-            class="max-w-4xl text-[clamp(1.5rem,4vw,2.75rem)] leading-[1.2] font-semibold tracking-[-0.035em] text-balance"
-            text='„Во тие кобни моменти, Адријан *херојски* *и* *без* *двоумење* го жртвуваше сопствениот живот, обидувајќи се *да* *спаси* што е можно поголем број луѓе."'
-        />
+        <blockquote
+            v-reveal
+            class="max-w-4xl font-serif text-[clamp(1.5rem,3.8vw,2.6rem)] leading-[1.3] font-normal tracking-[-0.01em] text-balance italic"
+        >
+            „Во тие кобни моменти, Адријан <span class="text-leaf">херојски и без двоумење</span> го жртвуваше сопствениот живот, обидувајќи се
+            <span class="text-leaf">да спаси</span> што е можно поголем број луѓе.“
+        </blockquote>
     </AppContainer>
 
     <AppSection class="bg-mist">
@@ -132,6 +134,49 @@ const principles = [
             </div>
         </AppContainer>
     </AppSection>
+
+    <section class="overflow-hidden">
+        <AppContainer class="pb-16 md:pb-24 lg:pb-32">
+            <h2 v-reveal class="heading">Од нашите акции</h2>
+            <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-[1.3fr_1fr_1fr]">
+                <img
+                    v-reveal
+                    src="/images/pages/home/actions/presents.jpg"
+                    alt="Новогодишни пакетчиња под елка"
+                    loading="lazy"
+                    class="col-span-2 aspect-[4/3] w-full rounded-3xl object-cover object-[50%_80%] lg:col-span-1 lg:row-span-2 lg:aspect-auto lg:h-full"
+                />
+                <img
+                    v-reveal="80"
+                    src="/images/pages/home/actions/food.jpg"
+                    alt="Пакети со храна за семејствата"
+                    loading="lazy"
+                    class="aspect-square w-full rounded-2xl object-cover"
+                />
+                <img
+                    v-reveal="140"
+                    src="/images/pages/home/actions/easter.jpg"
+                    alt="Волонтери со семејство на Велигден"
+                    loading="lazy"
+                    class="aspect-square w-full rounded-2xl object-cover"
+                />
+                <img
+                    v-reveal="200"
+                    src="/images/pages/home/actions/beds.jpg"
+                    alt="Волонтери носат кревети во дом"
+                    loading="lazy"
+                    class="aspect-square w-full rounded-2xl object-cover"
+                />
+                <img
+                    v-reveal="260"
+                    src="/images/pages/home/actions/furniture.jpg"
+                    alt="Волонтери носат мебел во дом"
+                    loading="lazy"
+                    class="aspect-square w-full rounded-2xl object-cover"
+                />
+            </div>
+        </AppContainer>
+    </section>
 
     <section class="px-3 sm:px-5">
         <div class="mx-auto max-w-[88rem] rounded-[2rem] bg-[#04321d] text-white">

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AboutController from '@/actions/App/Http/Controllers/AboutController';
+import { create as competition } from '@/actions/App/Http/Controllers/CompetitionApplicationController';
 import { index as donationNeedsIndex } from '@/actions/App/Http/Controllers/DonationNeedController';
 import HomeController from '@/actions/App/Http/Controllers/HomeController';
 import { index as newsIndex } from '@/actions/App/Http/Controllers/NewsController';
@@ -16,6 +17,7 @@ const links = [
     { label: 'Нашата мисија', href: HomeController.url() + '#our-mission' },
     { label: 'Новости', href: newsIndex.url() },
     { label: 'Донации', href: donationNeedsIndex.url() },
+    { label: 'Натпревар', href: competition.url() },
     { label: 'Контакт', href: HomeController.url() + '#contact' },
 ];
 
@@ -59,7 +61,7 @@ onBeforeUnmount(() => (document.documentElement.style.overflow = ''));
 
 <template>
     <nav
-        class="sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition duration-300"
+        class="sticky top-0 z-40 transition duration-300"
         :class="isRaised ? 'bg-white/85 shadow-[0_1px_0_rgba(10,31,20,.08)] backdrop-blur-lg' : 'bg-white'"
     >
         <AppContainer class="flex h-[4.5rem] items-center justify-between gap-6">
@@ -67,7 +69,7 @@ onBeforeUnmount(() => (document.documentElement.style.overflow = ''));
                 <LogoDark class="h-9 w-auto" />
             </Link>
 
-            <div class="hidden items-center gap-8 lg:flex">
+            <div class="hidden items-center gap-7 lg:flex">
                 <Link
                     v-for="link in links"
                     :key="link.label"

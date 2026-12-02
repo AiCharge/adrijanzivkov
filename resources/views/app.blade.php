@@ -42,6 +42,9 @@
     <link rel="manifest" href="/manifest.webmanifest">
 
 
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=lora:400,500,600,400i,500i&display=swap" rel="stylesheet" />
+
     @routes
     @vite(['resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
     @inertiaHead

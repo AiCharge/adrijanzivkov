@@ -3,7 +3,6 @@ import HomeController from '@/actions/App/Http/Controllers/HomeController';
 import { create as storyCreate } from '@/actions/App/Http/Controllers/StorySubmissionController';
 import AppContainer from '@/components/base/containers/AppContainer.vue';
 import FocusWords from '@/components/base/effects/FocusWords.vue';
-import LivingLines from '@/components/base/effects/LivingLines.vue';
 import { Link } from '@inertiajs/vue3';
 import { ArrowRight } from '@lucide/vue';
 </script>
@@ -35,18 +34,24 @@ import { ArrowRight } from '@lucide/vue';
             </div>
         </div>
 
-        <div class="relative isolate mx-auto w-full max-w-sm animate-rise [animation-delay:250ms] lg:max-w-[25rem]">
-            <LivingLines
-                :show-mark="false"
-                class="absolute! top-1/2 left-1/2 -z-10 h-[150%]! w-[230%]! -translate-x-1/2 -translate-y-1/2 mask-[radial-gradient(closest-side,#000_50%,transparent)]"
-            />
+        <div class="relative mx-auto w-full max-w-md animate-rise [animation-delay:250ms] lg:max-w-none">
             <img
                 src="/images/pages/about-adrijan/5.webp"
                 alt="Адријан Живков се смее, седнат во парк"
                 width="1066"
                 height="1600"
-                class="w-full rounded-3xl"
+                class="ml-auto w-[78%] rounded-3xl"
             />
+            <figure class="absolute bottom-8 left-0 w-[44%] rounded-2xl bg-white p-2 shadow-[0_20px_50px_-20px_rgba(10,31,20,.35)]">
+                <img
+                    src="/images/pages/home/actions/presents.jpg"
+                    alt="Новогодишни пакетчиња под елка"
+                    width="825"
+                    height="1100"
+                    class="aspect-square w-full rounded-xl object-cover object-[50%_80%]"
+                />
+                <figcaption class="px-1.5 pt-2 pb-1 text-xs leading-snug text-soft">500 пакетчиња за неговиот роденден</figcaption>
+            </figure>
         </div>
     </AppContainer>
 </template>

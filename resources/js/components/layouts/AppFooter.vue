@@ -2,6 +2,7 @@
 import AboutController from '@/actions/App/Http/Controllers/AboutController';
 import HomeController from '@/actions/App/Http/Controllers/HomeController';
 import { privacy, terms } from '@/actions/App/Http/Controllers/LegalController';
+import { create as competition } from '@/actions/App/Http/Controllers/CompetitionApplicationController';
 import { index as newsIndex } from '@/actions/App/Http/Controllers/NewsController';
 import { create as storyCreate } from '@/actions/App/Http/Controllers/StorySubmissionController';
 import AppContainer from '@/components/base/containers/AppContainer.vue';
@@ -13,6 +14,7 @@ const navigationLinks = [
     { label: 'Нашата мисија', href: HomeController.url() + '#our-mission' },
     { label: 'За фондацијата', href: AboutController.url() },
     { label: 'Новости', href: newsIndex.url() },
+    { label: 'Натпревар за идеи на млади', href: competition.url() },
     { label: 'Контакт', href: HomeController.url() + '#contact' },
 ];
 

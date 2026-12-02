@@ -18,6 +18,7 @@
     --color-leaf: #148c4e;
     --color-mint: #8ff0b0;
     --font-sans: 'Inter Variable', sans-serif;
+    --font-serif: 'Lora', Georgia, serif;
 
     --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -67,25 +68,27 @@
 }
 
 @utility heading-display {
-    font-size: clamp(2.375rem, 5.6vw, 3.75rem);
-    font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.045em;
+    font-family: var(--font-serif);
+    font-size: clamp(2.375rem, 5.4vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
     text-wrap: balance;
 }
 
 @utility heading {
-    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.035em;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3.3vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
     text-wrap: balance;
 }
 
 body {
     font-family: var(--font-sans);
     font-optical-sizing: auto;
-    letter-spacing: -0.011em;
+    letter-spacing: -0.006em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     color: var(--color-ink);

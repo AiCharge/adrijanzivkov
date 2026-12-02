@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import AppContainer from '@/components/base/containers/AppContainer.vue';
-import WordReveal from '@/components/base/effects/WordReveal.vue';
 import AppSection from '@/components/base/sections/AppSection.vue';
 </script>
 
 <template>
     <AppSection id="about-adrijan" class="bg-mist">
         <AppContainer>
-            <WordReveal
-                class="max-w-4xl text-[clamp(1.5rem,4vw,2.75rem)] leading-[1.2] font-semibold tracking-[-0.035em] text-balance"
-                text='„Во тие кобни моменти, Адријан *херојски* *и* *без* *двоумење* го жртвуваше сопствениот живот, обидувајќи се *да* *спаси* што е можно поголем број луѓе."'
-            />
+            <blockquote
+                v-reveal
+                class="max-w-4xl font-serif text-[clamp(1.5rem,3.8vw,2.6rem)] leading-[1.3] font-normal tracking-[-0.01em] text-balance italic"
+            >
+                „Во тие кобни моменти, Адријан <span class="text-leaf">херојски и без двоумење</span> го жртвуваше сопствениот живот, обидувајќи се
+                <span class="text-leaf">да спаси</span> што е можно поголем број луѓе.“
+            </blockquote>
 
             <div class="mt-20 grid items-center gap-12 lg:mt-32 lg:grid-cols-[24rem_1fr] lg:gap-24">
                 <div v-reveal>

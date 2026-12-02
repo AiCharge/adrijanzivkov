@@ -44,8 +44,11 @@ const pillars = [
                         <span class="font-medium text-white">{{ pillar.strong }}</span> {{ pillar.text }}
                     </p>
                     <p v-reveal="300" class="py-8 text-xl leading-relaxed text-white/60 last:pb-0">
-                        Фондацијата е финансирана исклучиво преку доброволни донации од пријателите и семејството на Адријан.
-                        <strong class="font-medium text-mint">Не прифаќаме донации од трети лица.</strong>
+                        Фондацијата ја поддржуваат пријателите и семејството на Адријан, а поголемите акции и спонзори и добри луѓе кои сакаат да
+                        помогнат.
+                        <strong class="font-medium text-mint"
+                            >Фондацијата не прима пари. Секоја донација оди директно до лицето во потреба или до добавувачот, без посредник.</strong
+                        >
                     </p>
                 </div>
             </AppContainer>

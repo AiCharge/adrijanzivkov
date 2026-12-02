@@ -13,7 +13,7 @@ const words = computed(() => [
 <template>
     <span>
         <template v-for="(word, index) in words" :key="index"
-            ><span class="inline-block animate-focus-in" :class="{ 'text-faint': word.muted }" :style="{ animationDelay: `${80 + index * 65}ms` }">{{
+            ><span class="inline-block animate-rise" :class="{ 'text-faint': word.muted }" :style="{ animationDelay: `${80 + index * 65}ms` }">{{
                 word.text
             }}</span
             >{{ ' ' }}</template
