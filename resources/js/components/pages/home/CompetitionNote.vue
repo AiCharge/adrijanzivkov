@@ -30,9 +30,9 @@ const status = computed(() => {
             class="group grid gap-6 rounded-3xl bg-mist p-7 transition-colors duration-300 hover:bg-[#f1ebe0] sm:p-10 md:grid-cols-[1fr_auto] md:items-center md:gap-12"
         >
             <div>
-                <p class="text-[15px] text-leaf">22 декември, Амор, Кочани</p>
+                <p class="text-[15px] text-leaf">Натпревар за млади, 22 декември, Амор, Кочани</p>
                 <h2 class="mt-2 font-serif text-[clamp(1.5rem,2.8vw,2rem)] leading-tight font-medium tracking-[-0.015em] text-balance">
-                    Натпревар за идеи на млади, во чест на Адријан
+                    Сподели идеја, изгради бизнис
                 </h2>
                 <p class="mt-3 max-w-xl leading-relaxed text-soft">
                     Адријан веруваше во добрите идеи. Затоа младите од Кочани ќе ги претстават своите пред публика и жири, а трите најдобри тима

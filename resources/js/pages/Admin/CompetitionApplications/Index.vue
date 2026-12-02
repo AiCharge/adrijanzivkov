@@ -30,7 +30,7 @@ function statusOption(value: string): CompetitionApplicationStatusOptionInterfac
 
 <template>
     <div class="space-y-6">
-        <PageHeader title="Пријави за натпревар" description="Тимовите пријавени за Натпреварот за идеи на млади." />
+        <PageHeader title="Пријави за натпревар" description="Тимовите пријавени за „Сподели идеја, изгради бизнис“." />
 
         <Card class="gap-0 py-0">
             <CardContent class="flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center">

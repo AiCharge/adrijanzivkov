@@ -14,7 +14,7 @@ const navigationLinks = [
     { label: 'Нашата мисија', href: HomeController.url() + '#our-mission' },
     { label: 'За фондацијата', href: AboutController.url() },
     { label: 'Новости', href: newsIndex.url() },
-    { label: 'Натпревар за идеи на млади', href: competition.url() },
+    { label: 'Сподели идеја, изгради бизнис', href: competition.url() },
     { label: 'Контакт', href: HomeController.url() + '#contact' },
 ];
 

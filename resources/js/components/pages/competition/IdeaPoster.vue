@@ -48,7 +48,7 @@ function onPointerMove(event: PointerEvent): void {
 
         <div class="flex items-center gap-3 text-xs leading-snug font-medium text-white/80">
             <CompetitionMark class="size-8 text-white" />
-            <span>Натпревар за идеи<br />на млади</span>
+            <span>Сподели идеја,<br />изгради бизнис</span>
         </div>
 
         <p

@@ -21,7 +21,7 @@ class CompetitionApplicationController extends Controller
             'teams' => CompetitionApplication::query()->whereNot('status', CompetitionApplicationStatus::Rejected)->count(),
         ])->withViewData([
             'meta' => [
-                'title' => 'Натпревар за идеи на млади',
+                'title' => 'Сподели идеја, изгради бизнис',
                 'description' => 'Имаш идеја, ама не знаеш од каде да почнеш? Почни тука. Еден ден со ментори, сцена за твојата идеја и 1.000 евра награди. Бесплатно, 22 декември во Кочани.',
                 'image' => url('/images/meta/natprevar.jpg'),
             ],

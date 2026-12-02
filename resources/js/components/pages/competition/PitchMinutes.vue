@@ -59,8 +59,8 @@ const active = computed(() => Math.min(2, Math.floor(progress.value * 3)));
             <li
                 v-for="(part, index) in parts"
                 :key="part.title"
-                class="relative overflow-hidden rounded-2xl p-6 ring-1 transition duration-500"
-                :class="index === active ? 'bg-[#054a29] text-white ring-[#054a29]' : 'bg-white ring-[#0a1f14]/10'"
+                class="relative overflow-hidden rounded-2xl p-6 ring-2 transition duration-500"
+                :class="index === active ? 'bg-[#054a29] text-white shadow-[5px_5px_0_0_#bef264] ring-[#054a29]' : 'bg-white ring-[#0a1f14]'"
             >
                 <p class="text-sm font-medium tabular-nums" :class="index === active ? 'text-[#8ff0b0]' : 'text-[#148c4e]'">
                     {{ index }}:00 – {{ index + 1 }}:00

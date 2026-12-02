@@ -14,7 +14,7 @@
         { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
     ],
     "shortcuts": [
-        { "name": "Натпревар за идеи на млади", "url": "/natprevar" },
+        { "name": "Сподели идеја, изгради бизнис", "url": "/natprevar" },
         { "name": "Новости", "url": "/news" }
     ]
 }

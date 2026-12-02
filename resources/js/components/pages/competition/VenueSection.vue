@@ -1,0 +1,47 @@
+<script setup lang="ts">
+import { ArrowUpRight, MapPin } from '@lucide/vue';
+
+/** Where the day happens. Photos of the room go here once the venue sends them. */
+const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Амор, Крижевска 15, Кочани');
+</script>
+
+<template>
+    <div class="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
+        <div>
+            <p v-reveal class="font-[Montserrat] text-sm font-extrabold tracking-[0.08em] text-[#16a34a] uppercase">Каде</p>
+            <h2 v-reveal="60" class="mt-3">Амор, Кочани</h2>
+            <p v-reveal="120" class="mt-5 max-w-md text-lg leading-relaxed text-[#4c6156]">
+                Конференциската сала на ресторанот Амор, во центарот на Кочани. Цел ден е наша: работа во тимови, ручек и сцена за финалето.
+            </p>
+            <dl v-reveal="180" class="mt-8 grid grid-cols-2 gap-6 border-t border-[#0a1f14]/10 pt-6">
+                <div>
+                    <dt class="text-sm text-[#5d7066]">Адреса</dt>
+                    <dd class="mt-1 font-semibold">ул. Крижевска 15, Кочани</dd>
+                </div>
+                <div>
+                    <dt class="text-sm text-[#5d7066]">Кога</dt>
+                    <dd class="mt-1 font-semibold">22 декември, 11:00–16:30</dd>
+                </div>
+            </dl>
+            <a
+                v-reveal="240"
+                :href="mapUrl"
+                target="_blank"
+                rel="noopener"
+                class="group mt-8 inline-flex items-center gap-2 rounded-xl bg-[#054a29] px-5 py-3 text-[15px] font-medium text-white transition hover:bg-[#0b6a3d] active:scale-[.98]"
+            >
+                <MapPin class="size-4" />
+                Отвори на мапа
+                <ArrowUpRight class="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+        </div>
+
+        <div v-reveal="100" class="relative isolate grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl bg-[#04321d] text-white">
+            <div class="absolute inset-0 -z-10 bg-radial-[at_50%_45%] from-[#16a34a]/45 to-transparent to-70%"></div>
+            <div class="text-center">
+                <p class="font-[Montserrat] text-[clamp(3rem,8vw,5.5rem)] leading-none font-black tracking-[-0.03em] uppercase">22.12</p>
+                <p class="mt-3 font-[Montserrat] text-sm font-extrabold tracking-[0.12em] text-[#86efac] uppercase">Амор &bull; Кочани</p>
+            </div>
+        </div>
+    </div>
+</template>

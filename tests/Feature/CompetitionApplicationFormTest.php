@@ -108,8 +108,8 @@ it('accepts five members and minors with consent', function () {
         ->has_minors->toBeTrue();
 });
 
-it('takes applications until the end of 15 December in Skopje', function () {
-    Date::setTestNow(Date::parse('2026-12-15 23:59:59', 'Europe/Skopje'));
+it('takes applications until the end of 17 December in Skopje', function () {
+    Date::setTestNow(Date::parse('2026-12-17 23:59:59', 'Europe/Skopje'));
 
     $this->post(route('competition-applications.store'), validCompetitionApplication())->assertSessionHasNoErrors();
 
@@ -117,7 +117,7 @@ it('takes applications until the end of 15 December in Skopje', function () {
 });
 
 it('refuses applications after the deadline', function () {
-    Date::setTestNow(Date::parse('2026-12-16 00:00:00', 'Europe/Skopje'));
+    Date::setTestNow(Date::parse('2026-12-18 00:00:00', 'Europe/Skopje'));
 
     $this->get(route('competition-applications.create'))
         ->assertInertia(fn (Assert $page) => $page->where('isOpen', false));
