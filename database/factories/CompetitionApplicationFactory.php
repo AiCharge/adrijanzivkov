@@ -26,7 +26,6 @@ class CompetitionApplicationFactory extends Factory
             'phone' => '+389 70 000 000',
             'email' => fake()->safeEmail(),
             'school' => fake()->company(),
-            'has_minors' => false,
         ];
     }
 }

@@ -27,8 +27,7 @@ class StoreCompetitionApplicationRequest extends FormRequest
             'phone' => ['required', 'string', 'max:50'],
             'email' => ['nullable', 'email', 'max:255'],
             'school' => ['nullable', 'string', 'max:150'],
-            'has_minors' => ['required', 'boolean'],
-            'parental_consent' => ['accepted_if:has_minors,true'],
+            'within_age' => ['accepted'],
             'agreed' => ['accepted'],
         ];
     }
@@ -68,9 +67,7 @@ class StoreCompetitionApplicationRequest extends FormRequest
             'email.email' => 'Провери ја е-поштата.',
             'email.max' => 'Е-поштата е предолга.',
             'school.max' => 'Името на училиштето е предолго.',
-            'has_minors.required' => 'Одбери еден одговор.',
-            'has_minors.boolean' => 'Одбери еден одговор.',
-            'parental_consent.accepted_if' => 'За членовите помлади од 18 години е потребна согласност од родител.',
+            'within_age.accepted' => 'Натпреварот е за млади до 20 години.',
             'agreed.accepted' => 'Мора да се согласите со Условите на користење и Политиката за приватност.',
         ];
     }

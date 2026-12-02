@@ -67,7 +67,7 @@ const closingDay = computed(() => {
             >
                 Пријави се сега &rarr;
             </button>
-            <p class="text-white/70">Бесплатно, за тимови од 3 до 5 члена.</p>
+            <p class="text-white/70">Бесплатно, за тимови од 3 до 5 члена, до 20 години.</p>
         </div>
     </div>
 </template>

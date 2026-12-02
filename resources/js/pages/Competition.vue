@@ -73,9 +73,9 @@ const facts = [
 ];
 
 const gains = [
-    { title: 'Ментор до тебе', text: 'Претприемач кој цел ден работи со вашиот тим.' },
-    { title: 'Прва сцена', text: 'Твојата идеја пред публика, жири и гости.' },
-    { title: 'Сертификат', text: 'За биографијата и за пријавата на факултет.' },
+    { title: 'Знаење', text: 'Што ќе научиш цел ден од менторите, од идеја до вистински план.' },
+    { title: 'Храброст', text: 'Првото претставување пред публика, жири и гости.' },
+    { title: 'Сертификат', text: 'Со твоето име, за твоето CV.' },
     { title: 'Познанства', text: 'Луѓе кои можат да ти отворат врата понатаму.' },
 ];
 
@@ -146,7 +146,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                 </p>
 
                 <p class="rise mt-6 font-[Montserrat] text-sm font-extrabold tracking-[0.08em] text-[#16a34a] uppercase" style="--delay: 80ms">
-                    Натпревар за млади &bull; 22 декември
+                    Натпревар за млади до 20 години &bull; 22 декември
                 </p>
                 <h1 class="mt-3 font-[Montserrat] text-[clamp(2.25rem,5.4vw,3.9rem)] leading-[1.02] font-black tracking-[-0.025em] uppercase">
                     <template v-for="(word, index) in titleWords" :key="index"
@@ -222,8 +222,8 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             </div>
         </section>
 
-        <section class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-32">
-            <MentorsSoon />
+        <section class="px-3 py-16 sm:px-5 lg:py-24">
+            <MentorsSoon class="mx-auto max-w-[88rem]" />
         </section>
 
         <section class="bg-white/70">
@@ -246,7 +246,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                         <h2 v-reveal class="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
                             Победуваш <span class="text-[#bef264]">уште кога ќе излезеш на сцена.</span>
                         </h2>
-                        <p v-reveal="80" class="mt-5 max-w-sm leading-relaxed text-white/70">Ова го носиш дома секако, без разлика на местото:</p>
+                        <p v-reveal="80" class="mt-5 max-w-sm leading-relaxed text-white/70">Без разлика на местото, од овој ден си носиш:</p>
                         <ul class="mt-7 grid gap-x-6 gap-y-5 sm:grid-cols-2">
                             <li v-for="(gain, index) in gains" :key="gain.title" v-reveal="140 + index * 80" class="border-t border-white/12 pt-4">
                                 <span class="block font-[Montserrat] font-extrabold tracking-tight text-[#bef264] uppercase">{{ gain.title }}</span>
@@ -284,7 +284,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                 <div>
                     <h2 v-reveal>Кој стои <span class="text-[#93a39a]">зад ова?</span></h2>
                     <p v-reveal="80" class="mt-5 max-w-md text-lg leading-relaxed text-[#4c6156]">
-                        Пријателите на Адријан. Лани за неговиот роденден подаривме 500 пакетчиња на децата, годинава ви даваме сцена за вашите идеи.
+                        Пријателите на Адријан. Лани за неговиот роденден подаривме 500 пакетчиња на децата, годинава ви даваме шанса за вашите идеи.
                     </p>
                 </div>
                 <div class="relative h-[24rem] sm:h-[28rem]">

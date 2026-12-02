@@ -10,7 +10,6 @@ export interface CompetitionApplicationInterface {
     phone: string;
     email: string | null;
     school: string | null;
-    has_minors: boolean;
     status: string;
     notes: string | null;
     created_at: string;

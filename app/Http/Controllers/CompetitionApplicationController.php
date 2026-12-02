@@ -30,7 +30,7 @@ class CompetitionApplicationController extends Controller
 
     public function store(StoreCompetitionApplicationRequest $request): RedirectResponse
     {
-        CompetitionApplication::create($request->safe()->except(['parental_consent', 'agreed']));
+        CompetitionApplication::create($request->safe()->except(['within_age', 'agreed']));
 
         return redirect()->route('competition-applications.create')
             ->with('success', 'Пријавата е примена.');

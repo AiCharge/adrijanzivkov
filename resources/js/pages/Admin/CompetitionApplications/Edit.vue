@@ -79,12 +79,6 @@ function submit(): void {
                             <dt class="text-muted-foreground">Училиште или факултет</dt>
                             <dd class="font-medium">{{ competitionApplication.school }}</dd>
                         </div>
-                        <div class="space-y-1">
-                            <dt class="text-muted-foreground">Членови помлади од 18 години</dt>
-                            <dd class="font-medium">
-                                {{ competitionApplication.has_minors ? 'Да, потребна е потпишана согласност од родител' : 'Не' }}
-                            </dd>
-                        </div>
                     </dl>
                 </CardContent>
             </Card>

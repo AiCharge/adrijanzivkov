@@ -18,8 +18,7 @@ function validCompetitionApplication(array $attributes = []): array
         'phone' => '070 000 000',
         'email' => '',
         'school' => '',
-        'has_minors' => false,
-        'parental_consent' => false,
+        'within_age' => true,
         'agreed' => true,
         ...$attributes,
     ];
@@ -52,7 +51,6 @@ it('stores an application as new', function () {
     expect(CompetitionApplication::sole())
         ->team_name->toBe('Осогово')
         ->members->toBe(['Ана Петрова', 'Марко Марковски', 'Вера Илиева'])
-        ->has_minors->toBeFalse()
         ->email->toBeNull()
         ->status->toBe(CompetitionApplicationStatus::New);
 });
@@ -72,7 +70,7 @@ it('requires the fields of an application', function () {
             'team_name' => 'Дајте му име на тимот.',
             'members' => 'Тимот треба да има најмалку 3 члена.',
             'phone' => 'Остави телефонски број за да те добиеме.',
-            'has_minors' => 'Одбери еден одговор.',
+            'within_age' => 'Натпреварот е за млади до 20 години.',
             'agreed' => 'Мора да се согласите со Условите на користење и Политиката за приватност.',
         ]);
 
@@ -90,22 +88,15 @@ it('refuses an invalid field', function (array $attributes, array $errors) {
     'a member without a name' => [['members' => ['Ана', '', 'Вера']], ['members.1' => 'Напиши име и презиме.']],
     'a wrong email' => [['email' => 'lose'], ['email' => 'Провери ја е-поштата.']],
     'an idea that is too long' => [['idea' => str_repeat('а', 2001)], ['idea' => 'Идејата може да содржи најмногу 2000 знаци.']],
-    'minors without consent' => [
-        ['has_minors' => true],
-        ['parental_consent' => 'За членовите помлади од 18 години е потребна согласност од родител.'],
-    ],
+    'a team older than 20' => [['within_age' => false], ['within_age' => 'Натпреварот е за млади до 20 години.']],
 ]);
 
-it('accepts five members and minors with consent', function () {
+it('accepts five members', function () {
     $this->post(route('competition-applications.store'), validCompetitionApplication([
         'members' => ['Ана', 'Марко', 'Вера', 'Илија', 'Мила'],
-        'has_minors' => true,
-        'parental_consent' => true,
     ]))->assertSessionHasNoErrors();
 
-    expect(CompetitionApplication::sole())
-        ->members->toHaveCount(5)
-        ->has_minors->toBeTrue();
+    expect(CompetitionApplication::sole())->members->toHaveCount(5);
 });
 
 it('takes applications until the end of 17 December in Skopje', function () {

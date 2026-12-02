@@ -11,7 +11,7 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICom
             <p v-reveal class="font-[Montserrat] text-sm font-extrabold tracking-[0.08em] text-[#16a34a] uppercase">Каде</p>
             <h2 v-reveal="60" class="mt-3">Амор, Кочани</h2>
             <p v-reveal="120" class="mt-5 max-w-md text-lg leading-relaxed text-[#4c6156]">
-                Конференциската сала на ресторанот Амор, во центарот на Кочани. Цел ден е наша: работа во тимови, ручек и сцена за финалето.
+                Конференциската сала на ресторанот Амор, во Кочани. Цел ден е наша: работа во тимови, ручек и сцена за финалето.
             </p>
             <dl v-reveal="180" class="mt-8 grid grid-cols-2 gap-6 border-t border-[#0a1f14]/10 pt-6">
                 <div>

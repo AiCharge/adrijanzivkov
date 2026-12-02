@@ -29,8 +29,7 @@ const form = useForm({
     phone: '',
     email: '',
     school: '',
-    has_minors: null as boolean | null,
-    parental_consent: false,
+    within_age: false,
     agreed: false,
 });
 
@@ -46,7 +45,7 @@ const progress = computed(() => {
         form.team_name.trim() !== '',
         ...form.members.slice(0, props.minMembers).map((member) => member.trim() !== ''),
         form.phone.trim() !== '',
-        form.has_minors !== null,
+        form.within_age,
         form.agreed,
     ];
 
@@ -389,53 +388,20 @@ const inputClass =
                             </div>
 
                             <div v-else class="mt-8 space-y-7">
-                                <div role="radiogroup" aria-labelledby="minors-label">
-                                    <p id="minors-label" class="text-lg font-medium">Дали некој од тимот има помалку од 18 години?</p>
-                                    <div class="mt-4 flex gap-3">
-                                        <label
-                                            v-for="option in [
-                                                { label: 'Да', value: true },
-                                                { label: 'Не', value: false },
-                                            ]"
-                                            :key="option.label"
-                                            class="cursor-pointer rounded-2xl px-9 py-3 text-base font-bold ring-2 transition duration-300 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#1f9d5b]"
-                                            :class="
-                                                form.has_minors === option.value
-                                                    ? 'bg-[#054a29] text-white shadow-[4px_4px_0_0_#bef264] ring-[#054a29]'
-                                                    : 'ring-[#0a1f14] hover:shadow-[4px_4px_0_0_#054a29]'
-                                            "
-                                        >
-                                            <input
-                                                v-model="form.has_minors"
-                                                type="radio"
-                                                name="has_minors"
-                                                class="sr-only"
-                                                :value="option.value"
-                                                :aria-invalid="!!errors.has_minors"
-                                                @change="form.clearErrors('has_minors', 'parental_consent')"
-                                            />
-                                            {{ option.label }}
-                                        </label>
-                                    </div>
-                                    <p v-if="errors.has_minors" class="mt-3 text-sm text-[#c2372c]">{{ errors.has_minors }}</p>
-                                </div>
-
-                                <div v-if="form.has_minors">
+                                <div>
                                     <label class="flex cursor-pointer items-start gap-4">
                                         <input
-                                            v-model="form.parental_consent"
-                                            name="parental_consent"
+                                            v-model="form.within_age"
+                                            name="within_age"
                                             type="checkbox"
+                                            data-first
                                             class="mt-1 size-5 shrink-0 accent-[#148c4e]"
-                                            :aria-invalid="!!errors.parental_consent"
+                                            :aria-invalid="!!errors.within_age"
                                         />
-                                        <span class="leading-relaxed text-[#3f5348]"
-                                            >Родителите на членовите помлади од 18 години се согласни и ќе донесеме потпишана согласност.</span
-                                        >
+                                        <span class="leading-relaxed text-[#3f5348]">Сите членови на тимот имаат најмногу 20 години.</span>
                                     </label>
-                                    <p v-if="errors.parental_consent" class="mt-2 text-sm text-[#c2372c]">{{ errors.parental_consent }}</p>
+                                    <p v-if="errors.within_age" class="mt-2 text-sm text-[#c2372c]">{{ errors.within_age }}</p>
                                 </div>
-
                                 <div>
                                     <label class="flex cursor-pointer items-start gap-4">
                                         <input

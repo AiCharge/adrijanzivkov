@@ -37,7 +37,6 @@ class CompetitionApplication extends Model
     {
         return [
             'members' => 'array',
-            'has_minors' => 'boolean',
             'status' => CompetitionApplicationStatus::class,
         ];
     }
