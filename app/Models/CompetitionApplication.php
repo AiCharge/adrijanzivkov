@@ -23,6 +23,11 @@ class CompetitionApplication extends Model
         return Date::parse(config('competition.applications_close_at'), config('competition.timezone'));
     }
 
+    public static function hasEnded(): bool
+    {
+        return Date::now()->greaterThan(Date::parse(config('competition.ends_at'), config('competition.timezone')));
+    }
+
     public static function isOpen(): bool
     {
         return Date::now()->lessThanOrEqualTo(self::closesAt());

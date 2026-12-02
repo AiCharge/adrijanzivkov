@@ -14,7 +14,7 @@ import { ArrowRight } from '@lucide/vue';
                 </p>
                 <Link
                     :href="storyCreate.url()"
-                    class="group mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-[15px] font-medium text-primary transition hover:bg-mint active:scale-[.98]"
+                    class="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-[15px] font-medium text-primary transition hover:bg-mint active:scale-[.98]"
                 >
                     Побарај помош
                     <ArrowRight class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />

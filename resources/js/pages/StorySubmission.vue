@@ -50,7 +50,7 @@ function submit(): void {
                         enter-from-class="opacity-0 -translate-y-2"
                         enter-to-class="opacity-100 translate-y-0"
                     >
-                        <div v-if="successMessage" class="mb-8 flex items-start gap-3 rounded-xl bg-primary-light px-5 py-4">
+                        <div v-if="successMessage" class="mb-8 flex items-start gap-3 rounded-full bg-primary-light px-5 py-4">
                             <svg class="mt-0.5 h-5 w-5 shrink-0 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m4.5 12.75 6 6 9-13.5" />
                             </svg>
@@ -129,7 +129,7 @@ function submit(): void {
                         <button
                             type="submit"
                             :disabled="form.processing"
-                            class="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-[15px] font-medium text-white transition hover:bg-primary-hover active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                            class="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[15px] font-medium text-white transition hover:bg-primary-hover active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                         >
                             <svg v-if="form.processing" class="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />

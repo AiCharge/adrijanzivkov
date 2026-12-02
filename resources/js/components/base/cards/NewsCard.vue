@@ -15,12 +15,7 @@ withDefaults(defineProps<Props>(), { large: false });
 <template>
     <Link :href="newsShow.url({ news: news.slug })" class="group block">
         <div class="overflow-hidden rounded-2xl bg-mist" :class="large ? 'aspect-4/3 sm:rounded-3xl' : 'aspect-3/2'">
-            <img
-                :src="news.main_image_url || ''"
-                :alt="news.title"
-                loading="lazy"
-                class="size-full object-cover transition-transform duration-700 ease-(--ease-soft) group-hover:scale-[1.03]"
-            />
+            <img :src="news.main_image_url || ''" :alt="news.title" loading="lazy" class="size-full object-cover" />
         </div>
         <p class="mt-5 text-sm text-soft">{{ dayjs(news.created_at).format('D MMMM YYYY') }}</p>
         <h3

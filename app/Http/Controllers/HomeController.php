@@ -2,20 +2,29 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\CompetitionApplicationStatus;
+use App\Models\CompetitionApplication;
 use App\Models\DonationNeed;
 use App\Models\News;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class HomeController extends Controller
 {
-    public function __invoke()
+    public function __invoke(): Response
     {
-        $latestNews = News::latest()->take(3)->get();
-        $donationNeeds = DonationNeed::notArchived()->latest()->take(6)->get();
-
         return Inertia::render('Home', [
-            'latestNews' => $latestNews,
-            'donationNeeds' => $donationNeeds,
+            'latestNews' => News::latest()->take(3)->get(),
+            'actions' => [
+                'count' => News::count(),
+                'since' => News::oldest()->value('created_at'),
+            ],
+            'competition' => CompetitionApplication::hasEnded() ? null : [
+                'isOpen' => CompetitionApplication::isOpen(),
+                'closesAt' => CompetitionApplication::closesAt()->toIso8601String(),
+                'teams' => CompetitionApplication::query()->whereNot('status', CompetitionApplicationStatus::Rejected)->count(),
+            ],
+            'donationNeeds' => DonationNeed::notArchived()->latest()->take(6)->get(),
         ])->withViewData([
             'meta' => [
                 'title' => 'Почетна',

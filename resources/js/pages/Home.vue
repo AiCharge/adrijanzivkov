@@ -3,10 +3,11 @@ import BibleVerseSection from '@/components/pages/home/BibleVerseSection.vue';
 import ContactSection from '@/components/pages/home/ContactSection.vue';
 import DonationNeedsSection from '@/components/pages/home/DonationNeedsSection.vue';
 import HeroSection from '@/components/pages/home/HeroSection.vue';
-import ImpactSection from '@/components/pages/home/ImpactSection.vue';
+import CompetitionNote from '@/components/pages/home/CompetitionNote.vue';
 import NewsSection from '@/components/pages/home/NewsSection.vue';
 import OurMissionSection from '@/components/pages/home/OurMissionSection.vue';
 import WhoIsAdrijanSection from '@/components/pages/home/WhoIsAdrijanSection.vue';
+import type { HomeActionsInterface, HomeCompetitionInterface } from '@/interfaces/home-interface';
 import type { DonationNeedInterface } from '@/interfaces/donation-need-interface';
 import type { NewsInterface } from '@/interfaces/news-interface';
 import DefaultLayout from '@/layouts/DefaultLayout.vue';
@@ -18,6 +19,8 @@ defineOptions({
 
 interface Props {
     latestNews?: NewsInterface[];
+    actions: HomeActionsInterface;
+    competition: HomeCompetitionInterface | null;
     donationNeeds?: DonationNeedInterface[];
 }
 
@@ -29,8 +32,8 @@ defineProps<Props>();
 
     <div>
         <HeroSection />
-        <ImpactSection />
-        <NewsSection :news="latestNews" />
+        <NewsSection :news="latestNews" :actions="actions" />
+        <CompetitionNote v-if="competition" :competition="competition" />
         <WhoIsAdrijanSection />
         <BibleVerseSection />
         <OurMissionSection />

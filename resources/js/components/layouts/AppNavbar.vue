@@ -86,7 +86,7 @@ onBeforeUnmount(() => (document.documentElement.style.overflow = ''));
                 </Link>
                 <Link
                     :href="HomeController.url() + '#donations'"
-                    class="rounded-xl bg-primary px-4 py-2.5 text-[15px] font-medium whitespace-nowrap text-white transition hover:bg-primary-hover active:scale-[.98]"
+                    class="rounded-full bg-primary px-4 py-2.5 text-[15px] font-medium whitespace-nowrap text-white transition hover:bg-primary-hover active:scale-[.98]"
                 >
                     Донирај
                 </Link>
@@ -169,10 +169,15 @@ onBeforeUnmount(() => (document.documentElement.style.overflow = ''));
                     </nav>
 
                     <div class="mt-auto grid gap-3 pt-8 text-center text-[15px] font-medium">
-                        <Link :href="HomeController.url() + '#donations'" class="rounded-xl bg-primary py-3.5 text-white" @click="isMenuOpen = false"
+                        <Link
+                            :href="HomeController.url() + '#donations'"
+                            class="rounded-full bg-primary py-3.5 text-white"
+                            @click="isMenuOpen = false"
                             >Донирај</Link
                         >
-                        <Link :href="storyCreate.url()" class="rounded-xl py-3.5 ring-1 ring-ink/15" @click="isMenuOpen = false">Побарај помош</Link>
+                        <Link :href="storyCreate.url()" class="rounded-full py-3.5 ring-1 ring-ink/15" @click="isMenuOpen = false"
+                            >Побарај помош</Link
+                        >
                     </div>
                 </div>
             </Transition>

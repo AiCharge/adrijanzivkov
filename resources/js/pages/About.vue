@@ -4,11 +4,15 @@ import AppSection from '@/components/base/sections/AppSection.vue';
 import HelpCtaSection from '@/components/base/sections/HelpCtaSection.vue';
 import PageHero from '@/components/base/sections/PageHero.vue';
 import DefaultLayout from '@/layouts/DefaultLayout.vue';
-import { Head } from '@inertiajs/vue3';
+import { index as newsIndex, show as newsShow } from '@/actions/App/Http/Controllers/NewsController';
+import type { NewsInterface } from '@/interfaces/news-interface';
+import { Head, Link } from '@inertiajs/vue3';
 
 defineOptions({
     layout: DefaultLayout,
 });
+
+defineProps<{ actions: NewsInterface[] }>();
 
 const facts = [
     { label: 'Основана', value: '2025 година', text: 'Во чест на Адријан Живков, по трагедијата во Кочани.' },
@@ -135,45 +139,29 @@ const principles = [
         </AppContainer>
     </AppSection>
 
-    <section class="overflow-hidden">
+    <section v-if="actions.length > 0">
         <AppContainer class="pb-16 md:pb-24 lg:pb-32">
-            <h2 v-reveal class="heading">Од нашите акции</h2>
+            <div class="flex items-end justify-between gap-6">
+                <h2 v-reveal class="heading">Од нашите акции</h2>
+                <Link :href="newsIndex.url()" class="hidden pb-1 text-[15px] font-medium text-leaf hover:text-primary sm:block">Сите акции</Link>
+            </div>
             <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-[1.3fr_1fr_1fr]">
-                <img
+                <Link
+                    v-for="(action, index) in actions"
+                    :key="action.id"
                     v-reveal
-                    src="/images/pages/home/actions/presents.jpg"
-                    alt="Новогодишни пакетчиња под елка"
-                    loading="lazy"
-                    class="col-span-2 aspect-[4/3] w-full rounded-3xl object-cover object-[50%_80%] lg:col-span-1 lg:row-span-2 lg:aspect-auto lg:h-full"
-                />
-                <img
-                    v-reveal="80"
-                    src="/images/pages/home/actions/food.jpg"
-                    alt="Пакети со храна за семејствата"
-                    loading="lazy"
-                    class="aspect-square w-full rounded-2xl object-cover"
-                />
-                <img
-                    v-reveal="140"
-                    src="/images/pages/home/actions/easter.jpg"
-                    alt="Волонтери со семејство на Велигден"
-                    loading="lazy"
-                    class="aspect-square w-full rounded-2xl object-cover"
-                />
-                <img
-                    v-reveal="200"
-                    src="/images/pages/home/actions/beds.jpg"
-                    alt="Волонтери носат кревети во дом"
-                    loading="lazy"
-                    class="aspect-square w-full rounded-2xl object-cover"
-                />
-                <img
-                    v-reveal="260"
-                    src="/images/pages/home/actions/furniture.jpg"
-                    alt="Волонтери носат мебел во дом"
-                    loading="lazy"
-                    class="aspect-square w-full rounded-2xl object-cover"
-                />
+                    :href="newsShow.url({ news: action.slug })"
+                    class="group relative overflow-hidden bg-mist"
+                    :class="
+                        index === 0 ? 'col-span-2 aspect-[4/3] rounded-3xl lg:col-span-1 lg:row-span-2 lg:aspect-auto' : 'aspect-square rounded-2xl'
+                    "
+                >
+                    <img :src="action.main_image_url ?? ''" :alt="action.title" loading="lazy" class="absolute inset-0 size-full object-cover" />
+                    <span
+                        class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent p-4 pt-10 text-sm leading-snug font-medium text-white opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100"
+                        >{{ action.title }}</span
+                    >
+                </Link>
             </div>
         </AppContainer>
     </section>
