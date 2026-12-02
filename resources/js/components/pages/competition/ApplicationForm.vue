@@ -78,10 +78,15 @@ function stepErrors(): Record<string, string> {
     return found;
 }
 
+/** Brings the form's title right under the fixed navigation, with no empty space above it. */
+function reveal(): void {
+    root.value?.scrollIntoView({ block: 'start' });
+}
+
 /** Called when a step starts to appear: only then does the form have the new step's height. */
 async function scrollToForm(): Promise<void> {
     await nextTick();
-    root.value?.scrollIntoView({ block: 'start' });
+    reveal();
 }
 
 /** Runs once a step is on screen: its first problem, or else its first field, is ready to type in. */
@@ -164,7 +169,7 @@ function start(idea: string): void {
     step.value = 0;
 }
 
-defineExpose({ start });
+defineExpose({ start, reveal });
 
 async function share(): Promise<void> {
     const data = {
@@ -188,7 +193,7 @@ const inputClass =
 </script>
 
 <template>
-    <div ref="root" class="scroll-mt-0">
+    <div ref="root" class="-scroll-mt-4">
         <div v-if="submitted" class="grid items-center gap-10 lg:grid-cols-[1fr_24rem] lg:gap-20" role="status">
             <div>
                 <h2 class="text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.06] font-semibold tracking-[-0.04em] text-balance">

@@ -98,8 +98,19 @@ const deadline = computed(() => {
 });
 
 function start(idea = ''): void {
-    form.value?.start(idea);
+    if (form.value) {
+        form.value.start(idea);
+        form.value.reveal();
+
+        return;
+    }
+
     formSection.value?.scrollIntoView({ block: 'start' });
+}
+
+/** The logo keeps visitors on this page: many arrive from the flyer and would not find their way back from the home page. */
+function scrollToTop(): void {
+    window.scrollTo({ top: 0 });
 }
 
 onMounted(() => (document.documentElement.style.backgroundColor = '#fff'));
@@ -115,10 +126,15 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             :class="hasScrolled ? 'bg-white/80 shadow-[0_1px_0_rgba(10,31,20,.08)] backdrop-blur-lg' : ''"
         >
             <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-                <Link href="/" class="flex items-center gap-2.5 text-sm font-medium tracking-tight">
+                <button
+                    type="button"
+                    class="flex cursor-pointer items-center gap-2.5 text-sm font-medium tracking-tight"
+                    aria-label="Назад на врвот"
+                    @click="scrollToTop"
+                >
                     <CompetitionMark class="size-7 text-[#054a29]" />
                     Фондација „Адријан Живков“
-                </Link>
+                </button>
                 <button
                     v-if="isOpen"
                     type="button"
@@ -372,14 +388,14 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
         >
             <div
                 v-if="showsBar"
-                class="fixed inset-x-0 bottom-0 z-40 bg-white/85 p-3 shadow-[0_-1px_0_rgba(10,31,20,.08)] backdrop-blur-lg sm:hidden"
+                class="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(1.75rem,calc(env(safe-area-inset-bottom)+1rem))] sm:hidden"
             >
                 <button
                     type="button"
-                    class="w-full cursor-pointer rounded-full bg-[#054a29] py-3.5 text-base font-bold text-white shadow-[4px_4px_0_0_#bef264] active:scale-[.98]"
+                    class="pointer-events-auto flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#054a29] py-[1.15rem] text-lg font-bold text-white shadow-[5px_5px_0_0_#bef264,0_18px_40px_-12px_rgba(10,31,20,.55)] ring-2 ring-[#0a1f14] active:scale-[.98]"
                     @click="start()"
                 >
-                    Пријави се
+                    Пријави се &rarr;
                 </button>
             </div>
         </Transition>

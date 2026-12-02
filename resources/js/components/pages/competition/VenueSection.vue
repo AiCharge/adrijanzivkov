@@ -1,8 +1,13 @@
 <script setup lang="ts">
 import { ArrowUpRight, MapPin } from '@lucide/vue';
 
-/** Where the day happens. Photos of the room go here once the venue sends them. */
-const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Амор, Крижевска 15, Кочани');
+/** Where the day happens: Hotel & Restoran Amor, in the light industry zone of Kočani, pinned exactly. */
+const latitude = 41.9044513;
+const longitude = 22.3897181;
+
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
+
+const embedUrl = `https://www.google.com/maps?q=${latitude},${longitude}&z=15&hl=mk&output=embed`;
 </script>
 
 <template>
@@ -11,12 +16,13 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICom
             <p v-reveal class="font-[Montserrat] text-sm font-extrabold tracking-[0.08em] text-[#16a34a] uppercase">Каде</p>
             <h2 v-reveal="60" class="mt-3">Амор, Кочани</h2>
             <p v-reveal="120" class="mt-5 max-w-md text-lg leading-relaxed text-[#4c6156]">
-                Конференциската сала на ресторанот Амор, во Кочани. Цел ден е наша: работа во тимови, ручек и сцена за финалето.
+                Конференциската сала на хотел и ресторан Амор, во зоната Лесна индустрија во Кочани. Цел ден е наша: работа во тимови, ручек и сцена
+                за финалето.
             </p>
             <dl v-reveal="180" class="mt-8 grid grid-cols-2 gap-6 border-t border-[#0a1f14]/10 pt-6">
                 <div>
                     <dt class="text-sm text-[#5d7066]">Адреса</dt>
-                    <dd class="mt-1 font-semibold">ул. Крижевска 15, Кочани</dd>
+                    <dd class="mt-1 font-semibold">ул. Крижевска 15А, Кочани</dd>
                 </div>
                 <div>
                     <dt class="text-sm text-[#5d7066]">Кога</dt>
@@ -36,15 +42,21 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICom
             </a>
         </div>
 
-        <div
-            v-reveal="100"
-            class="relative isolate grid aspect-[4/3] rotate-1 place-items-center overflow-hidden rounded-[2rem] bg-[#054a29] text-white shadow-[8px_8px_0_0_#bef264] ring-2 ring-[#0a1f14]"
-        >
-            <div class="absolute inset-0 -z-10 bg-radial-[at_50%_45%] from-[#16a34a]/45 to-transparent to-70%"></div>
-            <div class="text-center">
-                <p class="font-[Montserrat] text-[clamp(3rem,8vw,5.5rem)] leading-none font-black tracking-[-0.03em] uppercase">22.12</p>
-                <p class="mt-3 font-[Montserrat] text-sm font-extrabold tracking-[0.12em] text-[#86efac] uppercase">Амор &bull; Кочани</p>
+        <div v-reveal="100" class="relative rotate-1">
+            <div class="overflow-hidden rounded-[2rem] bg-[#e8efe4] shadow-[8px_8px_0_0_#bef264] ring-2 ring-[#0a1f14]">
+                <iframe
+                    :src="embedUrl"
+                    title="Мапа: хотел и ресторан Амор, Кочани"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    class="block aspect-[4/3] w-full border-0 grayscale-[35%]"
+                ></iframe>
             </div>
+            <span
+                class="absolute -top-4 -left-3 -rotate-6 rounded-2xl bg-[#054a29] px-4 py-2 font-[Montserrat] text-2xl font-black text-white shadow-[4px_4px_0_0_#bef264] ring-2 ring-[#0a1f14]"
+            >
+                22.12
+            </span>
         </div>
     </div>
 </template>
