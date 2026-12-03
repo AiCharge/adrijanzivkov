@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /** A running strip with the event's key words, like a stage banner. */
 const words = [
+    'За Кочани',
     'Сподели идеја, изгради бизнис',
     'Натпревар за идеи на млади',
     '22.12.2026',

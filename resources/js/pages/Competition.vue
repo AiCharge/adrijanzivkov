@@ -5,6 +5,7 @@ import CompetitionMark from '@/components/pages/competition/CompetitionMark.vue'
 import '../../css/fonts.css';
 import EventNumbers from '@/components/pages/competition/EventNumbers.vue';
 import EventTicker from '@/components/pages/competition/EventTicker.vue';
+import ForKocani from '@/components/pages/competition/ForKocani.vue';
 import VenueSection from '@/components/pages/competition/VenueSection.vue';
 import DayTimeline from '@/components/pages/competition/DayTimeline.vue';
 import DeadlineCountdown from '@/components/pages/competition/DeadlineCountdown.vue';
@@ -219,6 +220,10 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
         </header>
 
         <EventTicker />
+
+        <section class="mx-auto max-w-7xl px-5 pt-20 sm:px-8 lg:pt-32">
+            <ForKocani />
+        </section>
 
         <section class="px-3 pt-16 sm:px-5 lg:pt-24">
             <div class="mx-auto max-w-[96rem] rounded-[2.5rem] bg-[#16a34a] px-5 py-14 text-white sm:px-8 lg:py-20">
