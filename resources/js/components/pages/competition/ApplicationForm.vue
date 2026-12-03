@@ -9,7 +9,7 @@ import { computed, nextTick, ref } from 'vue';
 const props = defineProps<{ minMembers: number; maxMembers: number }>();
 
 const steps = [
-    { title: 'Која е твојата идеја?', hint: 'Не мора да е совршена. Доволна е и една реченица.' },
+    { title: 'Која е твојата идеја?', hint: 'Не мора да е готова. Доволна е и една реченица, ќе ја развиеме заедно на 22 декември.' },
     { title: 'Со кого ќе ја создаваш?', hint: `Тим од ${props.minMembers} до ${props.maxMembers} члена.` },
     { title: 'Како да ве добиеме?', hint: 'Ќе се јавиме само за натпреварот.' },
     { title: 'Уште ова и готово.', hint: 'Учеството е бесплатно.' },

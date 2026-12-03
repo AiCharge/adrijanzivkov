@@ -229,7 +229,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
         <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-40">
             <WordReveal
                 class="max-w-4xl text-[clamp(1.75rem,4.6vw,3.25rem)] leading-[1.16] font-semibold tracking-[-0.035em]"
-                text="Не ти треба искуство. Не ти треба готов бизнис. Ти треба *идеја,* *тим* и *желба* *да* *пробаш.* Сè друго ќе го градиме заедно."
+                text="Не ти треба готова идеја. *Доволна* *е* *една* *реченица,* или само проблем што те нервира. Сè друго го градиме *заедно,* на 22 декември."
             />
         </section>
 
