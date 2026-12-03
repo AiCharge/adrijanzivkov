@@ -36,7 +36,7 @@ const notes = [
         <span
             class="sticker absolute right-[3%] bottom-[6%] grid size-24 rotate-[-12deg] place-items-center rounded-full bg-[#16a34a] text-center font-[Montserrat] text-[13px] leading-tight font-black text-white uppercase shadow-[3px_3px_0_#054a29] sm:size-28 sm:text-sm"
             aria-hidden="true"
-            >Бесплатно<br />учество</span
+            >5.000 €<br />награди</span
         >
     </div>
 </template>

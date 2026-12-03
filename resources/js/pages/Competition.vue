@@ -3,7 +3,6 @@ import { Gift } from '@lucide/vue';
 import ApplicationForm from '@/components/pages/competition/ApplicationForm.vue';
 import CompetitionMark from '@/components/pages/competition/CompetitionMark.vue';
 import '../../css/fonts.css';
-import EventNumbers from '@/components/pages/competition/EventNumbers.vue';
 import EventTicker from '@/components/pages/competition/EventTicker.vue';
 import ForKocani from '@/components/pages/competition/ForKocani.vue';
 import VenueSection from '@/components/pages/competition/VenueSection.vue';
@@ -164,7 +163,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                 </p>
 
                 <p class="rise mt-6 font-[Montserrat] text-sm font-extrabold tracking-[0.08em] text-[#16a34a] uppercase" style="--delay: 80ms">
-                    Натпревар за млади до 20 години &bull; 22 декември
+                    За младите од Кочани &bull; до 20 години &bull; 22 декември
                 </p>
                 <h1 class="mt-3 font-[Montserrat] text-[clamp(2.25rem,5.4vw,3.9rem)] leading-[1.02] font-black tracking-[-0.025em] uppercase">
                     <template v-for="(word, index) in titleWords" :key="index"
@@ -226,42 +225,6 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
         </section>
 
         <section class="px-3 pt-16 sm:px-5 lg:pt-24">
-            <div class="mx-auto max-w-[96rem] rounded-[2.5rem] bg-[#16a34a] px-5 py-14 text-white sm:px-8 lg:py-20">
-                <EventNumbers />
-            </div>
-        </section>
-
-        <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-40">
-            <WordReveal
-                class="max-w-4xl text-[clamp(1.75rem,4.6vw,3.25rem)] leading-[1.16] font-semibold tracking-[-0.035em]"
-                text="Не ти треба готова идеја. *Доволна* *е* *една* *реченица,* или само проблем што те нервира. Сè друго го градиме *заедно,* на 22 декември."
-            />
-        </section>
-
-        <section class="bg-white/70">
-            <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
-                <OpenIdeas @start="start()" />
-            </div>
-        </section>
-
-        <section class="px-3 py-16 sm:px-5 lg:py-24">
-            <MentorsSoon class="mx-auto max-w-[96rem]" />
-        </section>
-
-        <section class="bg-white/70">
-            <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
-                <PitchMinutes />
-            </div>
-        </section>
-
-        <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-36">
-            <h2 v-reveal class="max-w-2xl text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
-                Наутро идеја. <span class="text-[#93a39a]">Попладне на сцена.</span>
-            </h2>
-            <DayTimeline class="mt-10 lg:mt-20" />
-        </section>
-
-        <section class="px-3 sm:px-5">
             <div class="mx-auto max-w-[96rem] overflow-hidden rounded-[2.5rem] bg-[#054a29] text-white">
                 <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:items-end lg:gap-20 lg:py-28">
                     <div>
@@ -290,7 +253,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                             </span>
                         </div>
                     </div>
-                    <div>
+                    <div class="order-first lg:order-none">
                         <div v-reveal class="mb-8">
                             <p class="font-[Montserrat] text-sm font-extrabold tracking-[0.2em] text-[#bef264] uppercase">Награден фонд</p>
                             <p class="mt-2 font-[Montserrat] text-[clamp(4rem,9vw,7rem)] leading-[0.9] font-black tracking-[-0.04em] text-white">
@@ -307,6 +270,36 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             </div>
         </section>
 
+        <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-40">
+            <WordReveal
+                class="max-w-4xl text-[clamp(1.75rem,4.6vw,3.25rem)] leading-[1.16] font-semibold tracking-[-0.035em]"
+                text="Не ти треба готова идеја. *Доволна* *е* *една* *реченица,* или само проблем што те нервира. Сè друго го градиме *заедно,* на 22 декември."
+            />
+        </section>
+
+        <section class="bg-white/70">
+            <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
+                <OpenIdeas @start="start()" />
+            </div>
+        </section>
+
+        <section class="px-3 py-16 sm:px-5 lg:py-24">
+            <MentorsSoon class="mx-auto max-w-[96rem]" />
+        </section>
+
+        <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-36">
+            <h2 v-reveal class="max-w-2xl text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
+                Наутро идеја. <span class="text-[#93a39a]">Попладне на сцена.</span>
+            </h2>
+            <DayTimeline class="mt-10 lg:mt-20" />
+        </section>
+
+        <section class="bg-white/70">
+            <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
+                <PitchMinutes />
+            </div>
+        </section>
+
         <section v-if="isOpen" class="mx-auto max-w-7xl px-5 pt-20 sm:px-8 lg:pt-36">
             <TeamUp :teams="teams" />
             <DeadlineCountdown :closes-at="closesAt" class="mt-16 lg:mt-24" @start="start()" />
@@ -319,6 +312,10 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                     Пријавувањето е завршено. <span class="text-[#148c4e]">Дојди на 22 декември и поддржи ги тимовите.</span>
                 </p>
             </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
+            <VenueSection />
         </section>
 
         <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
@@ -375,10 +372,6 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                     </p>
                 </div>
             </div>
-        </section>
-
-        <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
-            <VenueSection />
         </section>
 
         <section class="mx-auto grid max-w-7xl gap-8 px-5 py-20 sm:px-8 lg:grid-cols-[18rem_1fr] lg:gap-20 lg:py-32">
