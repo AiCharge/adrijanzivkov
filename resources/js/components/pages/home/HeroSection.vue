@@ -21,7 +21,7 @@ import { ArrowRight } from '@lucide/vue';
                     :href="HomeController.url() + '#donations'"
                     class="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[15px] font-medium text-white transition hover:bg-primary-hover active:scale-[.98]"
                 >
-                    Донирај
+                    Помогни
                     <ArrowRight class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
                 <Link

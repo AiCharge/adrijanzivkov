@@ -28,7 +28,7 @@ defineProps<Props>();
                 <span
                     class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-[15px] font-medium text-white transition-colors group-hover:bg-primary-hover"
                 >
-                    Донирај
+                    Помогни
                     <ArrowRight class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
             </div>

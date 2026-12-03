@@ -263,6 +263,9 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                                 За трите најдобри идеи, <span class="font-semibold text-white">плус уште многу награди и подароци</span> од партнерите
                                 на настанот.
                             </p>
+                            <p class="mt-3 max-w-sm text-sm leading-relaxed text-white/60">
+                                Наградите ги исплаќаат спонзорите директно на победниците. Фондацијата не прима пари и нема никаква корист.
+                            </p>
                         </div>
                         <PrizePodium />
                     </div>

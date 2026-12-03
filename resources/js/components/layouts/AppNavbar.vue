@@ -88,7 +88,7 @@ onBeforeUnmount(() => (document.documentElement.style.overflow = ''));
                     :href="HomeController.url() + '#donations'"
                     class="rounded-full bg-primary px-4 py-2.5 text-[15px] font-medium whitespace-nowrap text-white transition hover:bg-primary-hover active:scale-[.98]"
                 >
-                    Донирај
+                    Помогни
                 </Link>
             </div>
 
@@ -173,7 +173,7 @@ onBeforeUnmount(() => (document.documentElement.style.overflow = ''));
                             :href="HomeController.url() + '#donations'"
                             class="rounded-full bg-primary py-3.5 text-white"
                             @click="isMenuOpen = false"
-                            >Донирај</Link
+                            >Помогни</Link
                         >
                         <Link :href="storyCreate.url()" class="rounded-full py-3.5 ring-1 ring-ink/15" @click="isMenuOpen = false"
                             >Побарај помош</Link
