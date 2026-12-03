@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Gift } from '@lucide/vue';
 import ApplicationForm from '@/components/pages/competition/ApplicationForm.vue';
 import CompetitionMark from '@/components/pages/competition/CompetitionMark.vue';
 import '../../css/fonts.css';
@@ -269,6 +270,20 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                                 <span class="mt-1 block text-sm leading-relaxed text-white/70">{{ gain.text }}</span>
                             </li>
                         </ul>
+                        <div
+                            v-reveal="460"
+                            class="mt-8 flex -rotate-1 items-center gap-4 rounded-2xl bg-[#bef264] p-4 text-[#0a1f14] shadow-[5px_5px_0_0_#0a1f14] ring-2 ring-[#0a1f14] sm:p-5"
+                        >
+                            <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-[#0a1f14] text-[#bef264]" aria-hidden="true">
+                                <Gift class="size-6" />
+                            </span>
+                            <span>
+                                <span class="block font-[Montserrat] font-black tracking-tight uppercase">И пакет подароци за секого</span>
+                                <span class="mt-0.5 block text-sm leading-snug text-[#0a1f14]/80">
+                                    Секој член на секој тим добива пакет изненадувања од партнерите на настанот.
+                                </span>
+                            </span>
+                        </div>
                     </div>
                     <div>
                         <p v-reveal class="mb-6 max-w-xs leading-relaxed text-white/70">
