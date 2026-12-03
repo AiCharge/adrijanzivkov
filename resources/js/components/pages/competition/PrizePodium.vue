@@ -30,12 +30,13 @@ const places = [
         <div
             v-for="prize in places"
             :key="prize.place"
-            class="flex flex-1 flex-col justify-between rounded-2xl p-3.5 sm:rounded-3xl sm:p-6"
+            class="flex min-w-0 flex-1 basis-0 flex-col justify-between rounded-2xl p-3.5 sm:rounded-3xl sm:p-6"
             :class="prize.class"
             :style="{ height: `max(${prize.height * shown}%, 6.2rem)` }"
         >
-            <p class="font-[Montserrat] text-xl font-black tracking-[-0.04em] whitespace-nowrap tabular-nums sm:text-4xl lg:text-5xl">
-                {{ euros(prize.amount * shown) }} €
+            <p class="relative font-[Montserrat] text-xl font-black tracking-[-0.04em] whitespace-nowrap tabular-nums sm:text-4xl lg:text-5xl">
+                <span class="invisible" aria-hidden="true">{{ euros(prize.amount) }} €</span>
+                <span class="absolute inset-0">{{ euros(prize.amount * shown) }} €</span>
             </p>
             <p class="font-[Montserrat] text-[10px] font-extrabold tracking-wide uppercase opacity-85 sm:text-sm">{{ prize.place }}</p>
         </div>
