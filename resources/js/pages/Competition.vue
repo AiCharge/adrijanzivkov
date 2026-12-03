@@ -69,7 +69,7 @@ const collage = [
 
 const facts = [
     { value: '22 декември', label: 'Амор, Кочани' },
-    { value: '1.000 €', label: 'награди за три тима' },
+    { value: '5.000 €', label: 'награди + подароци за сите' },
     { value: '3 до 5', label: 'члена во тим' },
     { value: 'Бесплатно', label: 'учество' },
 ];
@@ -198,8 +198,8 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                 <p class="rise mt-3 max-w-md leading-relaxed text-[#4c6156] sm:text-[17px]" style="--delay: 750ms">
                     Еден ден, <span class="font-medium text-[#0a1f14]">ментор до тебе</span>,
                     <span class="font-medium text-[#0a1f14]">сцена за твојата идеја</span> и
-                    <span class="font-medium text-[#0a1f14]">1.000 евра награди</span> за најдобрите три тима. Натпревар за идеи на млади во Кочани,
-                    во чест на Адријан.
+                    <span class="font-medium text-[#0a1f14]">5.000 евра награди</span> за најдобрите три тима, плус подароци за сите. Натпревар за
+                    идеи на млади во Кочани, во чест на Адријан.
                 </p>
 
                 <HeroIdeaInput v-if="isOpen" class="rise mt-7 max-w-lg" style="--delay: 1000ms" @start="start" />
@@ -291,10 +291,16 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                         </div>
                     </div>
                     <div>
-                        <p v-reveal class="mb-6 max-w-xs leading-relaxed text-white/70">
-                            А трите најдобри идеи добиваат и <span class="font-medium text-white">1.000 евра награди</span>, за да го направат
-                            следниот чекор.
-                        </p>
+                        <div v-reveal class="mb-8">
+                            <p class="font-[Montserrat] text-sm font-extrabold tracking-[0.2em] text-[#bef264] uppercase">Награден фонд</p>
+                            <p class="mt-2 font-[Montserrat] text-[clamp(4rem,9vw,7rem)] leading-[0.9] font-black tracking-[-0.04em] text-white">
+                                5.000 <span class="text-[#bef264]">€</span>
+                            </p>
+                            <p class="mt-4 max-w-sm leading-relaxed text-white/75">
+                                За трите најдобри идеи, <span class="font-semibold text-white">плус уште многу награди и подароци</span> од партнерите
+                                на настанот.
+                            </p>
+                        </div>
                         <PrizePodium />
                     </div>
                 </div>
