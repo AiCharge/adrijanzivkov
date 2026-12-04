@@ -6,6 +6,7 @@ use App\Http\Controllers\DonationNeedController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\NewsController;
+use App\Http\Controllers\SponsorPresentationController;
 use App\Http\Controllers\StorySubmissionController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,3 +29,5 @@ Route::get('/natprevar', [CompetitionApplicationController::class, 'create'])->n
 Route::post('/natprevar', [CompetitionApplicationController::class, 'store'])
     ->middleware('throttle:20,1')
     ->name('competition-applications.store');
+
+Route::get('/vo-cest-na-adrijan.pdf', SponsorPresentationController::class)->name('sponsor-presentation');

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SponsorPresentationController from '@/actions/App/Http/Controllers/SponsorPresentationController';
 /** A moving row of the event's sponsors, with open „your logo here“ spots so other companies see there is room for them. */
 interface Sponsor {
     name: string;
@@ -12,7 +13,7 @@ const sponsors: Sponsor[] = [{ name: 'Амор', logo: '/images/sponsors/amor.we
 const group: (Sponsor | null)[] = [...sponsors, null, null];
 const row = Array.from({ length: Math.ceil(9 / group.length) }, () => group).flat();
 
-const offerUrl = '/vo-cest-na-adrijan.pdf';
+const offerUrl = SponsorPresentationController.url();
 </script>
 
 <template>
