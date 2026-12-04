@@ -412,7 +412,7 @@ const inputClass =
                                             class="mt-1 size-5 shrink-0 accent-[#148c4e]"
                                             :aria-invalid="!!errors.within_age"
                                         />
-                                        <span class="leading-relaxed text-[#3f5348]">Сите членови на тимот имаат најмногу 20 години.</span>
+                                        <span class="leading-relaxed text-[#3f5348]">Сите членови на тимот имаат најмногу 24 години.</span>
                                     </label>
                                     <p v-if="errors.within_age" class="mt-2 text-sm text-[#c2372c]">{{ errors.within_age }}</p>
                                 </div>

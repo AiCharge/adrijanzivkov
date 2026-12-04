@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** The bigger picture: this is not only a contest, it is young people from Kočani building something for their town. */
 const pillars = [
-    { title: 'Млади од Кочани', text: 'Ученици и студенти до 20 години, со идеи и желба да пробаат.' },
+    { title: 'Млади од Кочани', text: 'Ученици и студенти до 24 години, со идеи и желба да пробаат.' },
     { title: 'Идеи за Кочани', text: 'Решенија за работите што ги гледаш секој ден на улица, во школо, дома.' },
     { title: 'Во чест на Адријан', text: 'Кој секогаш имаше идеи и секогаш сакаше да помогне.' },
 ];

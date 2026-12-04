@@ -164,7 +164,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                 </p>
 
                 <p class="rise mt-6 font-[Montserrat] text-sm font-extrabold tracking-[0.08em] text-[#16a34a] uppercase" style="--delay: 80ms">
-                    За младите од Кочани &bull; до 20 години &bull; 22 декември
+                    За младите од Кочани &bull; до 24 години &bull; 22 декември
                 </p>
                 <h1 class="mt-3 font-[Montserrat] text-[clamp(2.25rem,5.4vw,3.9rem)] leading-[1.02] font-black tracking-[-0.025em] uppercase">
                     <template v-for="(word, index) in titleWords" :key="index"

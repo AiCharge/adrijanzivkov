@@ -67,7 +67,7 @@ class StoreCompetitionApplicationRequest extends FormRequest
             'email.email' => 'Провери ја е-поштата.',
             'email.max' => 'Е-поштата е предолга.',
             'school.max' => 'Името на училиштето е предолго.',
-            'within_age.accepted' => 'Натпреварот е за млади до 20 години.',
+            'within_age.accepted' => 'Натпреварот е за млади до 24 години.',
             'agreed.accepted' => 'Мора да се согласите со Условите на користење и Политиката за приватност.',
         ];
     }

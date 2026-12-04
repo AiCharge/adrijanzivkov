@@ -80,7 +80,7 @@ it('requires the fields of an application', function () {
             'team_name' => 'Дајте му име на тимот.',
             'members' => 'Тимот треба да има најмалку 3 члена.',
             'phone' => 'Остави телефонски број за да те добиеме.',
-            'within_age' => 'Натпреварот е за млади до 20 години.',
+            'within_age' => 'Натпреварот е за млади до 24 години.',
             'agreed' => 'Мора да се согласите со Условите на користење и Политиката за приватност.',
         ]);
 
@@ -98,7 +98,7 @@ it('refuses an invalid field', function (array $attributes, array $errors) {
     'a member without a name' => [['members' => ['Ана', '', 'Вера']], ['members.1' => 'Напиши име и презиме.']],
     'a wrong email' => [['email' => 'lose'], ['email' => 'Провери ја е-поштата.']],
     'an idea that is too long' => [['idea' => str_repeat('а', 2001)], ['idea' => 'Идејата може да содржи најмногу 2000 знаци.']],
-    'a team older than 20' => [['within_age' => false], ['within_age' => 'Натпреварот е за млади до 20 години.']],
+    'a team older than 24' => [['within_age' => false], ['within_age' => 'Натпреварот е за млади до 24 години.']],
 ]);
 
 it('accepts five members', function () {
