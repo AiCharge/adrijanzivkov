@@ -19,7 +19,7 @@ const offerUrl = '/vo-cest-na-adrijan.pdf';
     <div>
         <div class="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-5 sm:px-8">
             <div>
-                <p v-reveal class="font-[Montserrat] text-sm font-extrabold tracking-[0.2em] text-[#16a34a] uppercase">Партнери</p>
+                <p v-reveal class="font-[Montserrat] text-sm font-extrabold tracking-[0.2em] text-[#16a34a] uppercase">Поддржувачи</p>
                 <h2 v-reveal class="mt-3 max-w-2xl text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
                     Го овозможуваат <span class="text-[#16a34a]">за Кочани.</span>
                 </h2>

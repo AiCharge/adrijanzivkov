@@ -249,7 +249,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                             <span>
                                 <span class="block font-[Montserrat] font-black tracking-tight uppercase">И пакет подароци за секого</span>
                                 <span class="mt-0.5 block text-sm leading-snug text-[#0a1f14]/80">
-                                    Секој член на секој тим добива пакет изненадувања од партнерите на настанот.
+                                    Секој член на секој тим добива пакет изненадувања од поддржувачите на настанот.
                                 </span>
                             </span>
                         </div>
@@ -261,11 +261,11 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                                 5.000 <span class="text-[#bef264]">€</span>
                             </p>
                             <p class="mt-4 max-w-sm leading-relaxed text-white/75">
-                                За трите најдобри идеи, <span class="font-semibold text-white">плус уште многу награди и подароци</span> од партнерите
+                                За трите најдобри идеи, <span class="font-semibold text-white">плус уште многу награди и подароци</span> од поддржувачите
                                 на настанот.
                             </p>
                             <p class="mt-3 max-w-sm text-[11px] leading-snug text-white/45">
-                                Наградите ги исплаќаат спонзорите директно на победниците. Фондацијата не прима пари и нема никаква корист.
+                                Наградите ги исплаќаат поддржувачите директно на победниците. Фондацијата не прима пари и нема никаква корист.
                             </p>
                         </div>
                         <PrizePodium />
