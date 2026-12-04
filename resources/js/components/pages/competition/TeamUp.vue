@@ -44,13 +44,13 @@ const links = computed(() => [
         label: 'Испрати на Viber',
         app: 'viber',
         href: `viber://forward?text=${encodeURIComponent(message.value)}`,
-        class: 'bg-[#7360f2] text-white',
+        class: 'bg-[#bef264] text-[#04140b] hover:bg-[#d9f99d]',
     },
     {
         label: 'Испрати на WhatsApp',
         app: 'whatsapp',
         href: `https://wa.me/?text=${encodeURIComponent(message.value)}`,
-        class: 'bg-[#25d366] text-[#0a1f14]',
+        class: 'bg-white/[.04] text-white ring-1 ring-white/15 hover:ring-[#bef264]/60',
     },
 ]);
 
@@ -115,7 +115,7 @@ const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријав
             </div>
 
             <div class="mt-5 rounded-2xl bg-white/[.03] p-3 ring-1 ring-white/10 sm:p-4" aria-live="polite">
-                <p class="ml-auto w-fit max-w-[92%] rounded-2xl rounded-br-md bg-[#16a34a] px-4 py-3 leading-relaxed wrap-anywhere text-white">
+                <p class="ml-auto w-fit max-w-[92%] rounded-2xl rounded-br-md bg-[#0b5a33] px-4 py-3 ring-1 ring-[#bef264]/20 leading-relaxed wrap-anywhere text-white">
                     {{ message }}
                 </p>
             </div>
@@ -127,7 +127,7 @@ const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријав
                     :href="link.href"
                     target="_blank"
                     rel="noopener"
-                    class="inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-3.5 text-[15px] font-bold transition duration-300 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0"
+                    class="inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-3.5 text-[15px] font-bold transition duration-300 hover:-translate-y-0.5 active:translate-y-0"
                     :class="link.class"
                 >
                     <svg v-if="link.app === 'viber'" viewBox="0 0 24 24" class="size-5 shrink-0" aria-hidden="true">
