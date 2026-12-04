@@ -13,19 +13,19 @@ const embedUrl = `https://www.google.com/maps?q=${latitude},${longitude}&z=15&hl
 <template>
     <div class="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
         <div>
-            <p v-reveal class="font-[Montserrat] text-sm font-extrabold tracking-[0.08em] text-[#16a34a] uppercase">Каде</p>
+            <p v-reveal class="font-mono text-xs tracking-[0.2em] text-[#bef264] uppercase">Каде</p>
             <h2 v-reveal="60" class="mt-3">Амор, Кочани</h2>
-            <p v-reveal="120" class="mt-5 max-w-md text-lg leading-relaxed text-[#4c6156]">
+            <p v-reveal="120" class="mt-5 max-w-md text-lg leading-relaxed text-white/65">
                 Конференциската сала на хотел и ресторан Амор, во зоната Лесна индустрија во Кочани. Цел ден е наша: работа во тимови, ручек и сцена
                 за финалето.
             </p>
-            <dl v-reveal="180" class="mt-8 grid grid-cols-2 gap-6 border-t border-[#0a1f14]/10 pt-6">
+            <dl v-reveal="180" class="mt-8 grid grid-cols-2 gap-6 border-t border-white/10 pt-6">
                 <div>
-                    <dt class="text-sm text-[#5d7066]">Адреса</dt>
+                    <dt class="text-sm text-white/50">Адреса</dt>
                     <dd class="mt-1 font-semibold">ул. Крижевска 15А, Кочани</dd>
                 </div>
                 <div>
-                    <dt class="text-sm text-[#5d7066]">Кога</dt>
+                    <dt class="text-sm text-white/50">Кога</dt>
                     <dd class="mt-1 font-semibold">22 декември, 11:00–16:30</dd>
                 </div>
             </dl>
@@ -34,7 +34,7 @@ const embedUrl = `https://www.google.com/maps?q=${latitude},${longitude}&z=15&hl
                 :href="mapUrl"
                 target="_blank"
                 rel="noopener"
-                class="group mt-8 inline-flex items-center gap-2 rounded-full bg-[#054a29] px-6 py-3.5 text-base font-bold text-white shadow-[4px_4px_0_0_#bef264] transition duration-300 hover:-translate-y-0.5 hover:bg-[#0b6a3d] active:scale-95"
+                class="group mt-8 inline-flex items-center gap-2 rounded-full bg-[#bef264] px-6 py-3.5 text-base font-bold text-[#04140b] transition duration-300 hover:-translate-y-0.5 hover:bg-[#d9f99d] active:scale-95"
             >
                 <MapPin class="size-4" />
                 Отвори на мапа
@@ -42,8 +42,8 @@ const embedUrl = `https://www.google.com/maps?q=${latitude},${longitude}&z=15&hl
             </a>
         </div>
 
-        <div v-reveal="100" class="relative rotate-1">
-            <div class="overflow-hidden rounded-[2rem] bg-[#e8efe4] shadow-[8px_8px_0_0_#bef264] ring-2 ring-[#0a1f14]">
+        <div v-reveal="100" class="relative">
+            <div class="overflow-hidden rounded-[2rem] bg-[#062a18] ring-1 ring-white/10">
                 <iframe
                     :src="embedUrl"
                     title="Мапа: хотел и ресторан Амор, Кочани"
@@ -52,9 +52,7 @@ const embedUrl = `https://www.google.com/maps?q=${latitude},${longitude}&z=15&hl
                     class="block aspect-[4/3] w-full border-0 grayscale-[35%]"
                 ></iframe>
             </div>
-            <span
-                class="absolute -top-4 -left-3 -rotate-6 rounded-2xl bg-[#054a29] px-4 py-2 font-[Montserrat] text-2xl font-black text-white shadow-[4px_4px_0_0_#bef264] ring-2 ring-[#0a1f14]"
-            >
+            <span class="absolute -top-4 -left-3 rounded-2xl bg-[#bef264] px-4 py-2 font-[Montserrat] text-2xl font-black text-[#04140b]">
                 22.12
             </span>
         </div>

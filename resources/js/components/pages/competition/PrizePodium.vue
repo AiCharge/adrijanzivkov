@@ -19,9 +19,9 @@ function euros(value: number): string {
 }
 
 const places = [
-    { place: 'Второ место', amount: 1500, height: 62, class: 'bg-white/10 text-white ring-1 ring-white/20' },
-    { place: 'Прво место', amount: 2500, height: 100, class: 'bg-[#bef264] text-[#0a1f14] ring-2 ring-[#0a1f14] shadow-[6px_6px_0_0_#0a1f14]' },
-    { place: 'Трето место', amount: 1000, height: 44, class: 'bg-white/10 text-white ring-1 ring-white/20' },
+    { place: 'Второ место', amount: 1500, height: 62, class: 'bg-white/[.05] text-white ring-1 ring-white/12' },
+    { place: 'Прво место', amount: 2500, height: 100, class: 'bg-[#bef264] text-[#04140b] shadow-[0_30px_80px_-20px_rgba(190,242,100,.45)]' },
+    { place: 'Трето место', amount: 1000, height: 44, class: 'bg-white/[.05] text-white ring-1 ring-white/12' },
 ];
 </script>
 

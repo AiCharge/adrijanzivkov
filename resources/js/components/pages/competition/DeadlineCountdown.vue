@@ -40,7 +40,7 @@ const closingDay = computed(() => {
 </script>
 
 <template>
-    <div class="rounded-[2.5rem] bg-[#054a29] px-5 py-10 text-white shadow-[8px_8px_0_0_#bef264] sm:px-10 sm:py-14 lg:px-14">
+    <div class="rounded-[2.5rem] bg-[#062a18] px-5 py-10 text-white ring-1 ring-white/10 sm:px-10 sm:py-14 lg:px-14">
         <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
             <h2 class="text-white">Пријавувањето се <span class="text-[#bef264]">затвора за</span></h2>
             <p class="text-lg text-white/70">До {{ closingDay }} часот</p>
@@ -50,10 +50,10 @@ const closingDay = computed(() => {
             <div
                 v-for="part in parts"
                 :key="part.label"
-                class="flex flex-col items-center rounded-2xl bg-white/10 py-4 ring-1 ring-white/15 sm:rounded-3xl sm:py-7"
+                class="flex flex-col items-center rounded-2xl bg-white/[.04] py-4 ring-1 ring-white/10 sm:rounded-3xl sm:py-7"
             >
                 <dt class="order-2 mt-1 text-xs font-medium text-white/70 sm:mt-2 sm:text-base">{{ part.label }}</dt>
-                <dd class="font-[Montserrat] text-[clamp(2rem,9vw,6rem)] leading-none font-black tracking-[-0.04em] text-[#d9f99d] tabular-nums">
+                <dd class="font-[Montserrat] text-[clamp(2rem,9vw,6rem)] leading-none font-black tracking-[-0.04em] text-[#bef264] tabular-nums">
                     {{ String(part.value).padStart(2, '0') }}
                 </dd>
             </div>

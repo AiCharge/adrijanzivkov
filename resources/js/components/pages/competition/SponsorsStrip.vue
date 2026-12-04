@@ -19,9 +19,9 @@ const offerUrl = '/vo-cest-na-adrijan.pdf';
     <div>
         <div class="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-5 sm:px-8">
             <div>
-                <p v-reveal class="font-[Montserrat] text-sm font-extrabold tracking-[0.2em] text-[#16a34a] uppercase">Поддржувачи</p>
+                <p v-reveal class="font-mono text-xs tracking-[0.2em] text-[#bef264] uppercase">Поддржувачи</p>
                 <h2 v-reveal class="mt-3 max-w-2xl text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
-                    Го овозможуваат <span class="text-[#16a34a]">за Кочани.</span>
+                    Го овозможуваат <span class="text-[#bef264]">за Кочани.</span>
                 </h2>
             </div>
             <a
@@ -29,7 +29,7 @@ const offerUrl = '/vo-cest-na-adrijan.pdf';
                 :href="offerUrl"
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-[Montserrat] text-sm font-extrabold tracking-wide text-[#0a1f14] uppercase shadow-[3px_3px_0_0_#054a29] ring-2 ring-[#0a1f14] transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#054a29]"
+                class="inline-flex items-center gap-2 rounded-full bg-white/[.06] px-5 py-2.5 font-[Montserrat] text-sm font-extrabold tracking-wide text-white uppercase ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:ring-[#bef264]/60"
             >
                 Вашата фирма тука? <span aria-hidden="true">→</span>
             </a>
@@ -46,7 +46,7 @@ const offerUrl = '/vo-cest-na-adrijan.pdf';
                             rel="noopener"
                             :tabindex="copy === 2 ? -1 : undefined"
                             :aria-label="sponsor.name"
-                            class="flex h-40 w-56 items-center justify-center rounded-2xl bg-white px-5 shadow-[5px_5px_0_0_#054a29] ring-2 ring-[#0a1f14] transition hover:-translate-y-1 sm:w-64"
+                            class="flex h-40 w-56 items-center justify-center rounded-2xl bg-white/[.04] px-5 ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-[#bef264]/50 sm:w-64"
                         >
                             <img :src="sponsor.logo" :alt="sponsor.name" class="h-28 w-auto object-contain" loading="lazy" />
                         </a>
@@ -56,9 +56,13 @@ const offerUrl = '/vo-cest-na-adrijan.pdf';
                             target="_blank"
                             rel="noopener"
                             :tabindex="copy === 2 ? -1 : undefined"
-                            class="group flex h-40 w-56 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#054a29]/35 px-5 text-center text-[#054a29]/60 transition hover:border-[#16a34a] hover:bg-white/70 hover:text-[#054a29] sm:w-64"
+                            class="group flex h-40 w-56 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/20 px-5 text-center text-white/45 transition hover:border-[#bef264]/70 hover:bg-white/[.03] hover:text-white sm:w-64"
                         >
-                            <span class="grid size-9 place-items-center rounded-full border-2 border-current text-xl leading-none font-bold" aria-hidden="true">+</span>
+                            <span
+                                class="grid size-9 place-items-center rounded-full border-2 border-current text-xl leading-none font-bold"
+                                aria-hidden="true"
+                                >+</span
+                            >
                             <span class="font-[Montserrat] text-sm font-black tracking-[0.06em] uppercase">Вашето лого тука</span>
                         </a>
                     </li>

@@ -28,8 +28,8 @@ const open = ref<number | null>(0);
         <div
             v-for="(item, index) in questions"
             :key="item.question"
-            class="rounded-2xl bg-white ring-2 ring-[#0a1f14] transition duration-300"
-            :class="open === index ? 'shadow-[5px_5px_0_0_#bef264]' : 'hover:shadow-[5px_5px_0_0_#054a29]'"
+            class="rounded-2xl bg-white/[.03] ring-1 transition duration-300"
+            :class="open === index ? 'ring-[#bef264]/50' : 'ring-white/10 hover:ring-white/25'"
         >
             <button
                 :id="`faq-${index}`"
@@ -40,9 +40,7 @@ const open = ref<number | null>(0);
                 @click="open = open === index ? null : index"
             >
                 {{ item.question }}
-                <span
-                    class="relative grid size-8 shrink-0 place-items-center rounded-full bg-[#bef264] text-[#0a1f14] ring-2 ring-[#0a1f14]"
-                    aria-hidden="true"
+                <span class="relative grid size-8 shrink-0 place-items-center rounded-full bg-[#bef264] text-[#04140b]" aria-hidden="true"
                     ><span class="relative size-3">
                         <span class="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rounded-full bg-current"></span>
                         <span
@@ -58,7 +56,7 @@ const open = ref<number | null>(0);
                 class="grid transition-[grid-template-rows,opacity] duration-400 ease-(--ease-soft) motion-reduce:transition-none"
                 :class="open === index ? 'grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'"
             >
-                <p class="overflow-hidden leading-relaxed text-[#3f5348]">
+                <p class="overflow-hidden leading-relaxed text-white/65">
                     <span class="block max-w-xl px-5 pb-5 sm:px-6 sm:pb-6">{{ item.answer }}</span>
                 </p>
             </div>

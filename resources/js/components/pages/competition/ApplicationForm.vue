@@ -193,7 +193,7 @@ async function share(): Promise<void> {
 }
 
 const inputClass =
-    'w-full rounded-2xl bg-[#f5f9f1] px-4 py-3.5 text-base text-[#0a1f14] ring-2 ring-[#0a1f14]/10 outline-none transition duration-200 placeholder:text-[#93a39a] hover:ring-[#0a1f14]/25 focus:bg-white focus:shadow-[4px_4px_0_0_#bef264] focus:ring-[#0a1f14] aria-invalid:ring-[#d6453a]';
+    'w-full rounded-2xl bg-white/[.05] px-4 py-3.5 text-base text-white ring-1 ring-white/12 outline-none transition duration-200 placeholder:text-white/35 hover:ring-white/25 focus:bg-white/[.08] focus:ring-2 focus:ring-[#bef264] aria-invalid:ring-2 aria-invalid:ring-[#ff8a80]';
 </script>
 
 <template>
@@ -201,9 +201,9 @@ const inputClass =
         <div v-if="submitted" class="grid items-center gap-10 lg:grid-cols-[1fr_24rem] lg:gap-20" role="status">
             <div>
                 <h2 class="text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.06] font-semibold tracking-[-0.04em] text-balance">
-                    {{ submitted.teamName }}, <span class="text-[#148c4e]">пријавени сте.</span>
+                    {{ submitted.teamName }}, <span class="text-[#bef264]">пријавени сте.</span>
                 </h2>
-                <p class="mt-6 max-w-lg text-lg leading-relaxed text-[#4c6156]">
+                <p class="mt-6 max-w-lg text-lg leading-relaxed text-white/65">
                     {{
                         submitted.idea.trim()
                             ? 'Вашата идеја е тука и едвај чекаме да ја слушнеме.'
@@ -214,7 +214,7 @@ const inputClass =
                 </p>
                 <button
                     type="button"
-                    class="mt-9 cursor-pointer rounded-full bg-[#054a29] px-7 py-3.5 text-base font-bold text-white shadow-[4px_4px_0_0_#bef264] transition duration-300 hover:-translate-y-0.5 hover:bg-[#0b6a3d] active:scale-95"
+                    class="mt-9 cursor-pointer rounded-full bg-[#bef264] px-7 py-3.5 text-base font-bold text-[#04140b] transition duration-300 hover:-translate-y-0.5 hover:bg-[#d9f99d] active:scale-95"
                     @click="share"
                 >
                     {{ copied ? 'Пораката е копирана, испрати ја на друг тим' : 'Повикај уште некој тим' }}
@@ -231,20 +231,18 @@ const inputClass =
 
         <div v-else>
             <h2 v-reveal>Пријави го <span class="text-[#93a39a]">тимот</span></h2>
-            <p v-reveal="80" class="mt-4 max-w-xl text-lg leading-relaxed text-[#4c6156]">
+            <p v-reveal="80" class="mt-4 max-w-xl text-lg leading-relaxed text-white/65">
                 Четири кратки чекори. Бесплатно е, а идеја не ти треба: ќе ја најдеме заедно.
             </p>
 
             <div class="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[1fr_22rem] lg:gap-16">
                 <form
-                    class="relative isolate flex min-h-[32rem] flex-col rounded-[2rem] bg-white p-6 shadow-[8px_8px_0_0_#054a29] ring-2 ring-[#0a1f14] sm:p-10"
+                    class="relative isolate flex min-h-[32rem] flex-col rounded-[2rem] bg-[#062a18]/80 p-6 text-white shadow-[0_40px_120px_-40px_rgba(190,242,100,.3)] ring-1 ring-white/10 backdrop-blur-sm sm:p-10"
                     novalidate
                     @submit.prevent="next"
                     @input="clearFieldError"
                 >
-                    <p class="font-[Montserrat] text-xs font-extrabold tracking-[0.08em] text-[#16a34a] uppercase">
-                        Чекор {{ step + 1 }} од {{ steps.length }}
-                    </p>
+                    <p class="font-mono text-[11px] tracking-[0.16em] text-[#bef264] uppercase">Чекор {{ step + 1 }} од {{ steps.length }}</p>
                     <div
                         class="mt-3 flex gap-1.5"
                         role="progressbar"
@@ -256,8 +254,8 @@ const inputClass =
                         <span
                             v-for="(_, index) in steps"
                             :key="index"
-                            class="h-2 flex-1 rounded-full transition-colors duration-500"
-                            :class="index < step ? 'bg-[#16a34a]' : index === step ? 'bg-[#bef264] ring-1 ring-[#0a1f14]' : 'bg-[#0a1f14]/10'"
+                            class="h-1.5 flex-1 rounded-full transition-colors duration-500"
+                            :class="index < step ? 'bg-[#bef264]' : index === step ? 'bg-[#bef264]/55' : 'bg-white/10'"
                         ></span>
                     </div>
 
@@ -276,7 +274,7 @@ const inputClass =
                             >
                                 {{ steps[step].title }}
                             </legend>
-                            <p class="mt-3 text-base text-[#5d7066]">{{ steps[step].hint }}</p>
+                            <p class="mt-3 text-base text-white/60">{{ steps[step].hint }}</p>
 
                             <div v-if="step === 0" class="mt-8">
                                 <label for="idea" class="sr-only">Идеја</label>
@@ -292,22 +290,22 @@ const inputClass =
                                     aria-describedby="idea-error"
                                     :class="[inputClass, 'resize-none text-lg leading-relaxed']"
                                 ></textarea>
-                                <p id="idea-error" class="mt-2 min-h-5 text-sm text-[#c2372c]" aria-live="polite">{{ errors.idea }}</p>
+                                <p id="idea-error" class="mt-2 min-h-5 text-sm text-[#ff8a80]" aria-live="polite">{{ errors.idea }}</p>
                                 <p
                                     v-if="!form.idea.trim()"
-                                    class="mt-2 flex items-start gap-3 rounded-2xl bg-[#ecfccb] px-4 py-3.5 text-[15px] leading-snug text-[#0a1f14] ring-2 ring-[#0a1f14]"
+                                    class="mt-2 flex items-start gap-3 rounded-2xl bg-[#bef264]/[.07] px-4 py-3.5 text-[15px] leading-snug text-white/80 ring-1 ring-[#bef264]/35"
                                 >
-                                    <span class="font-[Montserrat] text-lg leading-none font-black" aria-hidden="true">✓</span>
+                                    <span class="font-[Montserrat] text-lg leading-none font-black text-[#bef264]" aria-hidden="true">✓</span>
                                     <span
-                                        ><strong class="font-bold">Немате идеја? Нема проблем.</strong> Пријавете се и без неа. Токму за тоа е овој
-                                        ден: со менторите ќе ја најдете заедно.</span
+                                        ><strong class="font-bold text-white">Немате идеја? Нема проблем.</strong> Пријавете се и без неа. Токму за
+                                        тоа е овој ден: со менторите ќе ја најдете заедно.</span
                                     >
                                 </p>
                             </div>
 
                             <div v-else-if="step === 1" class="mt-8 space-y-5">
                                 <div>
-                                    <label for="team_name" class="mb-1.5 block text-sm font-medium text-[#3f5348]">Име на тимот</label>
+                                    <label for="team_name" class="mb-1.5 block text-sm font-medium text-white/75">Име на тимот</label>
                                     <input
                                         id="team_name"
                                         name="team_name"
@@ -318,10 +316,10 @@ const inputClass =
                                         :aria-invalid="!!errors.team_name"
                                         :class="inputClass"
                                     />
-                                    <p v-if="errors.team_name" class="mt-2 text-sm text-[#c2372c]">{{ errors.team_name }}</p>
+                                    <p v-if="errors.team_name" class="mt-2 text-sm text-[#ff8a80]">{{ errors.team_name }}</p>
                                 </div>
                                 <div v-for="(_, index) in form.members" :key="index">
-                                    <label :for="`member-${index}`" class="mb-1.5 block text-sm font-medium text-[#3f5348]">
+                                    <label :for="`member-${index}`" class="mb-1.5 block text-sm font-medium text-white/75">
                                         {{ index === 0 ? 'Ти, име и презиме' : `Член ${index + 1}, име и презиме` }}
                                     </label>
                                     <div class="flex items-end gap-3">
@@ -338,19 +336,19 @@ const inputClass =
                                         <button
                                             v-if="index >= minMembers"
                                             type="button"
-                                            class="shrink-0 cursor-pointer py-3 text-sm text-[#5d7066] underline underline-offset-4 hover:text-[#0a1f14]"
+                                            class="shrink-0 cursor-pointer py-3 text-sm text-white/60 underline underline-offset-4 hover:text-white"
                                             @click="removeMember(index)"
                                         >
                                             Отстрани
                                         </button>
                                     </div>
-                                    <p v-if="errors[`members.${index}`]" class="mt-2 text-sm text-[#c2372c]">{{ errors[`members.${index}`] }}</p>
+                                    <p v-if="errors[`members.${index}`]" class="mt-2 text-sm text-[#ff8a80]">{{ errors[`members.${index}`] }}</p>
                                 </div>
-                                <p v-if="errors.members" class="text-sm text-[#c2372c]">{{ errors.members }}</p>
+                                <p v-if="errors.members" class="text-sm text-[#ff8a80]">{{ errors.members }}</p>
                                 <button
                                     v-if="form.members.length < maxMembers"
                                     type="button"
-                                    class="cursor-pointer rounded-full border-2 border-dashed border-[#0a1f14]/40 px-5 py-2.5 text-[15px] font-bold transition duration-300 hover:border-[#0a1f14] hover:bg-[#bef264]"
+                                    class="cursor-pointer rounded-full border border-dashed border-white/25 px-5 py-2.5 text-[15px] font-bold text-white/80 transition duration-300 hover:border-[#bef264] hover:text-[#bef264]"
                                     @click="addMember"
                                 >
                                     + Додај уште еден член
@@ -359,7 +357,7 @@ const inputClass =
 
                             <div v-else-if="step === 2" class="mt-8 space-y-5">
                                 <div>
-                                    <label for="phone" class="mb-1.5 block text-sm font-medium text-[#3f5348]">Телефон</label>
+                                    <label for="phone" class="mb-1.5 block text-sm font-medium text-white/75">Телефон</label>
                                     <input
                                         id="phone"
                                         name="phone"
@@ -373,10 +371,10 @@ const inputClass =
                                         :aria-invalid="!!errors.phone"
                                         :class="inputClass"
                                     />
-                                    <p v-if="errors.phone" class="mt-2 text-sm text-[#c2372c]">{{ errors.phone }}</p>
+                                    <p v-if="errors.phone" class="mt-2 text-sm text-[#ff8a80]">{{ errors.phone }}</p>
                                 </div>
                                 <div>
-                                    <label for="email" class="mb-1.5 block text-sm font-medium text-[#3f5348]">Е-пошта, ако сакаш</label>
+                                    <label for="email" class="mb-1.5 block text-sm font-medium text-white/75">Е-пошта, ако сакаш</label>
                                     <input
                                         id="email"
                                         name="email"
@@ -387,10 +385,10 @@ const inputClass =
                                         :aria-invalid="!!errors.email"
                                         :class="inputClass"
                                     />
-                                    <p v-if="errors.email" class="mt-2 text-sm text-[#c2372c]">{{ errors.email }}</p>
+                                    <p v-if="errors.email" class="mt-2 text-sm text-[#ff8a80]">{{ errors.email }}</p>
                                 </div>
                                 <div>
-                                    <label for="school" class="mb-1.5 block text-sm font-medium text-[#3f5348]"
+                                    <label for="school" class="mb-1.5 block text-sm font-medium text-white/75"
                                         >Училиште или факултет, ако сакаш</label
                                     >
                                     <input
@@ -407,7 +405,7 @@ const inputClass =
                                         <option value="СОУ „Љупчо Сантов“, Кочани" />
                                         <option value="СОУ „Гошо Викентиев“, Кочани" />
                                     </datalist>
-                                    <p v-if="errors.school" class="mt-2 text-sm text-[#c2372c]">{{ errors.school }}</p>
+                                    <p v-if="errors.school" class="mt-2 text-sm text-[#ff8a80]">{{ errors.school }}</p>
                                 </div>
                             </div>
 
@@ -419,12 +417,12 @@ const inputClass =
                                             name="within_age"
                                             type="checkbox"
                                             data-first
-                                            class="mt-1 size-5 shrink-0 accent-[#148c4e]"
+                                            class="mt-1 size-5 shrink-0 accent-[#bef264]"
                                             :aria-invalid="!!errors.within_age"
                                         />
-                                        <span class="leading-relaxed text-[#3f5348]">Сите членови на тимот имаат најмногу 24 години.</span>
+                                        <span class="leading-relaxed text-white/75">Сите членови на тимот имаат најмногу 24 години.</span>
                                     </label>
-                                    <p v-if="errors.within_age" class="mt-2 text-sm text-[#c2372c]">{{ errors.within_age }}</p>
+                                    <p v-if="errors.within_age" class="mt-2 text-sm text-[#ff8a80]">{{ errors.within_age }}</p>
                                 </div>
                                 <div>
                                     <label class="flex cursor-pointer items-start gap-4">
@@ -432,23 +430,23 @@ const inputClass =
                                             v-model="form.agreed"
                                             name="agreed"
                                             type="checkbox"
-                                            class="mt-1 size-5 shrink-0 accent-[#148c4e]"
+                                            class="mt-1 size-5 shrink-0 accent-[#bef264]"
                                             :aria-invalid="!!errors.agreed"
                                         />
-                                        <span class="leading-relaxed text-[#3f5348]">
+                                        <span class="leading-relaxed text-white/75">
                                             Се согласувам со
-                                            <a :href="terms.url()" target="_blank" class="text-[#148c4e] underline underline-offset-4"
+                                            <a :href="terms.url()" target="_blank" class="text-[#bef264] underline underline-offset-4"
                                                 >Условите на користење</a
                                             >
                                             и
-                                            <a :href="privacy.url()" target="_blank" class="text-[#148c4e] underline underline-offset-4"
+                                            <a :href="privacy.url()" target="_blank" class="text-[#bef264] underline underline-offset-4"
                                                 >Политиката за приватност</a
                                             >.
                                         </span>
                                     </label>
-                                    <p v-if="errors.agreed" class="mt-2 text-sm text-[#c2372c]">{{ errors.agreed }}</p>
+                                    <p v-if="errors.agreed" class="mt-2 text-sm text-[#ff8a80]">{{ errors.agreed }}</p>
                                 </div>
-                                <p v-if="errors.closed" class="text-base font-medium text-[#c2372c]" role="alert">{{ errors.closed }}</p>
+                                <p v-if="errors.closed" class="text-base font-medium text-[#ff8a80]" role="alert">{{ errors.closed }}</p>
                             </div>
                         </fieldset>
                     </Transition>
@@ -457,7 +455,7 @@ const inputClass =
                         <button
                             type="submit"
                             :disabled="form.processing"
-                            class="cursor-pointer rounded-full bg-[#054a29] px-8 py-3.5 text-base font-bold text-white shadow-[4px_4px_0_0_#bef264] transition duration-300 hover:-translate-y-0.5 hover:bg-[#0b6a3d] active:scale-95 disabled:cursor-wait disabled:opacity-60"
+                            class="cursor-pointer rounded-full bg-[#bef264] px-8 py-3.5 text-base font-bold text-[#04140b] shadow-[0_18px_50px_-18px_rgba(190,242,100,.6)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#d9f99d] active:scale-95 disabled:cursor-wait disabled:opacity-60"
                         >
                             {{
                                 step === 0 && !form.idea.trim()
@@ -472,7 +470,7 @@ const inputClass =
                         <button
                             v-if="step > 0"
                             type="button"
-                            class="cursor-pointer py-3.5 text-[15px] text-[#5d7066] underline-offset-4 hover:text-[#0a1f14] hover:underline"
+                            class="cursor-pointer py-3.5 text-[15px] text-white/60 underline-offset-4 hover:text-white hover:underline"
                             @click="step--"
                         >
                             Назад

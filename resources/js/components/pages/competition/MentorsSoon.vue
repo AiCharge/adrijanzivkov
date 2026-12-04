@@ -9,7 +9,7 @@ const seats = [
 </script>
 
 <template>
-    <div class="relative isolate overflow-hidden rounded-[2.5rem] bg-[#0a1f14] px-5 py-14 text-white sm:px-10 lg:px-14 lg:py-20">
+    <div class="relative isolate overflow-hidden rounded-[2.5rem] bg-[#062a18] px-5 py-14 text-white ring-1 ring-white/10 sm:px-10 lg:px-14 lg:py-20">
         <div
             class="absolute -top-40 left-1/2 -z-10 size-[42rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(190,242,100,.16),transparent_65%)]"
             aria-hidden="true"
@@ -18,7 +18,7 @@ const seats = [
         <div class="mx-auto max-w-7xl">
             <p
                 v-reveal
-                class="inline-flex items-center gap-2 rounded-full bg-white/8 px-3.5 py-1.5 font-[Montserrat] text-xs font-extrabold tracking-[0.12em] text-[#bef264] uppercase ring-1 ring-white/15"
+                class="inline-flex items-center gap-2 rounded-full bg-white/8 px-3.5 py-1.5 font-mono text-xs tracking-[0.2em] text-[#bef264] uppercase ring-1 ring-white/15"
             >
                 <svg
                     viewBox="0 0 24 24"

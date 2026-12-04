@@ -3,7 +3,7 @@ import { useElementBounding, usePreferredReducedMotion, useWindowSize } from '@v
 import { computed, ref } from 'vue';
 
 /** A statement whose words come into focus one by one while it scrolls past. Words wrapped in * are the ones that matter. */
-const props = defineProps<{ text: string }>();
+const props = withDefaults(defineProps<{ text: string; strongClass?: string }>(), { strongClass: 'text-[#148c4e]' });
 
 const element = ref<HTMLElement | null>(null);
 const { top, height } = useElementBounding(element);
@@ -42,7 +42,7 @@ function opacity(index: number): number {
 <template>
     <p ref="element">
         <template v-for="(word, index) in words" :key="index"
-            ><span :class="word.strong ? 'text-[#148c4e]' : ''" :style="{ opacity: opacity(index) }" class="transition-opacity duration-200">{{
+            ><span :class="word.strong ? props.strongClass : ''" :style="{ opacity: opacity(index) }" class="transition-opacity duration-200">{{
                 word.text
             }}</span
             >{{ ' ' }}</template

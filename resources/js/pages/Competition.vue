@@ -9,7 +9,6 @@ import VenueSection from '@/components/pages/competition/VenueSection.vue';
 import DayTimeline from '@/components/pages/competition/DayTimeline.vue';
 import DeadlineCountdown from '@/components/pages/competition/DeadlineCountdown.vue';
 import FaqList from '@/components/pages/competition/FaqList.vue';
-import IdeaWall from '@/components/pages/competition/IdeaWall.vue';
 import HeroIdeaInput from '@/components/pages/competition/HeroIdeaInput.vue';
 import MentorsSoon from '@/components/pages/competition/MentorsSoon.vue';
 import OpenIdeas from '@/components/pages/competition/OpenIdeas.vue';
@@ -25,11 +24,10 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 /** The page behind the flyer's QR code. It has its own look and no site navigation, so nothing leads away from applying. */
 const props = defineProps<{ isOpen: boolean; closesAt: string; minMembers: number; maxMembers: number; teams: number }>();
 
-const titleWords = [
-    { text: 'Сподели', accent: false },
-    { text: 'идеја,', accent: false },
-    { text: 'изгради', accent: false },
-    { text: 'бизнис', accent: true },
+const prizes = [
+    { place: '1. место', amount: '2.500', first: true },
+    { place: '2. место', amount: '1.500', first: false },
+    { place: '3. место', amount: '1.000', first: false },
 ];
 
 const collage = [
@@ -38,7 +36,7 @@ const collage = [
         alt: 'Новогодишни пакетчиња',
         caption: '500 пакетчиња, 2025',
         spot: 'left-0 top-0',
-        tilt: '-rotate-3',
+        tilt: '-rotate-1',
         position: '50% 80%',
     },
     {
@@ -46,7 +44,7 @@ const collage = [
         alt: 'Волонтери на фондацијата со семејство',
         caption: 'Велигден',
         spot: 'right-0 top-[6%]',
-        tilt: 'rotate-3',
+        tilt: 'rotate-1',
         position: '50% 40%',
     },
     {
@@ -54,7 +52,7 @@ const collage = [
         alt: 'Волонтер со маица на фондацијата',
         caption: 'Да внесеме топлина',
         spot: 'left-[10%] bottom-0',
-        tilt: 'rotate-2',
+        tilt: 'rotate-0',
         position: '50% 60%',
     },
     {
@@ -62,16 +60,9 @@ const collage = [
         alt: 'Волонтери носат кревети',
         caption: 'Кревети за мирен сон',
         spot: 'right-[6%] bottom-[4%]',
-        tilt: '-rotate-2',
+        tilt: '-rotate-1',
         position: '50% 55%',
     },
-];
-
-const facts = [
-    { value: '22 декември', label: 'Амор, Кочани' },
-    { value: '5.000 €', label: 'награди + подароци за сите' },
-    { value: '3 до 5', label: 'члена во тим' },
-    { value: 'Бесплатно', label: 'учество' },
 ];
 
 const gains = [
@@ -115,17 +106,17 @@ function scrollToTop(): void {
     window.scrollTo({ top: 0 });
 }
 
-onMounted(() => (document.documentElement.style.backgroundColor = '#fff'));
+onMounted(() => (document.documentElement.style.backgroundColor = '#03190e'));
 onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
 </script>
 
 <template>
-    <div class="competition paper overflow-x-clip bg-[#f3f8ee] text-base text-[#0a1f14] selection:bg-[#8ff0b0] selection:text-[#04321d]">
+    <div class="competition stage overflow-x-clip bg-[#03190e] text-base text-white selection:bg-[#bef264] selection:text-[#04140b]">
         <Head title="Сподели идеја, изгради бизнис" />
 
         <nav
             class="fixed inset-x-0 top-0 z-40 transition duration-300"
-            :class="hasScrolled ? 'bg-white/80 shadow-[0_1px_0_rgba(10,31,20,.08)] backdrop-blur-lg' : ''"
+            :class="hasScrolled ? 'bg-[#03190e]/75 shadow-[0_1px_0_rgba(255,255,255,.08)] backdrop-blur-xl' : ''"
         >
             <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
                 <button
@@ -134,13 +125,17 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                     aria-label="Назад на врвот"
                     @click="scrollToTop"
                 >
-                    <CompetitionMark class="size-7 text-[#054a29]" />
+                    <CompetitionMark class="size-7 text-[#bef264]" />
                     Фондација „Адријан Живков“
                 </button>
+                <p class="mono hidden items-center gap-2.5 rounded-full px-4 py-2 text-[11px] text-white/70 ring-1 ring-white/12 md:flex">
+                    <span class="size-1.5 rounded-full bg-[#ff5a5a] shadow-[0_0_0_4px_rgba(255,90,90,.18)]"></span>
+                    Финале · 22.12 · Амор, Кочани
+                </p>
                 <button
                     v-if="isOpen"
                     type="button"
-                    class="hidden cursor-pointer rounded-full bg-[#054a29] px-5 py-2 text-sm font-bold text-white shadow-[3px_3px_0_0_#bef264] transition duration-300 hover:-translate-y-0.5 hover:bg-[#0b6a3d] sm:block"
+                    class="hidden cursor-pointer rounded-full bg-[#bef264] px-5 py-2 text-sm font-bold text-[#04140b] transition duration-300 hover:-translate-y-0.5 hover:bg-[#d9f99d] sm:block"
                     @click="start()"
                 >
                     Пријави се
@@ -148,74 +143,101 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             </div>
         </nav>
 
-        <header
-            class="relative isolate mx-auto grid min-h-svh max-w-7xl content-center px-5 pt-24 pb-10 sm:px-8 lg:grid-cols-[0.9fr_1fr] lg:items-center lg:gap-12 lg:pt-16"
-        >
-            <div>
-                <p
-                    class="rise inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pr-3.5 pl-3 text-sm font-medium text-[#0b5a33] ring-1 ring-[#0a1f14]/10"
-                    style="--delay: 0ms"
-                >
-                    <span class="relative flex size-2">
-                        <span v-if="isOpen" class="absolute size-full animate-ping rounded-full bg-[#1f9d5b] opacity-60 motion-reduce:hidden"></span>
-                        <span class="relative size-2 rounded-full" :class="isOpen ? 'bg-[#1f9d5b]' : 'bg-[#8a9a91]'"></span>
-                    </span>
-                    {{ isOpen ? deadline : 'Пријавувањето е завршено' }}
-                </p>
-
-                <p class="rise mt-6 font-[Montserrat] text-sm font-extrabold tracking-[0.08em] text-[#16a34a] uppercase" style="--delay: 80ms">
-                    За младите од Кочани &bull; до 24 години &bull; 22 декември
-                </p>
-                <h1 class="mt-3 font-[Montserrat] text-[clamp(2.25rem,5.4vw,3.9rem)] leading-[1.02] font-black tracking-[-0.025em] uppercase">
-                    <template v-for="(word, index) in titleWords" :key="index"
-                        ><span
-                            class="focus-in relative inline-block"
-                            :class="{ 'text-[#16a34a]': word.accent }"
-                            :style="{ '--delay': `${140 + index * 90}ms` }"
-                            >{{ word.text
-                            }}<svg
-                                v-if="word.accent"
-                                class="squiggle absolute -bottom-2 left-0 w-full"
-                                viewBox="0 0 200 14"
-                                preserveAspectRatio="none"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    d="M3 9c22-6 40-6 58 0s38 6 56 0 38-6 56 0 18 3 24 1"
-                                    fill="none"
-                                    stroke="#bef264"
-                                    stroke-width="6"
-                                    stroke-linecap="round"
-                                    pathLength="1"
-                                /></svg></span
-                        >{{ ' ' }}</template
-                    >
-                </h1>
-                <p class="rise mt-5 text-[clamp(1.15rem,1.8vw,1.35rem)] leading-snug font-semibold tracking-[-0.02em]" style="--delay: 600ms">
-                    Немаш идеја? <span class="text-[#93a39a]">Не ти треба. Дојди, ќе ја најдеме заедно.</span>
-                </p>
-
-                <p class="rise mt-3 max-w-md leading-relaxed text-[#4c6156] sm:text-[17px]" style="--delay: 750ms">
-                    Еден ден, <span class="font-medium text-[#0a1f14]">ментор до тебе</span>, <span class="font-medium text-[#0a1f14]">сцена</span> и
-                    <span class="font-medium text-[#0a1f14]">5.000 евра награди</span> за најдобрите три тима, плус подароци за сите.
-                    <span class="font-medium text-[#0a1f14]">Првиот чекор кон нешто големо</span>, за младите од Кочани, во чест на Адријан.
-                </p>
-
-                <HeroIdeaInput v-if="isOpen" class="rise mt-7 max-w-lg" style="--delay: 1000ms" @start="start" />
-                <p v-else class="rise mt-8 text-lg font-medium text-[#148c4e]" style="--delay: 1000ms">Се гледаме на 22 декември во Амор, Кочани.</p>
-
-                <dl
-                    class="rise mt-8 grid max-w-lg grid-cols-2 gap-x-5 gap-y-4 border-t border-[#0a1f14]/10 pt-6 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4"
-                    style="--delay: 1150ms"
-                >
-                    <div v-for="fact in facts" :key="fact.value" class="flex min-w-0 flex-col">
-                        <dt class="order-2 text-[13px] leading-snug text-balance text-[#5d7066]">{{ fact.label }}</dt>
-                        <dd class="font-semibold tracking-tight">{{ fact.value }}</dd>
-                    </div>
-                </dl>
+        <header class="relative isolate overflow-hidden">
+            <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+                <span class="beam beam-left"></span>
+                <span class="beam beam-right"></span>
+                <span class="floor"></span>
+                <span class="scan"></span>
             </div>
 
-            <IdeaWall class="mt-6 lg:mt-0" @start="start()" />
+            <div
+                class="mx-auto grid min-h-svh max-w-7xl content-center gap-14 px-5 pt-28 pb-16 sm:px-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:gap-12 lg:pt-24"
+            >
+                <div>
+                    <p
+                        class="rise inline-flex items-center gap-2.5 rounded-full bg-white/[.06] py-1.5 pr-3.5 pl-3 text-sm font-medium text-white/80 ring-1 ring-white/12"
+                        style="--delay: 0ms"
+                    >
+                        <span class="relative flex size-2">
+                            <span
+                                v-if="isOpen"
+                                class="absolute size-full animate-ping rounded-full bg-[#bef264] opacity-60 motion-reduce:hidden"
+                            ></span>
+                            <span class="relative size-2 rounded-full" :class="isOpen ? 'bg-[#bef264]' : 'bg-white/40'"></span>
+                        </span>
+                        {{ isOpen ? deadline : 'Пријавувањето е завршено' }}
+                    </p>
+
+                    <p class="rise mono mt-7 text-[11px] text-white/50 sm:text-xs" style="--delay: 80ms">
+                        <span class="text-[#bef264]">Сезона 01</span> &middot; За Кочани &middot; до 24 години &middot; Бесплатно
+                    </p>
+                    <h1 class="mt-5 font-[Montserrat] text-[clamp(2.5rem,5.6vw,4.6rem)] leading-[0.95] tracking-[-0.035em] uppercase">
+                        <span class="block font-light sm:whitespace-nowrap">
+                            <span class="focus-in inline-block" style="--delay: 140ms">Сподели</span>{{ ' ' }}
+                            <span class="focus-in inline-block" style="--delay: 230ms">идеја,</span>
+                        </span>
+                        <span class="block font-black sm:whitespace-nowrap">
+                            <span class="focus-in inline-block" style="--delay: 320ms">изгради</span>{{ ' ' }}
+                            <span class="focus-in relative inline-block text-[#bef264]" style="--delay: 410ms"
+                                >бизнис.<svg
+                                    class="squiggle absolute -bottom-2 left-0 w-full"
+                                    viewBox="0 0 200 14"
+                                    preserveAspectRatio="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M3 9c22-6 40-6 58 0s38 6 56 0 38-6 56 0 18 3 24 1"
+                                        fill="none"
+                                        stroke="#bef264"
+                                        stroke-width="5"
+                                        stroke-linecap="round"
+                                        pathLength="1"
+                                    /></svg
+                            ></span>
+                        </span>
+                    </h1>
+                    <p class="rise mt-8 font-[Lora] text-[clamp(1.35rem,2.2vw,1.8rem)] leading-snug text-[#e7f6d5] italic" style="--delay: 600ms">
+                        Немаш идеја? Не ти треба. <span class="text-white/50">Дојди, ќе ја најдеме заедно.</span>
+                    </p>
+
+                    <p class="rise mt-4 max-w-lg leading-relaxed text-white/60 sm:text-[17px]" style="--delay: 750ms">
+                        Еден ден, <span class="text-white">ментор до тебе</span>, <span class="text-white">сцена</span> и
+                        <span class="text-white">5.000 евра награди</span> за најдобрите три тима, плус подароци за сите.
+                        <span class="text-white">Првиот чекор кон нешто големо</span>, во чест на Адријан.
+                    </p>
+
+                    <HeroIdeaInput v-if="isOpen" class="rise mt-8 max-w-lg" style="--delay: 1000ms" @start="start" />
+                    <p v-else class="rise mt-8 text-lg font-medium text-[#bef264]" style="--delay: 1000ms">
+                        Се гледаме на 22 декември во Амор, Кочани.
+                    </p>
+                </div>
+
+                <aside class="rise hud relative rounded-3xl bg-white/[.02] p-6 sm:p-8" style="--delay: 500ms" aria-label="Награден фонд">
+                    <div class="flex items-center justify-between">
+                        <p class="mono text-[11px] text-white/50">Награден фонд</p>
+                        <p class="mono flex items-center gap-2 text-[11px] text-white/50">
+                            <span class="size-1.5 rounded-full bg-[#ff5a5a] shadow-[0_0_0_4px_rgba(255,90,90,.18)]"></span>22.12 · Финале
+                        </p>
+                    </div>
+                    <p class="mt-5 font-[Montserrat] text-[clamp(4.25rem,9vw,7.5rem)] leading-[0.85] font-black tracking-[-0.05em] whitespace-nowrap">
+                        5.000<span class="ml-1 text-[0.6em] text-[#bef264]">€</span>
+                    </p>
+                    <dl class="mt-7 grid grid-cols-3 border-t border-white/10 pt-5">
+                        <div v-for="prize in prizes" :key="prize.place">
+                            <dt class="mono text-[10px] text-white/45">{{ prize.place }}</dt>
+                            <dd class="mt-1 font-[Montserrat] text-lg font-bold tabular-nums sm:text-xl" :class="prize.first ? 'text-[#bef264]' : ''">
+                                {{ prize.amount }} €
+                            </dd>
+                        </div>
+                    </dl>
+                    <div class="mt-7 flex items-center gap-4 rounded-2xl bg-[#bef264]/[.06] px-5 py-4 ring-1 ring-[#bef264]/30">
+                        <span class="font-mono text-3xl font-bold text-[#bef264] tabular-nums">03:00</span>
+                        <span class="mono text-[10px] leading-relaxed text-white/60">на сцена<br />пред жирито</span>
+                    </div>
+                    <p class="mt-5 text-sm text-white/55">+ пакет подароци за секој учесник</p>
+                </aside>
+            </div>
         </header>
 
         <EventTicker />
@@ -225,7 +247,11 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
         </section>
 
         <section class="px-3 pt-16 sm:px-5 lg:pt-24">
-            <div class="mx-auto max-w-[96rem] overflow-hidden rounded-[2.5rem] bg-[#054a29] text-white">
+            <div class="relative isolate mx-auto max-w-[96rem] overflow-hidden rounded-[2.5rem] bg-[#062a18] text-white ring-1 ring-white/10">
+                <span
+                    class="spot pointer-events-none absolute -top-40 left-1/2 -z-10 size-[44rem] -translate-x-1/2 rounded-full"
+                    aria-hidden="true"
+                ></span>
                 <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:items-end lg:gap-20 lg:py-28">
                     <div>
                         <h2 v-reveal class="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
@@ -238,11 +264,8 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                                 <span class="mt-1 block text-sm leading-relaxed text-white/70">{{ gain.text }}</span>
                             </li>
                         </ul>
-                        <div
-                            v-reveal="460"
-                            class="mt-8 flex -rotate-1 items-center gap-4 rounded-2xl bg-[#bef264] p-4 text-[#0a1f14] shadow-[5px_5px_0_0_#0a1f14] ring-2 ring-[#0a1f14] sm:p-5"
-                        >
-                            <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-[#0a1f14] text-[#bef264]" aria-hidden="true">
+                        <div v-reveal="460" class="mt-8 flex items-center gap-4 rounded-2xl bg-[#bef264] p-4 text-[#04140b] sm:p-5">
+                            <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-[#04140b] text-[#bef264]" aria-hidden="true">
                                 <Gift class="size-6" />
                             </span>
                             <span>
@@ -255,9 +278,9 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                     </div>
                     <div class="order-first lg:order-none">
                         <div v-reveal class="mb-8">
-                            <p class="font-[Montserrat] text-sm font-extrabold tracking-[0.2em] text-[#bef264] uppercase">Награден фонд</p>
+                            <p class="font-mono text-xs tracking-[0.2em] text-[#bef264] uppercase">Награден фонд</p>
                             <p class="mt-2 font-[Montserrat] text-[clamp(4rem,9vw,7rem)] leading-[0.9] font-black tracking-[-0.04em] text-white">
-                                5.000 <span class="text-[#bef264]">€</span>
+                                5.000<span class="ml-1 text-[0.6em] text-[#bef264]">€</span>
                             </p>
                             <p class="mt-4 max-w-sm leading-relaxed text-white/75">
                                 За трите најдобри идеи, <span class="font-semibold text-white">плус уште многу награди и подароци</span> од
@@ -279,12 +302,13 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
 
         <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-40">
             <WordReveal
-                class="max-w-4xl text-[clamp(1.75rem,4.6vw,3.25rem)] leading-[1.16] font-semibold tracking-[-0.035em]"
+                class="max-w-4xl font-[Montserrat] text-[clamp(1.75rem,4.6vw,3.25rem)] leading-[1.12] font-light tracking-[-0.035em]"
+                strong-class="font-bold text-[#bef264]"
                 text="Не ти треба идеја за да дојдеш. *Ти* *треба* *само* *желба.* Идејата ја наоѓаме *заедно,* на 22 декември. Ова е *првиот* *чекор* кон нешто *големо.*"
             />
         </section>
 
-        <section class="bg-white/70">
+        <section class="border-y border-white/10 bg-white/[.02]">
             <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
                 <OpenIdeas @start="start()" />
             </div>
@@ -301,7 +325,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             <DayTimeline class="mt-10 lg:mt-20" />
         </section>
 
-        <section class="bg-white/70">
+        <section class="border-y border-white/10 bg-white/[.02]">
             <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
                 <PitchMinutes />
             </div>
@@ -316,7 +340,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-36">
                 <ApplicationForm v-if="isOpen" ref="form" :min-members="minMembers" :max-members="maxMembers" />
                 <p v-else class="max-w-2xl text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
-                    Пријавувањето е завршено. <span class="text-[#148c4e]">Дојди на 22 декември и поддржи ги тимовите.</span>
+                    Пријавувањето е завршено. <span class="text-[#bef264]">Дојди на 22 декември и поддржи ги тимовите.</span>
                 </p>
             </div>
         </section>
@@ -329,7 +353,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-16">
                 <div>
                     <h2 v-reveal>Кој стои <span class="text-[#93a39a]">зад ова?</span></h2>
-                    <p v-reveal="80" class="mt-5 max-w-md text-lg leading-relaxed text-[#4c6156]">
+                    <p v-reveal="80" class="mt-5 max-w-md text-lg leading-relaxed text-white/65">
                         Пријателите на Адријан. Лани за неговиот роденден подаривме 500 пакетчиња на децата, годинава ви даваме шанса за вашите идеи.
                     </p>
                 </div>
@@ -338,23 +362,25 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                         v-for="(photo, index) in collage"
                         :key="photo.src"
                         v-reveal="index * 110"
-                        class="absolute w-[46%] bg-white p-2.5 pb-9 shadow-[0_18px_40px_-18px_rgba(10,31,20,.5)] sm:p-3 sm:pb-10"
+                        class="absolute w-[46%] rounded-2xl bg-[#062a18] p-2 pb-9 text-white/75 shadow-[0_30px_60px_-20px_rgba(0,0,0,.8)] ring-1 ring-white/12 sm:p-2.5 sm:pb-10"
                         :class="[photo.spot, photo.tilt]"
                     >
                         <img
                             :src="photo.src"
                             :alt="photo.alt"
                             loading="lazy"
-                            class="aspect-square w-full object-cover"
+                            class="aspect-square w-full rounded-xl object-cover"
                             :style="{ objectPosition: photo.position }"
                         />
-                        <figcaption class="absolute inset-x-3 bottom-2.5 text-xs font-semibold sm:text-sm">{{ photo.caption }}</figcaption>
+                        <figcaption class="absolute inset-x-3 bottom-3 font-mono text-[10px] tracking-[0.12em] uppercase sm:text-[11px]">
+                            {{ photo.caption }}
+                        </figcaption>
                     </figure>
                 </div>
             </div>
         </section>
 
-        <section class="bg-white/70">
+        <section class="border-y border-white/10 bg-white/[.02]">
             <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[22rem_1fr] lg:gap-24 lg:py-32">
                 <img
                     v-reveal
@@ -363,18 +389,15 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                     loading="lazy"
                     width="1066"
                     height="1600"
-                    class="w-full max-w-sm -rotate-2 rounded-3xl bg-white p-3 shadow-[8px_8px_0_0_#054a29] ring-2 ring-[#0a1f14]"
+                    class="w-full max-w-sm rounded-3xl bg-white/[.04] p-3 shadow-[0_40px_120px_-40px_rgba(190,242,100,.35)] ring-1 ring-white/10"
                 />
                 <div>
                     <h2 v-reveal class="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">Во чест на Адријан</h2>
-                    <p v-reveal="80" class="mt-6 max-w-lg text-lg leading-relaxed text-[#3f5348]">
-                        Адријан Живков имаше <span class="font-medium text-[#0a1f14]">брилијантни идеи</span> и секогаш сакаше да помогне. Затоа, во
-                        негова чест, сакаме и <span class="font-medium text-[#0a1f14]">твојата идеја</span> да добие шанса.
+                    <p v-reveal="80" class="mt-6 max-w-lg text-lg leading-relaxed text-white/70">
+                        Адријан Живков имаше <span class="font-medium text-white">брилијантни идеи</span> и секогаш сакаше да помогне. Затоа, во
+                        негова чест, сакаме и <span class="font-medium text-white">твојата идеја</span> да добие шанса.
                     </p>
-                    <p
-                        v-reveal="160"
-                        class="mt-8 max-w-lg -rotate-1 rounded-2xl bg-[#bef264] px-6 py-5 text-2xl leading-snug font-bold tracking-[-0.025em] text-[#0a1f14] ring-2 ring-[#0a1f14]"
-                    >
+                    <p v-reveal="160" class="mt-8 max-w-lg border-l-2 border-[#bef264] pl-6 font-[Lora] text-2xl leading-snug text-[#e7f6d5] italic">
                         „Да внесеме топлина таму каде што е студено.“
                     </p>
                 </div>
@@ -386,23 +409,23 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             <FaqList />
         </section>
 
-        <footer class="border-t border-[#0a1f14]/10">
+        <footer class="border-t border-white/10">
             <div
-                class="mx-auto flex max-w-7xl flex-col gap-4 px-5 pt-8 pb-28 text-sm text-[#5d7066] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:pb-8"
+                class="mx-auto flex max-w-7xl flex-col gap-4 px-5 pt-8 pb-28 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:pb-8"
             >
                 <p>
                     Имаш прашање?
-                    <a href="tel:+38977720475" class="font-medium text-[#0a1f14] hover:underline">+389 77 720 475</a>
+                    <a href="tel:+38977720475" class="font-medium text-white hover:text-[#bef264]">+389 77 720 475</a>
                     или
                     <a
                         href="https://www.instagram.com/adrijanzivkov"
                         target="_blank"
                         rel="noopener"
-                        class="font-medium text-[#0a1f14] hover:underline"
+                        class="font-medium text-white hover:text-[#bef264]"
                         >@adrijanzivkov</a
                     >
                 </p>
-                <Link href="/" class="hover:text-[#0a1f14] hover:underline">adrijanzivkov.org</Link>
+                <Link href="/" class="hover:text-white">adrijanzivkov.org</Link>
             </div>
         </footer>
 
@@ -418,7 +441,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             >
                 <button
                     type="button"
-                    class="pointer-events-auto flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#054a29] py-[1.15rem] text-lg font-bold text-white shadow-[5px_5px_0_0_#bef264,0_18px_40px_-12px_rgba(10,31,20,.55)] ring-2 ring-[#0a1f14] active:scale-[.98]"
+                    class="pointer-events-auto flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#bef264] py-[1.15rem] text-lg font-bold text-[#04140b] shadow-[0_18px_50px_-12px_rgba(190,242,100,.5)] active:scale-[.98]"
                     @click="start()"
                 >
                     Пријави се &rarr;
@@ -432,19 +455,128 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
 .competition :deep(h2) {
     font-family: 'Montserrat', sans-serif;
     font-size: clamp(1.9rem, 4vw, 3.1rem);
-    font-weight: 900;
+    font-weight: 300;
     line-height: 1.02;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     text-transform: uppercase;
 }
 
-.competition :deep(h2 .text-\[\#93a39a\]) {
-    color: #16a34a;
+.competition :deep(h2 span) {
+    font-weight: 900;
 }
 
-.paper {
-    background-image: radial-gradient(rgba(10, 31, 20, 0.09) 1px, transparent 1px);
-    background-size: 22px 22px;
+.competition :deep(h2 .text-\[\#93a39a\]) {
+    color: #bef264;
+}
+
+.competition {
+    font-family: 'Inter Variable', sans-serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.011em;
+}
+
+/** The whole page is a dark green stage with a faint technical grid. */
+.stage {
+    background-image:
+        linear-gradient(rgba(190, 242, 100, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(190, 242, 100, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+}
+
+/** Small data labels in a monospace face, like a broadcast overlay. */
+.mono {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Roboto Mono', monospace;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+/** Corner brackets around a panel, like a camera viewfinder. */
+.hud {
+    --corner: rgba(190, 242, 100, 0.75);
+    background-image:
+        linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)),
+        linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)),
+        linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner));
+    background-size:
+        18px 2px,
+        2px 18px,
+        18px 2px,
+        2px 18px,
+        18px 2px,
+        2px 18px,
+        18px 2px,
+        2px 18px;
+    background-position:
+        top left,
+        top left,
+        top right,
+        top right,
+        bottom left,
+        bottom left,
+        bottom right,
+        bottom right;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+/** Stage lights in the hero. */
+.beam {
+    position: absolute;
+    top: -8rem;
+    width: 34rem;
+    height: 120%;
+    transform-origin: 50% 0;
+    background: conic-gradient(from 180deg at 50% 0%, transparent 167deg, rgba(217, 249, 157, 0.13) 180deg, transparent 193deg);
+    filter: blur(6px);
+}
+
+.beam-left {
+    left: 8%;
+    transform: rotate(18deg);
+}
+
+.beam-right {
+    right: 4%;
+    transform: rotate(-20deg);
+}
+
+.floor {
+    position: absolute;
+    inset: auto -10% -14rem;
+    height: 30rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(190, 242, 100, 0.12), transparent 70%);
+}
+
+.scan {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px) 0 0 / 100% 4px;
+}
+
+.spot {
+    background: radial-gradient(circle, rgba(190, 242, 100, 0.14), transparent 65%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .beam-left {
+        animation: sweep-left 9s ease-in-out infinite alternate;
+    }
+
+    .beam-right {
+        animation: sweep-right 11s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes sweep-left {
+    to {
+        transform: rotate(8deg);
+    }
+}
+
+@keyframes sweep-right {
+    to {
+        transform: rotate(-9deg);
+    }
 }
 
 .squiggle path {
@@ -468,12 +600,6 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
     to {
         stroke-dashoffset: 0;
     }
-}
-
-.competition {
-    font-family: 'Inter Variable', sans-serif;
-    font-optical-sizing: auto;
-    letter-spacing: -0.011em;
 }
 
 .lines {

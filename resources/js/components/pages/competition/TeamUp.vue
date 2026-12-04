@@ -67,21 +67,24 @@ const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријав
             <h2 v-reveal class="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
                 Кој е првиот што ти паѓа на ум? <span class="text-[#93a39a]">Тој е во твојот тим.</span>
             </h2>
-            <p v-reveal="80" class="mt-5 max-w-md text-lg leading-relaxed text-[#4c6156]">
+            <p v-reveal="80" class="mt-5 max-w-md text-lg leading-relaxed text-white/65">
                 Ти требаат уште двајца. Не мора да се најпаметните во класот, туку луѓе со кои ти е убаво кога работите заедно. Испрати им порака
                 сега, додека ти е во глава.
             </p>
             <p
                 v-reveal="140"
-                class="mt-6 inline-flex items-center gap-2.5 rounded-full bg-[#eef6f1] py-1.5 pr-4 pl-3 text-sm font-medium text-[#0b5a33]"
+                class="mt-6 inline-flex items-center gap-2.5 rounded-full bg-white/[.06] py-1.5 pr-4 pl-3 text-sm font-medium text-white/80 ring-1 ring-white/12"
             >
-                <span class="size-2 rounded-full bg-[#1f9d5b]"></span>
+                <span class="size-2 rounded-full bg-[#bef264]"></span>
                 {{ teamsText }}
             </p>
         </div>
 
-        <div v-reveal="100" class="rounded-[2rem] bg-white p-5 shadow-[8px_8px_0_0_#054a29] ring-2 ring-[#0a1f14] sm:p-8 lg:p-9">
-            <label for="friend" class="text-sm font-medium text-[#3f5348]">Како се вика?</label>
+        <div
+            v-reveal="100"
+            class="rounded-[2rem] bg-[#062a18]/80 p-5 text-white shadow-[0_40px_120px_-40px_rgba(190,242,100,.3)] ring-1 ring-white/10 backdrop-blur-sm sm:p-8 lg:p-9"
+        >
+            <label for="friend" class="text-sm font-medium text-white/70">Како се вика?</label>
             <input
                 id="friend"
                 v-model="friend"
@@ -89,21 +92,21 @@ const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријав
                 maxlength="40"
                 autocomplete="off"
                 placeholder="Име на другарот"
-                class="mt-1.5 w-full rounded-2xl bg-[#f5f9f1] px-4 py-3.5 text-base ring-2 ring-[#0a1f14]/10 transition duration-200 outline-none placeholder:text-[#93a39a] hover:ring-[#0a1f14]/25 focus:bg-white focus:shadow-[4px_4px_0_0_#bef264] focus:ring-[#0a1f14]"
+                class="mt-1.5 w-full rounded-2xl bg-white/[.05] px-4 py-3.5 text-base text-white ring-1 ring-white/12 transition duration-200 outline-none placeholder:text-white/35 hover:ring-white/25 focus:bg-white/[.08] focus:ring-2 focus:ring-[#bef264]"
             />
 
-            <p class="mt-5 text-sm font-medium text-[#3f5348]">Каква порака?</p>
+            <p class="mt-5 text-sm font-medium text-white/70">Каква порака?</p>
             <div class="mt-2 flex flex-wrap gap-2">
                 <button
                     v-for="(item, index) in moods"
                     :key="item.name"
                     type="button"
                     :aria-pressed="mood === index"
-                    class="cursor-pointer rounded-full px-4 py-2 text-sm font-bold ring-2 transition duration-200 active:scale-[.97]"
+                    class="cursor-pointer rounded-full px-4 py-2 text-sm font-bold ring-1 transition duration-200 active:scale-[.97]"
                     :class="
                         mood === index
-                            ? 'bg-[#054a29] text-white shadow-[3px_3px_0_0_#bef264] ring-[#054a29]'
-                            : 'bg-white ring-[#0a1f14] hover:shadow-[3px_3px_0_0_#054a29]'
+                            ? 'bg-[#bef264] text-[#04140b] ring-[#bef264]'
+                            : 'bg-white/[.04] text-white/80 ring-white/15 hover:ring-white/35'
                     "
                     @click="mood = index"
                 >
@@ -111,8 +114,8 @@ const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријав
                 </button>
             </div>
 
-            <div class="mt-5 rounded-2xl bg-[#e9f1ec] p-3 sm:p-4" aria-live="polite">
-                <p class="ml-auto w-fit max-w-[92%] rounded-2xl rounded-br-md bg-[#054a29] px-4 py-3 leading-relaxed wrap-anywhere text-white">
+            <div class="mt-5 rounded-2xl bg-white/[.03] p-3 ring-1 ring-white/10 sm:p-4" aria-live="polite">
+                <p class="ml-auto w-fit max-w-[92%] rounded-2xl rounded-br-md bg-[#16a34a] px-4 py-3 leading-relaxed wrap-anywhere text-white">
                     {{ message }}
                 </p>
             </div>
@@ -124,7 +127,7 @@ const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријав
                     :href="link.href"
                     target="_blank"
                     rel="noopener"
-                    class="inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-3.5 text-[15px] font-bold shadow-[4px_4px_0_0_#0a1f14] ring-2 ring-[#0a1f14] transition duration-300 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#0a1f14] active:translate-y-0 active:shadow-[2px_2px_0_0_#0a1f14]"
+                    class="inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-3.5 text-[15px] font-bold transition duration-300 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0"
                     :class="link.class"
                 >
                     <svg v-if="link.app === 'viber'" viewBox="0 0 24 24" class="size-5 shrink-0" aria-hidden="true">
@@ -153,8 +156,12 @@ const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријав
             </div>
             <button
                 type="button"
-                class="mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full py-3.5 text-[15px] font-bold ring-2 ring-[#0a1f14] transition duration-300"
-                :class="copied ? 'bg-[#bef264] shadow-[4px_4px_0_0_#0a1f14]' : 'bg-white hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_#054a29]'"
+                class="mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full py-3.5 text-[15px] font-bold ring-1 transition duration-300"
+                :class="
+                    copied
+                        ? 'bg-[#bef264] text-[#04140b] ring-[#bef264]'
+                        : 'bg-white/[.04] text-white ring-white/15 hover:-translate-y-0.5 hover:ring-white/35'
+                "
                 @click="copy()"
             >
                 <component :is="copied ? Check : Copy" class="size-4" />

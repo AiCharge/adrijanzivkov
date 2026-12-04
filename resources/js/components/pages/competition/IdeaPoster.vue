@@ -35,7 +35,7 @@ function onPointerMove(event: PointerEvent): void {
 
 <template>
     <div
-        class="relative isolate flex aspect-4/5 w-full flex-col overflow-hidden rounded-[2rem] bg-[#054a29] p-7 text-white shadow-[8px_8px_0_0_#bef264] ring-2 ring-[#0a1f14] transition-transform duration-300 ease-out motion-reduce:transform-none"
+        class="relative isolate flex aspect-4/5 w-full flex-col overflow-hidden rounded-[2rem] bg-[#054a29] p-7 text-white shadow-[0_40px_120px_-40px_rgba(190,242,100,.45)] ring-1 ring-[#bef264]/30 transition-transform duration-300 ease-out motion-reduce:transform-none"
         :style="{ transform: `perspective(900px) rotate(1.5deg) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)` }"
         @pointermove="onPointerMove"
         @pointerleave="tilt = { x: 0, y: 0 }"
@@ -51,7 +51,7 @@ function onPointerMove(event: PointerEvent): void {
                 <CompetitionMark class="size-8 text-white" />
                 <span>Сподели идеја,<br />изгради бизнис</span>
             </div>
-            <span class="rounded-full bg-[#bef264] px-2.5 py-1 font-[Montserrat] text-[10px] font-black tracking-wide text-[#0a1f14] uppercase">
+            <span class="rounded-full bg-[#bef264] px-2.5 py-1 font-[Montserrat] text-[10px] font-black tracking-wide text-[#04140b] uppercase">
                 22.12
             </span>
         </div>
