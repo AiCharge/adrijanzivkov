@@ -380,26 +380,40 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
             </div>
         </section>
 
-        <section class="border-y border-white/10 bg-white/[.02]">
-            <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[22rem_1fr] lg:gap-24 lg:py-32">
-                <img
-                    v-reveal
-                    src="/images/pages/about-adrijan/5.webp"
-                    alt="Адријан Живков се смее, седнат во парк"
-                    loading="lazy"
-                    width="1066"
-                    height="1600"
-                    class="w-full max-w-sm rounded-3xl bg-white/[.04] p-3 shadow-[0_40px_120px_-40px_rgba(190,242,100,.35)] ring-1 ring-white/10"
-                />
+        <section class="warm-section relative isolate overflow-hidden border-y border-white/10">
+            <span
+                class="warm-glow pointer-events-none absolute top-1/2 left-[22%] -z-10 size-[52rem] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                aria-hidden="true"
+            ></span>
+            <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[24rem_1fr] lg:gap-24 lg:py-36">
+                <figure v-reveal class="relative mx-auto w-full max-w-sm">
+                    <img
+                        src="/images/pages/about-adrijan/5.webp"
+                        alt="Адријан Живков се смее, седнат во парк"
+                        loading="lazy"
+                        width="1066"
+                        height="1600"
+                        class="w-full rounded-[2rem] shadow-[0_40px_120px_-30px_rgba(255,190,120,.4)] ring-1 ring-[#f6d7a7]/25"
+                    />
+                    <figcaption class="mt-4 text-center font-[Lora] text-base text-[#f3dcb8]/80 italic">Адријан Живков</figcaption>
+                </figure>
                 <div>
-                    <h2 v-reveal class="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">Во чест на Адријан</h2>
-                    <p v-reveal="80" class="mt-6 max-w-lg text-lg leading-relaxed text-white/70">
-                        Адријан Живков имаше <span class="font-medium text-white">брилијантни идеи</span> и секогаш сакаше да помогне. Затоа, во
-                        негова чест, сакаме и <span class="font-medium text-white">твојата идеја</span> да добие шанса.
+                    <p v-reveal class="font-[Lora] text-lg text-[#f3dcb8] italic">За него, и за вас</p>
+                    <h2 v-reveal="60" class="warm-title mt-3">Во чест на Адријан</h2>
+                    <p v-reveal="120" class="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
+                        Адријан имаше големо срце, прекрасна насмевка и <span class="text-white">брилијантни идеи</span>. Секогаш беше првиот што ќе
+                        помогне.
                     </p>
-                    <p v-reveal="160" class="mt-8 max-w-lg border-l-2 border-[#bef264] pl-6 font-[Lora] text-2xl leading-snug text-[#e7f6d5] italic">
-                        „Да внесеме топлина таму каде што е студено.“
+                    <p v-reveal="180" class="mt-4 max-w-xl text-lg leading-relaxed text-white/75">
+                        Го загубивме премногу рано. Овој ден е нашиот начин да го продолжиме она што тој најмногу го сакаше: да веруваме во добрите
+                        идеи и во <span class="text-white">младите од Кочани</span>. Секоја идеја што ќе ја споделите на 22 декември е и малку негова.
                     </p>
+                    <blockquote v-reveal="240" class="mt-10 max-w-xl border-l-2 border-[#f0b46b]/70 pl-6">
+                        <p class="font-[Lora] text-[clamp(1.5rem,2.6vw,2rem)] leading-snug text-[#f8ead2] italic">
+                            „Да внесеме топлина таму каде што е студено.“
+                        </p>
+                        <footer class="mt-4 text-sm text-white/55">Семејството и пријателите на Адријан</footer>
+                    </blockquote>
                 </div>
             </div>
         </section>
@@ -480,6 +494,25 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
     background-image:
         linear-gradient(rgba(190, 242, 100, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(190, 242, 100, 0.035) 1px, transparent 1px);
     background-size: 64px 64px;
+}
+
+/** The section about Adrijan stays personal: a serif title in normal case and warm candle light instead of the stage's lime. */
+.competition :deep(h2.warm-title) {
+    font-family: 'Lora', serif;
+    font-size: clamp(2.4rem, 5vw, 3.75rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: #fbf1e1;
+}
+
+.warm-section {
+    background: linear-gradient(180deg, rgba(255, 196, 120, 0.035), rgba(255, 196, 120, 0.015));
+}
+
+.warm-glow {
+    background: radial-gradient(circle, rgba(255, 190, 120, 0.16), transparent 62%);
 }
 
 /** Small data labels in a monospace face, like a broadcast overlay. */
