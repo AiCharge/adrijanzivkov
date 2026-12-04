@@ -35,6 +35,16 @@ it('shows the application page at the address printed on the flyer', function ()
             ->where('teams', 0));
 });
 
+it('gives link previews the share image size and a url that changes with the image', function () {
+    $version = substr(md5_file(public_path('images/meta/natprevar.jpg')), 0, 8);
+
+    $this->get('/natprevar')
+        ->assertSuccessful()
+        ->assertSee('<meta property="og:image" content="'.url('/images/meta/natprevar.jpg').'?v='.$version.'" />', false)
+        ->assertSee('<meta property="og:image:width" content="1200" />', false)
+        ->assertSee('<meta property="og:image:height" content="630" />', false);
+});
+
 it('counts the teams that applied, without the rejected ones', function () {
     CompetitionApplication::factory()->count(3)->create();
     CompetitionApplication::factory()->create(['status' => CompetitionApplicationStatus::Rejected]);

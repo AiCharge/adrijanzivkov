@@ -18,6 +18,11 @@
         } else {
             $image = $meta['image'];
         }
+        $imageFile = public_path(parse_url($image, PHP_URL_PATH) ?? '');
+        $imageSize = str_starts_with($image, url('/')) && is_file($imageFile) ? getimagesize($imageFile) : false;
+        if ($imageSize) {
+            $image .= (str_contains($image, '?') ? '&' : '?') . 'v=' . substr(md5_file($imageFile), 0, 8);
+        }
     @endphp
 
     <title inertia>{{ config('app.name', 'Fondacija Adrijan Zhivkov') }}</title>
@@ -29,6 +34,12 @@
     <meta property="og:description" content="{{ $description }}" />
     <meta property="og:image" content="{{ $image }}" />
     <meta property="og:image:secure_url" content="{{ $image }}" />
+    @if ($imageSize)
+    <meta property="og:image:width" content="{{ $imageSize[0] }}" />
+    <meta property="og:image:height" content="{{ $imageSize[1] }}" />
+    <meta property="og:image:type" content="{{ $imageSize['mime'] }}" />
+    @endif
+    <meta property="og:image:alt" content="{{ $title }}" />
     <meta property="og:site_name" content="adrijanzivkov.org" />
     <meta name="twitter:url" content="{{ $url }}" />
     <meta name="twitter:title" content="{{ $title }}" />
