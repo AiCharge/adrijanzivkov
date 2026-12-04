@@ -4,10 +4,9 @@ interface Sponsor {
     name: string;
     logo: string;
     url: string;
-    gift: string;
 }
 
-const sponsors: Sponsor[] = [{ name: 'Амор', logo: '/images/sponsors/amor.webp', url: 'https://www.facebook.com/restoranamor/', gift: 'Салата за настанот' }];
+const sponsors: Sponsor[] = [{ name: 'Амор', logo: '/images/sponsors/amor.webp', url: 'https://www.facebook.com/restoranamor/' }];
 
 /** Every sponsor followed by two open spots, repeated until one copy is wider than a large screen, so the loop never shows a gap. */
 const group: (Sponsor | null)[] = [...sponsors, null, null];
@@ -46,11 +45,10 @@ const offerUrl = '/vo-cest-na-adrijan.pdf';
                             target="_blank"
                             rel="noopener"
                             :tabindex="copy === 2 ? -1 : undefined"
-                            :aria-label="`${sponsor.name}, ${sponsor.gift}`"
-                            class="flex h-40 w-56 flex-col items-center justify-center gap-2 rounded-2xl bg-white px-5 shadow-[5px_5px_0_0_#054a29] ring-2 ring-[#0a1f14] transition hover:-translate-y-1 sm:w-64"
+                            :aria-label="sponsor.name"
+                            class="flex h-40 w-56 items-center justify-center rounded-2xl bg-white px-5 shadow-[5px_5px_0_0_#054a29] ring-2 ring-[#0a1f14] transition hover:-translate-y-1 sm:w-64"
                         >
-                            <img :src="sponsor.logo" :alt="sponsor.name" class="h-24 w-auto object-contain" loading="lazy" />
-                            <span class="font-[Montserrat] text-[11px] font-extrabold tracking-[0.12em] text-[#16a34a] uppercase">{{ sponsor.gift }}</span>
+                            <img :src="sponsor.logo" :alt="sponsor.name" class="h-28 w-auto object-contain" loading="lazy" />
                         </a>
                         <a
                             v-else
