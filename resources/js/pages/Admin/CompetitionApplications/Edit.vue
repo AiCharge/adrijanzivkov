@@ -49,7 +49,9 @@ function submit(): void {
                     <CardTitle>Идеја и тим</CardTitle>
                 </CardHeader>
                 <CardContent class="space-y-6">
-                    <p class="text-sm leading-relaxed whitespace-pre-line">{{ competitionApplication.idea }}</p>
+                    <p class="text-sm leading-relaxed whitespace-pre-line">
+                        {{ competitionApplication.idea || 'Без идеја, ќе ја најдат на настанот.' }}
+                    </p>
                     <dl class="grid gap-4 text-sm sm:grid-cols-2">
                         <div class="space-y-1">
                             <dt class="text-muted-foreground">Членови</dt>

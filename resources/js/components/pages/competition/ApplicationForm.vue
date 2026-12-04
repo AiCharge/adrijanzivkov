@@ -9,8 +9,8 @@ import { computed, nextTick, ref } from 'vue';
 const props = defineProps<{ minMembers: number; maxMembers: number }>();
 
 const steps = [
-    { title: 'Која е твојата идеја?', hint: 'Не мора да е готова. Доволна е и една реченица, ќе ја развиеме заедно на 22 декември.' },
-    { title: 'Со кого ќе ја создаваш?', hint: `Тим од ${props.minMembers} до ${props.maxMembers} члена.` },
+    { title: 'Имаш ли идеја?', hint: 'Не мора. Ако имате, напишете ја во една реченица. Ако немате, ќе ја најдеме заедно на 22 декември.' },
+    { title: 'Кој е во твојот тим?', hint: `Тим од ${props.minMembers} до ${props.maxMembers} члена.` },
     { title: 'Како да ве добиеме?', hint: 'Ќе се јавиме само за натпреварот.' },
     { title: 'Уште ова и готово.', hint: 'Учеството е бесплатно.' },
 ];
@@ -41,7 +41,6 @@ const progress = computed(() => {
     }
 
     const done = [
-        form.idea.trim() !== '',
         form.team_name.trim() !== '',
         ...form.members.slice(0, props.minMembers).map((member) => member.trim() !== ''),
         form.phone.trim() !== '',
@@ -54,10 +53,6 @@ const progress = computed(() => {
 
 function stepErrors(): Record<string, string> {
     const found: Record<string, string> = {};
-
-    if (step.value === 0 && form.idea.trim() === '') {
-        found.idea = 'Напиши ја идејата, доволна е и една реченица.';
-    }
 
     if (step.value === 1) {
         if (form.team_name.trim() === '') {
@@ -209,8 +204,13 @@ const inputClass =
                     {{ submitted.teamName }}, <span class="text-[#148c4e]">пријавени сте.</span>
                 </h2>
                 <p class="mt-6 max-w-lg text-lg leading-relaxed text-[#4c6156]">
-                    Вашата идеја е тука и едвај чекаме да ја слушнеме. Ќе ви се јавиме на телефонот што го оставивте. Дотогаш, размислувајте, цртајте,
-                    разговарајте. Се гледаме на 22 декември во Амор, Кочани.
+                    {{
+                        submitted.idea.trim()
+                            ? 'Вашата идеја е тука и едвај чекаме да ја слушнеме.'
+                            : 'Идејата ќе ја најдеме заедно, токму за тоа е овој ден.'
+                    }}
+                    Ќе ви се јавиме на телефонот што го оставивте. Дотогаш, размислувајте, цртајте, разговарајте. Се гледаме на 22 декември во Амор,
+                    Кочани.
                 </p>
                 <button
                     type="button"
@@ -232,7 +232,7 @@ const inputClass =
         <div v-else>
             <h2 v-reveal>Пријави го <span class="text-[#93a39a]">тимот</span></h2>
             <p v-reveal="80" class="mt-4 max-w-xl text-lg leading-relaxed text-[#4c6156]">
-                Четири кратки чекори. Бесплатно е и не ти треба ништо готово.
+                Четири кратки чекори. Бесплатно е, а идеја не ти треба: ќе ја најдеме заедно.
             </p>
 
             <div class="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[1fr_22rem] lg:gap-16">
@@ -293,6 +293,16 @@ const inputClass =
                                     :class="[inputClass, 'resize-none text-lg leading-relaxed']"
                                 ></textarea>
                                 <p id="idea-error" class="mt-2 min-h-5 text-sm text-[#c2372c]" aria-live="polite">{{ errors.idea }}</p>
+                                <p
+                                    v-if="!form.idea.trim()"
+                                    class="mt-2 flex items-start gap-3 rounded-2xl bg-[#ecfccb] px-4 py-3.5 text-[15px] leading-snug text-[#0a1f14] ring-2 ring-[#0a1f14]"
+                                >
+                                    <span class="font-[Montserrat] text-lg leading-none font-black" aria-hidden="true">✓</span>
+                                    <span
+                                        ><strong class="font-bold">Немате идеја? Нема проблем.</strong> Пријавете се и без неа. Токму за тоа е овој
+                                        ден: со менторите ќе ја најдете заедно.</span
+                                    >
+                                </p>
                             </div>
 
                             <div v-else-if="step === 1" class="mt-8 space-y-5">
@@ -449,7 +459,15 @@ const inputClass =
                             :disabled="form.processing"
                             class="cursor-pointer rounded-full bg-[#054a29] px-8 py-3.5 text-base font-bold text-white shadow-[4px_4px_0_0_#bef264] transition duration-300 hover:-translate-y-0.5 hover:bg-[#0b6a3d] active:scale-95 disabled:cursor-wait disabled:opacity-60"
                         >
-                            {{ step < steps.length - 1 ? 'Продолжи →' : form.processing ? 'Се испраќа…' : 'Пријави го тимот →' }}
+                            {{
+                                step === 0 && !form.idea.trim()
+                                    ? 'Продолжи без идеја →'
+                                    : step < steps.length - 1
+                                      ? 'Продолжи →'
+                                      : form.processing
+                                        ? 'Се испраќа…'
+                                        : 'Пријави го тимот →'
+                            }}
                         </button>
                         <button
                             v-if="step > 0"

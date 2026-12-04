@@ -20,7 +20,7 @@ class StoreCompetitionApplicationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'idea' => ['required', 'string', 'max:2000'],
+            'idea' => ['nullable', 'string', 'max:2000'],
             'team_name' => ['required', 'string', 'max:80'],
             'members' => ['required', 'array', 'list', 'min:'.config('competition.min_members'), 'max:'.config('competition.max_members')],
             'members.*' => ['required', 'string', 'max:100'],
@@ -52,7 +52,6 @@ class StoreCompetitionApplicationRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'idea.required' => 'Напиши ја идејата, доволна е и една реченица.',
             'idea.max' => 'Идејата може да содржи најмногу 2000 знаци.',
             'team_name.required' => 'Дајте му име на тимот.',
             'team_name.max' => 'Името на тимот може да содржи најмногу 80 знаци.',

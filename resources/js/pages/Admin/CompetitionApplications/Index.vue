@@ -80,7 +80,9 @@ function statusOption(value: string): CompetitionApplicationStatusOptionInterfac
                         <TableCell class="tabular-nums">{{ application.members.length }}</TableCell>
                         <TableCell class="whitespace-nowrap tabular-nums">{{ application.phone }}</TableCell>
                         <TableCell class="text-muted-foreground max-w-md">
-                            <p class="truncate" :title="application.idea">{{ application.idea }}</p>
+                            <p class="truncate" :title="application.idea">
+                                {{ application.idea || 'Без идеја, ќе ја најдат на настанот' }}
+                            </p>
                         </TableCell>
                         <TableCell>
                             <Badge :variant="statusOption(application.status)?.color ?? 'neutral'">{{

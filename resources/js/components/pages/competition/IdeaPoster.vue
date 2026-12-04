@@ -60,7 +60,7 @@ function onPointerMove(event: PointerEvent): void {
             class="mt-8 font-[Montserrat] leading-[1.12] font-extrabold tracking-[-0.02em] text-balance wrap-anywhere"
             :class="[ideaSize, ideaText ? 'text-white' : 'text-white/35']"
         >
-            {{ ideaText || 'Твојата идеја' }}
+            {{ ideaText || (progress >= 1 ? 'Идејата ја наоѓаме на 22 декември' : 'Твојата идеја') }}
         </p>
 
         <div class="mt-auto">

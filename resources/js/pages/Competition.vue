@@ -192,14 +192,13 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                     >
                 </h1>
                 <p class="rise mt-5 text-[clamp(1.15rem,1.8vw,1.35rem)] leading-snug font-semibold tracking-[-0.02em]" style="--delay: 600ms">
-                    Имаш идеја, <span class="text-[#93a39a]">ама не знаеш од каде да почнеш?</span>
+                    Немаш идеја? <span class="text-[#93a39a]">Не ти треба. Дојди, ќе ја најдеме заедно.</span>
                 </p>
 
                 <p class="rise mt-3 max-w-md leading-relaxed text-[#4c6156] sm:text-[17px]" style="--delay: 750ms">
-                    Еден ден, <span class="font-medium text-[#0a1f14]">ментор до тебе</span>,
-                    <span class="font-medium text-[#0a1f14]">сцена за твојата идеја</span> и
-                    <span class="font-medium text-[#0a1f14]">5.000 евра награди</span> за најдобрите три тима, плус подароци за сите. Натпревар за
-                    идеи на млади во Кочани, во чест на Адријан.
+                    Еден ден, <span class="font-medium text-[#0a1f14]">ментор до тебе</span>, <span class="font-medium text-[#0a1f14]">сцена</span> и
+                    <span class="font-medium text-[#0a1f14]">5.000 евра награди</span> за најдобрите три тима, плус подароци за сите.
+                    <span class="font-medium text-[#0a1f14]">Првиот чекор кон нешто големо</span>, за младите од Кочани, во чест на Адријан.
                 </p>
 
                 <HeroIdeaInput v-if="isOpen" class="rise mt-7 max-w-lg" style="--delay: 1000ms" @start="start" />
@@ -261,8 +260,8 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                                 5.000 <span class="text-[#bef264]">€</span>
                             </p>
                             <p class="mt-4 max-w-sm leading-relaxed text-white/75">
-                                За трите најдобри идеи, <span class="font-semibold text-white">плус уште многу награди и подароци</span> од поддржувачите
-                                на настанот.
+                                За трите најдобри идеи, <span class="font-semibold text-white">плус уште многу награди и подароци</span> од
+                                поддржувачите на настанот.
                             </p>
                             <p class="mt-3 max-w-sm text-[11px] leading-snug text-white/45">
                                 Наградите ги исплаќаат поддржувачите директно на победниците. Фондацијата не прима пари и нема никаква корист.
@@ -281,7 +280,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
         <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-40">
             <WordReveal
                 class="max-w-4xl text-[clamp(1.75rem,4.6vw,3.25rem)] leading-[1.16] font-semibold tracking-[-0.035em]"
-                text="Не ти треба готова идеја. *Доволна* *е* *една* *реченица,* или само проблем што те нервира. Сè друго го градиме *заедно,* на 22 декември."
+                text="Не ти треба идеја за да дојдеш. *Ти* *треба* *само* *желба.* Идејата ја наоѓаме *заедно,* на 22 декември. Ова е *првиот* *чекор* кон нешто *големо.*"
             />
         </section>
 

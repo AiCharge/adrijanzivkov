@@ -65,6 +65,13 @@ it('stores an application as new', function () {
         ->status->toBe(CompetitionApplicationStatus::New);
 });
 
+it('lets a team apply without an idea, to find one at the event', function () {
+    $this->post(route('competition-applications.store'), validCompetitionApplication(['idea' => '']))
+        ->assertSessionHasNoErrors();
+
+    expect(CompetitionApplication::sole()->idea)->toBe('');
+});
+
 it('does not let the form set the status or the notes', function () {
     $this->post(route('competition-applications.store'), validCompetitionApplication(['status' => 'accepted', 'notes' => 'Напишано']));
 
@@ -76,7 +83,6 @@ it('does not let the form set the status or the notes', function () {
 it('requires the fields of an application', function () {
     $this->post(route('competition-applications.store'))
         ->assertSessionHasErrors([
-            'idea' => 'Напиши ја идејата, доволна е и една реченица.',
             'team_name' => 'Дајте му име на тимот.',
             'members' => 'Тимот треба да има најмалку 3 члена.',
             'phone' => 'Остави телефонски број за да те добиеме.',
