@@ -170,7 +170,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                     </p>
 
                     <p class="rise mono mt-7 text-[11px] text-white/50 sm:text-xs" style="--delay: 80ms">
-                        <span class="text-[#bef264]">Сезона 01</span> &middot; За Кочани &middot; до 24 години &middot; Бесплатно
+                        <span class="text-[#bef264]">Сезона 01</span> &middot; Во Кочани &middot; За млади од цела Македонија &middot; до 24 години
                     </p>
                     <h1 class="mt-5 font-[Montserrat] text-[clamp(2.5rem,5.6vw,4.6rem)] leading-[0.95] tracking-[-0.035em] uppercase">
                         <span class="block font-light sm:whitespace-nowrap">
@@ -406,7 +406,8 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                     </p>
                     <p v-reveal="180" class="mt-4 max-w-xl text-lg leading-relaxed text-white/75">
                         Го загубивме премногу рано. Овој ден е нашиот начин да го продолжиме она што тој најмногу го сакаше: да веруваме во добрите
-                        идеи и во <span class="text-white">младите од Кочани</span>. Секоја идеја што ќе ја споделите на 22 декември е и малку негова.
+                        идеи и во <span class="text-white">младите</span>, од Кочани и од цела Македонија. Секоја идеја што ќе ја споделите на 22
+                        декември е и малку негова.
                     </p>
                     <blockquote v-reveal="240" class="mt-10 max-w-xl border-l-2 border-[#f0b46b]/70 pl-6">
                         <p class="font-[Lora] text-[clamp(1.5rem,2.6vw,2rem)] leading-snug text-[#f8ead2] italic">

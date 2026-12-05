@@ -115,7 +115,9 @@ const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријав
             </div>
 
             <div class="mt-5 rounded-2xl bg-white/[.03] p-3 ring-1 ring-white/10 sm:p-4" aria-live="polite">
-                <p class="ml-auto w-fit max-w-[92%] rounded-2xl rounded-br-md bg-[#0b5a33] px-4 py-3 ring-1 ring-[#bef264]/20 leading-relaxed wrap-anywhere text-white">
+                <p
+                    class="ml-auto w-fit max-w-[92%] rounded-2xl rounded-br-md bg-[#0b5a33] px-4 py-3 leading-relaxed wrap-anywhere text-white ring-1 ring-[#bef264]/20"
+                >
                     {{ message }}
                 </p>
             </div>
