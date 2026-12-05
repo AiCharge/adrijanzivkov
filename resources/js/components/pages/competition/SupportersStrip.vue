@@ -1,22 +1,22 @@
 <script setup lang="ts">
-import SponsorPresentationController from '@/actions/App/Http/Controllers/SponsorPresentationController';
-/** A moving row of the event's sponsors, with open „your logo here“ spots so other companies see there is room for them. */
-interface Sponsor {
+import SupporterPresentationController from '@/actions/App/Http/Controllers/SupporterPresentationController';
+/** A moving row of the event's supporters, with open „your logo here“ spots so other companies see there is room for them. */
+interface Supporter {
     name: string;
     logo: string;
     url: string;
 }
 
-const sponsors: Sponsor[] = [
-    { name: 'Амор', logo: '/images/sponsors/amor.webp', url: 'https://www.facebook.com/restoranamor/' },
-    { name: 'AutoWelt', logo: '/images/sponsors/autowelt.webp', url: 'https://autowelt.mk' },
+const supporters: Supporter[] = [
+    { name: 'Амор', logo: '/images/supporters/amor.webp', url: 'https://www.facebook.com/restoranamor/' },
+    { name: 'AutoWelt', logo: '/images/supporters/autowelt.webp', url: 'https://autowelt.mk' },
 ];
 
-/** Every sponsor followed by an open spot, repeated until one copy is wider than a large screen, so the loop never shows a gap. */
-const group: (Sponsor | null)[] = sponsors.flatMap((sponsor) => [sponsor, null]);
+/** Every supporter followed by an open spot, repeated until one copy is wider than a large screen, so the loop never shows a gap. */
+const group: (Supporter | null)[] = supporters.flatMap((supporter) => [supporter, null]);
 const row = Array.from({ length: Math.ceil(9 / group.length) }, () => group).flat();
 
-const offerUrl = SponsorPresentationController.url();
+const offerUrl = SupporterPresentationController.url();
 </script>
 
 <template>
@@ -42,17 +42,17 @@ const offerUrl = SponsorPresentationController.url();
         <div class="strip mt-10 overflow-hidden py-3 lg:mt-14">
             <div class="track flex w-max" :style="{ animationDuration: `${row.length * 4.5}s` }">
                 <ul v-for="copy in 2" :key="copy" class="flex shrink-0 gap-5 pr-5" :aria-hidden="copy === 2 ? 'true' : undefined">
-                    <li v-for="(sponsor, index) in row" :key="index" class="shrink-0">
+                    <li v-for="(supporter, index) in row" :key="index" class="shrink-0">
                         <a
-                            v-if="sponsor"
-                            :href="sponsor.url"
+                            v-if="supporter"
+                            :href="supporter.url"
                             target="_blank"
                             rel="noopener"
                             :tabindex="copy === 2 ? -1 : undefined"
-                            :aria-label="sponsor.name"
+                            :aria-label="supporter.name"
                             class="flex h-40 w-56 items-center justify-center rounded-2xl bg-white/[.04] px-5 ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-[#bef264]/50 sm:w-64"
                         >
-                            <img :src="sponsor.logo" :alt="sponsor.name" class="h-28 w-auto object-contain" loading="lazy" />
+                            <img :src="supporter.logo" :alt="supporter.name" class="h-28 w-auto object-contain" loading="lazy" />
                         </a>
                         <a
                             v-else
@@ -83,7 +83,7 @@ const offerUrl = SponsorPresentationController.url();
 
 @media (prefers-reduced-motion: no-preference) {
     .track {
-        animation: sponsors linear infinite;
+        animation: supporters linear infinite;
     }
 
     .strip:hover .track,
@@ -92,7 +92,7 @@ const offerUrl = SponsorPresentationController.url();
     }
 }
 
-@keyframes sponsors {
+@keyframes supporters {
     to {
         transform: translateX(-50%);
     }

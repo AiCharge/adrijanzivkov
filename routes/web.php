@@ -6,8 +6,8 @@ use App\Http\Controllers\DonationNeedController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\NewsController;
-use App\Http\Controllers\SponsorPresentationController;
 use App\Http\Controllers\StorySubmissionController;
+use App\Http\Controllers\SupporterPresentationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('index');
@@ -30,4 +30,4 @@ Route::post('/natprevar', [CompetitionApplicationController::class, 'store'])
     ->middleware('throttle:20,1')
     ->name('competition-applications.store');
 
-Route::get('/vo-cest-na-adrijan.pdf', SponsorPresentationController::class)->name('sponsor-presentation');
+Route::get('/vo-cest-na-adrijan.pdf', SupporterPresentationController::class)->name('supporter-presentation');

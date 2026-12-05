@@ -14,7 +14,7 @@ import MentorsSoon from '@/components/pages/competition/MentorsSoon.vue';
 import OpenIdeas from '@/components/pages/competition/OpenIdeas.vue';
 import PitchMinutes from '@/components/pages/competition/PitchMinutes.vue';
 import PrizePodium from '@/components/pages/competition/PrizePodium.vue';
-import SponsorsStrip from '@/components/pages/competition/SponsorsStrip.vue';
+import SupportersStrip from '@/components/pages/competition/SupportersStrip.vue';
 import TeamUp from '@/components/pages/competition/TeamUp.vue';
 import WordReveal from '@/components/base/effects/WordReveal.vue';
 import { Head, Link } from '@inertiajs/vue3';
@@ -297,7 +297,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
         </section>
 
         <section class="pt-20 lg:pt-32">
-            <SponsorsStrip />
+            <SupportersStrip />
         </section>
 
         <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-40">

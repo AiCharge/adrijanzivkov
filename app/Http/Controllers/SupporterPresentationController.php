@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
-class SponsorPresentationController extends Controller
+class SupporterPresentationController extends Controller
 {
     /**
      * The presentation for supporters, at the address already sent in emails.
