@@ -7,10 +7,13 @@ interface Sponsor {
     url: string;
 }
 
-const sponsors: Sponsor[] = [{ name: 'Амор', logo: '/images/sponsors/amor.webp', url: 'https://www.facebook.com/restoranamor/' }];
+const sponsors: Sponsor[] = [
+    { name: 'Амор', logo: '/images/sponsors/amor.webp', url: 'https://www.facebook.com/restoranamor/' },
+    { name: 'AutoWelt', logo: '/images/sponsors/autowelt.webp', url: 'https://autowelt.mk' },
+];
 
-/** Every sponsor followed by two open spots, repeated until one copy is wider than a large screen, so the loop never shows a gap. */
-const group: (Sponsor | null)[] = [...sponsors, null, null];
+/** Every sponsor followed by an open spot, repeated until one copy is wider than a large screen, so the loop never shows a gap. */
+const group: (Sponsor | null)[] = sponsors.flatMap((sponsor) => [sponsor, null]);
 const row = Array.from({ length: Math.ceil(9 / group.length) }, () => group).flat();
 
 const offerUrl = SponsorPresentationController.url();
