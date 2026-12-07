@@ -7,6 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\StorySubmissionController;
+use App\Http\Controllers\SupporterOfferController;
 use App\Http\Controllers\SupporterPresentationController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,3 +32,9 @@ Route::post('/natprevar', [CompetitionApplicationController::class, 'store'])
     ->name('competition-applications.store');
 
 Route::get('/vo-cest-na-adrijan.pdf', SupporterPresentationController::class)->name('supporter-presentation');
+
+// Companies and people who want to cover something tell us here; nobody pays through the site.
+Route::get('/poddrska', [SupporterOfferController::class, 'create'])->name('supporter-offers.create');
+Route::post('/poddrska', [SupporterOfferController::class, 'store'])
+    ->middleware('throttle:6,1')
+    ->name('supporter-offers.store');

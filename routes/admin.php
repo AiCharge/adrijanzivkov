@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\RichContentAttachmentController;
 use App\Http\Controllers\Admin\StorySubmissionController;
+use App\Http\Controllers\Admin\SupporterOfferController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -37,6 +38,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('story-submissions', StorySubmissionController::class)->only(['index', 'edit', 'update']);
 
         Route::resource('competition-applications', CompetitionApplicationController::class)->only(['index', 'edit', 'update']);
+
+        Route::resource('supporter-offers', SupporterOfferController::class)->only(['index', 'edit', 'update']);
 
         Route::post('rich-content-attachments', [RichContentAttachmentController::class, 'store'])
             ->name('rich-content-attachments.store');

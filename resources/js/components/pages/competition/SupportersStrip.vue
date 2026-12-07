@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import SupporterPresentationController from '@/actions/App/Http/Controllers/SupporterPresentationController';
+import { create } from '@/actions/App/Http/Controllers/SupporterOfferController';
 /** A moving row of the event's supporters, with open „your logo here“ spots so other companies see there is room for them. */
 interface Supporter {
     name: string;
@@ -16,7 +16,7 @@ const supporters: Supporter[] = [
 const group: (Supporter | null)[] = supporters.flatMap((supporter) => [supporter, null]);
 const row = Array.from({ length: Math.ceil(9 / group.length) }, () => group).flat();
 
-const offerUrl = SupporterPresentationController.url();
+const offerUrl = create.url();
 </script>
 
 <template>
@@ -31,8 +31,6 @@ const offerUrl = SupporterPresentationController.url();
             <a
                 v-reveal="80"
                 :href="offerUrl"
-                target="_blank"
-                rel="noopener"
                 class="inline-flex items-center gap-2 rounded-full bg-white/[.06] px-5 py-2.5 font-[Montserrat] text-sm font-extrabold tracking-wide text-white uppercase ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:ring-[#bef264]/60"
             >
                 Вашата фирма тука? <span aria-hidden="true">→</span>
@@ -57,8 +55,6 @@ const offerUrl = SupporterPresentationController.url();
                         <a
                             v-else
                             :href="offerUrl"
-                            target="_blank"
-                            rel="noopener"
                             :tabindex="copy === 2 ? -1 : undefined"
                             class="group flex h-40 w-56 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/20 px-5 text-center text-white/45 transition hover:border-[#bef264]/70 hover:bg-white/[.03] hover:text-white sm:w-64"
                         >
