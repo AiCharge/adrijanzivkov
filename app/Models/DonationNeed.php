@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\StoredFileLinks;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -24,6 +25,8 @@ class DonationNeed extends Model
     {
         return [
             'archived_at' => 'datetime',
+            'description' => StoredFileLinks::class,
+            'sticky_content' => StoredFileLinks::class,
         ];
     }
 

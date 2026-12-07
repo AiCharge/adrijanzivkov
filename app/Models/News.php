@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\StoredFileLinks;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -15,6 +16,13 @@ class News extends Model
     protected $appends = [
         'main_image_url',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'content' => StoredFileLinks::class,
+        ];
+    }
 
     protected static function boot(): void
     {
