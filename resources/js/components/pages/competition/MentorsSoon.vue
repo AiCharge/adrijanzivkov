@@ -37,7 +37,7 @@ const seats = [
             <h2 v-reveal class="mt-5 max-w-3xl text-white">Големи имиња. <span class="text-[#bef264]">Еден ден со тебе.</span></h2>
             <p v-reveal="80" class="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
                 Познати претприемачи и луѓе кои изградиле нешто големо од нула. Цел ден ќе бидат до вашиот тим, а попладне ќе ги слушнат вашите идеи
-                на сцена. Ваква шанса ретко доаѓа до Кочани.
+                на сцена.
             </p>
 
             <ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">

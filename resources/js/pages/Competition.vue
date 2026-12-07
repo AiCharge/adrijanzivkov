@@ -283,11 +283,12 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                                 5.000<span class="ml-1 text-[0.6em] text-[#bef264]">€</span>
                             </p>
                             <p class="mt-4 max-w-sm leading-relaxed text-white/75">
-                                За трите најдобри идеи, <span class="font-semibold text-white">плус уште многу награди и подароци</span> од
+                                За трите најдобри идеи, <span class="font-semibold text-white">плус пакет подароци за секој учесник</span> од
                                 поддржувачите на настанот.
                             </p>
                             <p class="mt-3 max-w-sm text-[11px] leading-snug text-white/45">
-                                Наградите ги исплаќаат поддржувачите директно на победниците. Фондацијата не прима пари и нема никаква корист.
+                                Наградите ги исплаќаат поддржувачите директно на победниците. Парите не минуваат преку нас и никој од нас нема никаква
+                                корист.
                             </p>
                         </div>
                         <PrizePodium />

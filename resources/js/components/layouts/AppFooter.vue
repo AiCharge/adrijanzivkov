@@ -48,7 +48,7 @@ const legalLinks = [
             </nav>
         </AppContainer>
         <AppContainer class="pb-8 text-sm text-soft">
-            &copy; {{ new Date().getFullYear() }} Фондација „Адријан Живков". Сите права задржани.
+            &copy; {{ new Date().getFullYear() }} Фондација „Адријан Живков“. Пријатели и семејство, во чест на Адријан.
         </AppContainer>
     </footer>
 </template>

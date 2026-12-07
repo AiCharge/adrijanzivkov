@@ -62,7 +62,10 @@ const form = defineModel<InertiaForm<DonationNeedFormData>>('form', { required: 
         <Field :data-invalid="!!form.errors.sticky_content" class="md:col-span-2">
             <FieldLabel for="sticky_content">Леплива содржина (десна страна)</FieldLabel>
             <AdminRichEditor id="sticky_content" v-model="form.sticky_content" :invalid="!!form.errors.sticky_content" />
-            <FieldDescription>Се прикажува во страничниот дел на страницата за донацијата, на пр. број на сметка.</FieldDescription>
+            <FieldDescription
+                >Се прикажува во страничниот дел на страницата за донацијата, на пр. број на сметка на лицето во потреба. Секогаш напишете чија е
+                сметката. Никогаш не ставајте наша сметка.</FieldDescription
+            >
             <FieldError :errors="[form.errors.sticky_content]" />
         </Field>
     </FieldGroup>
