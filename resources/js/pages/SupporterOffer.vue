@@ -143,14 +143,6 @@ const inputClass =
                         <p class="mt-2 leading-relaxed text-white/65">{{ step.text }}</p>
                     </li>
                 </ol>
-
-                <p
-                    class="rise mt-6 flex items-start gap-3 rounded-2xl bg-[#bef264]/[.07] px-5 py-4 text-[15px] leading-snug text-white/80 ring-1 ring-[#bef264]/35"
-                    style="--delay: 600ms"
-                >
-                    <span class="font-[Montserrat] text-lg leading-none font-black text-[#bef264]" aria-hidden="true">!</span>
-                    <span><strong class="font-bold text-white">Не праќајте пари никому од нас.</strong> Никој од нас нема никаква корист.</span>
-                </p>
             </div>
         </header>
 
@@ -338,10 +330,11 @@ const inputClass =
                     >
                         <span>
                             <span class="block font-bold">Презентацијата</span>
-                            <span class="block text-sm text-white/55">Сите бројки и можности, во PDF</span>
+                            <span class="block text-sm text-white/55">Сите можности, во PDF</span>
                         </span>
                         <span class="text-[#bef264]" aria-hidden="true">→</span>
                     </a>
+                    <p class="px-2 text-sm leading-relaxed text-white/50">Парите не минуваат преку нас и никој од нас нема корист од ова.</p>
                 </aside>
             </div>
         </section>
