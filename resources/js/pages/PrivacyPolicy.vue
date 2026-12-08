@@ -103,10 +103,10 @@ defineOptions({
                         <p class="mt-3 leading-relaxed">
                             <strong>Фондација „Адријан Живков"</strong><br />
                             <a
-                                href="mailto:adrijanfoundation@gmail.com"
+                                href="mailto:info@adrijanzivkov.org"
                                 class="font-medium text-primary underline underline-offset-2 hover:text-primary-dark"
                             >
-                                adrijanfoundation@gmail.com
+                                info@adrijanzivkov.org
                             </a>
                         </p>
                     </section>

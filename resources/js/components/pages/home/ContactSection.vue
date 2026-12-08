@@ -3,7 +3,7 @@ import AppContainer from '@/components/base/containers/AppContainer.vue';
 import { ArrowRight } from '@lucide/vue';
 
 const contacts = [
-    { label: 'Е-пошта', value: 'adrijanfoundation@gmail.com', href: 'mailto:adrijanfoundation@gmail.com', external: false },
+    { label: 'Е-пошта', value: 'info@adrijanzivkov.org', href: 'mailto:info@adrijanzivkov.org', external: false },
     { label: 'Телефон', value: '+389 77720475', href: 'tel:+38977720475', external: false },
     { label: 'Инстаграм', value: '@adrijanzivkov', href: 'https://www.instagram.com/adrijanzivkov/', external: true },
 ];

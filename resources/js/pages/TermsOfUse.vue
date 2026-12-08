@@ -142,10 +142,10 @@ defineOptions({
                         <p class="leading-relaxed">
                             За прашања поврзани со овие Услови на користење, можете да не контактирате на:
                             <a
-                                href="mailto:adrijanfoundation@gmail.com"
+                                href="mailto:info@adrijanzivkov.org"
                                 class="font-medium text-primary underline underline-offset-2 hover:text-primary-dark"
                             >
-                                adrijanfoundation@gmail.com
+                                info@adrijanzivkov.org
                             </a>
                         </p>
                     </section>
