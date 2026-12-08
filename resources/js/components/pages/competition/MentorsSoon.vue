@@ -1,8 +1,36 @@
 <script setup lang="ts">
-/** Mentors and jury are still being confirmed, so the page teases them as a reveal instead of naming them. */
-const seats = [
-    { role: 'Ментор', note: 'до твојот тим цел ден' },
-    { role: 'Ментор', note: 'од идеја до план' },
+/**
+ * Mentors, jury and guests are revealed one by one: the confirmed ones are shown with their photo,
+ * and the seats still to be revealed keep the question mark.
+ */
+interface Revealed {
+    name: string;
+    role: string;
+    title: string;
+    photo: string;
+}
+
+interface Seat {
+    role: string;
+    note: string;
+}
+
+const revealed: Revealed[] = [
+    {
+        name: 'Моника Ризовска',
+        role: 'Ментор',
+        title: 'Founder of Davleo, President at Women in Tech Macedonia',
+        photo: '/images/competition/mentors/monika-rizovska.webp',
+    },
+    {
+        name: 'Сања Митровска',
+        role: 'Ментор',
+        title: 'Founder of The Founder Games | Guinness World Record Holder',
+        photo: '/images/competition/mentors/sanja-mitrovska.webp',
+    },
+];
+
+const seats: Seat[] = [
     { role: 'Жири', note: 'одлучува кој победува' },
     { role: 'Гостин', note: 'приказна што инспирира' },
 ];
@@ -32,7 +60,7 @@ const seats = [
                     <rect x="5" y="11" width="14" height="10" rx="2" />
                     <path d="M8 11V7a4 4 0 0 1 8 0v4" />
                 </svg>
-                Се открива наскоро
+                Ги откриваме еден по еден
             </p>
             <h2 v-reveal class="mt-5 max-w-3xl text-white">Големи имиња. <span class="text-[#bef264]">Еден ден со тебе.</span></h2>
             <p v-reveal="80" class="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
@@ -42,9 +70,25 @@ const seats = [
 
             <ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
                 <li
+                    v-for="(person, index) in revealed"
+                    :key="person.name"
+                    v-reveal="index * 90"
+                    class="relative overflow-hidden rounded-3xl bg-white/[.04] p-3 ring-1 ring-white/12 transition duration-500 hover:ring-[#bef264]/60 sm:p-4"
+                >
+                    <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#0d2a1b]">
+                        <img :src="person.photo" :alt="person.name" width="600" height="750" loading="lazy" class="size-full object-cover" />
+                        <span
+                            class="absolute top-2.5 left-2.5 rounded-full bg-[#bef264] px-2.5 py-1 font-[Montserrat] text-[10px] font-black tracking-[0.1em] text-[#04140b] uppercase sm:text-[11px]"
+                            >{{ person.role }}</span
+                        >
+                    </div>
+                    <p class="mt-4 font-[Montserrat] text-base font-black tracking-wide uppercase sm:text-lg">{{ person.name }}</p>
+                    <p class="mt-0.5 text-sm leading-snug text-white/60">{{ person.title }}</p>
+                </li>
+                <li
                     v-for="(seat, index) in seats"
                     :key="index"
-                    v-reveal="index * 90"
+                    v-reveal="(index + revealed.length) * 90"
                     class="group relative overflow-hidden rounded-3xl bg-white/[.04] p-3 ring-1 ring-white/12 transition duration-500 hover:ring-[#bef264]/60 sm:p-4"
                 >
                     <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_30%,#1c6b3f,#0d2a1b_70%)]">
@@ -58,7 +102,7 @@ const seats = [
                         >
                         <span
                             class="shine absolute inset-0 motion-reduce:hidden"
-                            :style="{ animationDelay: `${index * 0.6}s` }"
+                            :style="{ animationDelay: `${(index + revealed.length) * 0.6}s` }"
                             aria-hidden="true"
                         ></span>
                     </div>
