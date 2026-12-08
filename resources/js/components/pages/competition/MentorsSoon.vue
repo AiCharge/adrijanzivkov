@@ -18,20 +18,20 @@ interface Seat {
 const revealed: Revealed[] = [
     {
         name: 'Сања Митровска',
-        role: 'Ментор и жири',
+        role: 'Жири',
         title: 'Founder of The Founder Games | Guinness World Record Holder',
         photo: '/images/competition/mentors/sanja-mitrovska.webp',
     },
     {
         name: 'Моника Ризовска',
-        role: 'Ментор и жири',
+        role: 'Жири',
         title: 'Founder of Davleo, President at Women in Tech Macedonia',
         photo: '/images/competition/mentors/monika-rizovska.webp',
     },
 ];
 
 const seats: Seat[] = [
-    { role: 'Жири', note: 'одлучува кој победува' },
+    { role: 'Ментор', note: 'цел ден до вашиот тим' },
     { role: 'Гостин', note: 'приказна што инспирира' },
 ];
 </script>
