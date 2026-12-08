@@ -17,16 +17,16 @@ interface Seat {
 
 const revealed: Revealed[] = [
     {
-        name: 'Моника Ризовска',
-        role: 'Ментор',
-        title: 'Founder of Davleo, President at Women in Tech Macedonia',
-        photo: '/images/competition/mentors/monika-rizovska.webp',
-    },
-    {
         name: 'Сања Митровска',
         role: 'Ментор',
         title: 'Founder of The Founder Games | Guinness World Record Holder',
         photo: '/images/competition/mentors/sanja-mitrovska.webp',
+    },
+    {
+        name: 'Моника Ризовска',
+        role: 'Ментор',
+        title: 'Founder of Davleo, President at Women in Tech Macedonia',
+        photo: '/images/competition/mentors/monika-rizovska.webp',
     },
 ];
 
