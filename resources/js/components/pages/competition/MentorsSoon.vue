@@ -18,13 +18,13 @@ interface Seat {
 const revealed: Revealed[] = [
     {
         name: 'Сања Митровска',
-        role: 'Ментор',
+        role: 'Ментор и жири',
         title: 'Founder of The Founder Games | Guinness World Record Holder',
         photo: '/images/competition/mentors/sanja-mitrovska.webp',
     },
     {
         name: 'Моника Ризовска',
-        role: 'Ментор',
+        role: 'Ментор и жири',
         title: 'Founder of Davleo, President at Women in Tech Macedonia',
         photo: '/images/competition/mentors/monika-rizovska.webp',
     },
@@ -78,7 +78,7 @@ const seats: Seat[] = [
                     <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#0d2a1b]">
                         <img :src="person.photo" :alt="person.name" width="600" height="750" loading="lazy" class="size-full object-cover" />
                         <span
-                            class="absolute top-2.5 left-2.5 rounded-full bg-[#bef264] px-2.5 py-1 font-[Montserrat] text-[10px] font-black tracking-[0.1em] text-[#04140b] uppercase sm:text-[11px]"
+                            class="absolute top-2 left-2 rounded-full bg-[#bef264] px-2 py-1 font-[Montserrat] text-[9px] font-black tracking-[0.04em] whitespace-nowrap text-[#04140b] uppercase sm:top-2.5 sm:left-2.5 sm:px-2.5 sm:text-[11px] sm:tracking-[0.1em]"
                             >{{ person.role }}</span
                         >
                     </div>
