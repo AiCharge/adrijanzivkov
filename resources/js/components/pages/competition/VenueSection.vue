@@ -26,7 +26,7 @@ const embedUrl = `https://www.google.com/maps?q=${latitude},${longitude}&z=15&hl
                 </div>
                 <div>
                     <dt class="text-sm text-white/50">Кога</dt>
-                    <dd class="mt-1 font-semibold">22 декември, 11:00–16:30</dd>
+                    <dd class="mt-1 font-semibold">22 декември, 11:00–18:30</dd>
                 </div>
             </dl>
             <a

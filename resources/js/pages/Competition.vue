@@ -233,7 +233,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
                     </dl>
                     <div class="mt-7 flex items-center gap-4 rounded-2xl bg-[#bef264]/[.06] px-5 py-4 ring-1 ring-[#bef264]/30">
                         <span class="font-mono text-3xl font-bold text-[#bef264] tabular-nums">03:00</span>
-                        <span class="mono text-[10px] leading-relaxed text-white/60">на сцена<br />пред жирито</span>
+                        <span class="mono text-[10px] leading-relaxed text-white/60">на сцена<br />во финалето</span>
                     </div>
                     <p class="mt-5 text-sm text-white/55">+ пакет подароци за секој учесник</p>
                 </aside>

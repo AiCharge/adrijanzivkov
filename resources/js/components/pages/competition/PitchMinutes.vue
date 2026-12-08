@@ -2,11 +2,11 @@
 import { useElementVisibility, usePreferredReducedMotion, useRafFn } from '@vueuse/core';
 import { computed, ref, watch } from 'vue';
 
-/** Three minutes on stage, shown as a clock that runs once: one minute each for the problem, the solution and the team. */
+/** The three minutes a finalist has on stage, shown as a clock that runs once: one minute each for the problem, the solution and the team. */
 const parts = [
     { title: 'Проблемот', text: 'Што не е во ред и кому му пречи. Една реченица е доволна.' },
     { title: 'Решението', text: 'Што правите вие и како тоа го менува денот на некого.' },
-    { title: 'Вие', text: 'Зошто токму вашиот тим и што ви треба за да почнете.' },
+    { title: 'Вие', text: 'Кој ќе плати за ова, зошто токму вашиот тим и што ви треба за да почнете.' },
 ];
 
 const element = ref<HTMLElement | null>(null);
@@ -50,7 +50,8 @@ const active = computed(() => Math.min(2, Math.floor(progress.value * 3)));
                 Три минути. <span class="text-[#93a39a]">Три работи.</span>
             </h2>
             <p v-reveal="80" class="mt-5 max-w-sm text-lg leading-relaxed text-white/65">
-                Не ти треба совршен говор. Менторите ќе вежбаат со тебе, а сцената е твоја само три минути.
+                Не ти треба совршен говор. Прво секој тим има една минута на сцена, а десетте најдобри се враќаат во финалето за три минути. Менторите
+                ќе вежбаат со тебе.
             </p>
             <p class="mt-8 font-[Montserrat] text-7xl font-black tracking-[-0.04em] text-[#bef264] tabular-nums lg:text-8xl" aria-hidden="true">
                 {{ clock }}

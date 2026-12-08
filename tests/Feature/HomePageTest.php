@@ -29,8 +29,14 @@ it('mentions the competition with the teams that were not rejected', function ()
             ->where('competition.teams', 2));
 });
 
+it('keeps mentioning the competition until the day ends at 18:30', function () {
+    Date::setTestNow(Date::parse('2026-12-22 18:00:00', 'Europe/Skopje'));
+
+    $this->get('/')->assertInertia(fn (Assert $page) => $page->whereNot('competition', null));
+});
+
 it('stops mentioning the competition once it has ended', function () {
-    Date::setTestNow(Date::parse('2026-12-22 16:31:00', 'Europe/Skopje'));
+    Date::setTestNow(Date::parse('2026-12-22 18:31:00', 'Europe/Skopje'));
 
     $this->get('/')->assertInertia(fn (Assert $page) => $page->where('competition', null));
 });

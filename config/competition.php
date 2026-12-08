@@ -18,7 +18,7 @@ return [
     | The home page mentions the competition until it has ended.
     */
 
-    'ends_at' => env('COMPETITION_ENDS_AT', '2026-12-22 16:30:00'),
+    'ends_at' => env('COMPETITION_ENDS_AT', '2026-12-22 18:30:00'),
 
     'timezone' => 'Europe/Skopje',
 
