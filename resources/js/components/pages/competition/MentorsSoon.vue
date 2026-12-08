@@ -23,7 +23,7 @@ const revealed: Revealed[] = [
         photo: '/images/competition/mentors/sanja-mitrovska.webp',
     },
     {
-        name: 'Моника Ризовска',
+        name: 'Моника Ризовска Таневска',
         role: 'Жири',
         title: 'Founder of Davleo, President at Women in Tech Macedonia',
         photo: '/images/competition/mentors/monika-rizovska.webp',
