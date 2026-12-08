@@ -10,6 +10,7 @@ interface Supporter {
 const supporters: Supporter[] = [
     { name: 'Амор', logo: '/images/supporters/amor.webp', url: 'https://www.facebook.com/restoranamor/' },
     { name: 'AutoWelt', logo: '/images/supporters/autowelt.webp', url: 'https://autowelt.mk' },
+    { name: 'Prime Class', logo: '/images/supporters/primeclass.webp', url: 'https://primeclass.mk' },
 ];
 
 /** Every supporter followed by an open spot, repeated until one copy is wider than a large screen, so the loop never shows a gap. */
@@ -50,7 +51,7 @@ const offerUrl = create.url();
                             :aria-label="supporter.name"
                             class="flex h-40 w-56 items-center justify-center rounded-2xl bg-white/[.04] px-5 ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-[#bef264]/50 sm:w-64"
                         >
-                            <img :src="supporter.logo" :alt="supporter.name" class="h-28 w-auto object-contain" loading="lazy" />
+                            <img :src="supporter.logo" :alt="supporter.name" class="h-28 w-auto max-w-full object-contain" loading="lazy" />
                         </a>
                         <a
                             v-else
