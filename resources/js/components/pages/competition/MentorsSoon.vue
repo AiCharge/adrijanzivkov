@@ -40,6 +40,12 @@ const revealed: Revealed[] = [
         title: 'President and Co-founder of Brummell',
         photo: '/images/competition/mentors/nino-karas.webp',
     },
+    {
+        name: 'Дамјан Дано',
+        role: 'Ментор',
+        title: 'Founder of Aqtos',
+        photo: '/images/competition/mentors/damjan-dano.webp',
+    },
 ];
 
 const seatsToReveal: Seat[] = [
