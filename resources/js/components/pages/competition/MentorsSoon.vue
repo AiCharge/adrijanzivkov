@@ -36,7 +36,7 @@ const revealed: Revealed[] = [
     },
     {
         name: 'Нино Карас',
-        role: 'Работилница',
+        role: 'Мастерклас',
         title: 'President and Co-founder of Brummell',
         photo: '/images/competition/mentors/nino-karas.webp',
     },
