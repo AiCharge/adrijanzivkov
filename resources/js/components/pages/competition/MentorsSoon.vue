@@ -28,12 +28,15 @@ const revealed: Revealed[] = [
         title: 'Founder of Davleo, President at Women in Tech Macedonia',
         photo: '/images/competition/mentors/monika-rizovska.webp',
     },
+    {
+        name: 'Гого Рафајловски',
+        role: 'Жири',
+        title: 'Partner at Zephyr Angels',
+        photo: '/images/competition/mentors/gogo-rafajlovski.webp',
+    },
 ];
 
-const seats: Seat[] = [
-    { role: 'Ментор', note: 'цел ден до вашиот тим' },
-    { role: 'Гостин', note: 'приказна што инспирира' },
-];
+const seats: Seat[] = [{ role: 'Ментор', note: 'цел ден до вашиот тим' }];
 </script>
 
 <template>
@@ -82,7 +85,7 @@ const seats: Seat[] = [
                             >{{ person.role }}</span
                         >
                     </div>
-                    <p class="mt-4 font-[Montserrat] text-base font-black tracking-wide uppercase sm:text-lg">{{ person.name }}</p>
+                    <p class="mt-4 font-[Montserrat] text-[13px] font-black break-words uppercase sm:text-lg sm:tracking-wide">{{ person.name }}</p>
                     <p class="mt-0.5 text-sm leading-snug text-white/60">{{ person.title }}</p>
                 </li>
                 <li
@@ -106,7 +109,7 @@ const seats: Seat[] = [
                             aria-hidden="true"
                         ></span>
                     </div>
-                    <p class="mt-4 font-[Montserrat] text-base font-black tracking-wide uppercase sm:text-lg">{{ seat.role }}</p>
+                    <p class="mt-4 font-[Montserrat] text-[13px] font-black break-words uppercase sm:text-lg sm:tracking-wide">{{ seat.role }}</p>
                     <p class="mt-0.5 text-sm text-white/60">{{ seat.note }}</p>
                 </li>
             </ul>
