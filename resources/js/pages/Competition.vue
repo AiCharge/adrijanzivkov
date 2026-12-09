@@ -32,7 +32,7 @@ const prizes = [
 
 const collage = [
     {
-        src: '/images/competition/presents.jpg',
+        src: '/images/competition/presents.webp',
         alt: 'Новогодишни пакетчиња',
         caption: '500 пакетчиња, 2025',
         spot: 'left-0 top-0',
@@ -40,7 +40,7 @@ const collage = [
         position: '50% 80%',
     },
     {
-        src: '/images/competition/easter.jpg',
+        src: '/images/competition/easter.webp',
         alt: 'Волонтери на фондацијата со семејство',
         caption: 'Велигден',
         spot: 'right-0 top-[6%]',
@@ -48,7 +48,7 @@ const collage = [
         position: '50% 40%',
     },
     {
-        src: '/images/competition/volunteer.jpg',
+        src: '/images/competition/volunteer.webp',
         alt: 'Волонтер со маица на фондацијата',
         caption: 'Да внесеме топлина',
         spot: 'left-[10%] bottom-0',
@@ -56,7 +56,7 @@ const collage = [
         position: '50% 60%',
     },
     {
-        src: '/images/competition/beds.jpg',
+        src: '/images/competition/beds.webp',
         alt: 'Волонтери носат кревети',
         caption: 'Кревети за мирен сон',
         spot: 'right-[6%] bottom-[4%]',

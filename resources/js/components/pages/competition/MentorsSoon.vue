@@ -17,6 +17,12 @@ interface Seat {
 
 const revealed: Revealed[] = [
     {
+        name: 'Благица Ефтимова',
+        role: 'Модератор',
+        title: 'Global MRM Lead, Swiss Entrepreneurship Program',
+        photo: '/images/competition/mentors/blagica-eftimova.webp',
+    },
+    {
         name: 'Сања Митровска',
         role: 'Жири',
         title: 'Founder of The Founder Games | Guinness World Record Holder',
