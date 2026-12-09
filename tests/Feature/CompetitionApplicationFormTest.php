@@ -16,7 +16,7 @@ function validCompetitionApplication(array $attributes = []): array
         'team_name' => 'Осогово',
         'members' => ['Ана Петрова', 'Марко Марковски', 'Вера Илиева'],
         'phone' => '070 000 000',
-        'email' => '',
+        'email' => 'ana@primer.com',
         'school' => '',
         'within_age' => true,
         'agreed' => true,
@@ -61,7 +61,7 @@ it('stores an application as new', function () {
     expect(CompetitionApplication::sole())
         ->team_name->toBe('Осогово')
         ->members->toBe(['Ана Петрова', 'Марко Марковски', 'Вера Илиева'])
-        ->email->toBeNull()
+        ->email->toBe('ana@primer.com')
         ->status->toBe(CompetitionApplicationStatus::New);
 });
 
@@ -86,6 +86,7 @@ it('requires the fields of an application', function () {
             'team_name' => 'Дајте му име на тимот.',
             'members' => 'Тимот треба да има најмалку 3 члена.',
             'phone' => 'Остави телефонски број за да те добиеме.',
+            'email' => 'Остави е-пошта за да ти ги пратиме деталите.',
             'within_age' => 'Натпреварот е за млади до 24 години.',
             'agreed' => 'Мора да се согласите со Условите на користење и Политиката за приватност.',
         ]);

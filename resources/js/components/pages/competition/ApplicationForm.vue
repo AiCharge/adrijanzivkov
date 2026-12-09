@@ -11,7 +11,7 @@ const props = defineProps<{ minMembers: number; maxMembers: number }>();
 const steps = [
     { title: 'Имаш ли идеја?', hint: 'Не мора. Ако имате, напишете ја во една реченица. Ако немате, ќе ја најдеме заедно на 22 декември.' },
     { title: 'Кој е во твојот тим?', hint: `Тим од ${props.minMembers} до ${props.maxMembers} члена.` },
-    { title: 'Како да ве добиеме?', hint: 'Ќе се јавиме само за натпреварот.' },
+    { title: 'Како да ве добиеме?', hint: 'Ќе ви пишеме и ќе се јавиме само за натпреварот.' },
     { title: 'Уште ова и готово.', hint: 'Учеството е бесплатно.' },
 ];
 
@@ -44,6 +44,7 @@ const progress = computed(() => {
         form.team_name.trim() !== '',
         ...form.members.slice(0, props.minMembers).map((member) => member.trim() !== ''),
         form.phone.trim() !== '',
+        form.email.trim() !== '',
         form.within_age,
         form.agreed,
     ];
@@ -66,8 +67,16 @@ function stepErrors(): Record<string, string> {
         });
     }
 
-    if (step.value === 2 && form.phone.trim() === '') {
-        found.phone = 'Остави телефонски број за да те добиеме.';
+    if (step.value === 2) {
+        if (form.phone.trim() === '') {
+            found.phone = 'Остави телефонски број за да те добиеме.';
+        }
+
+        if (form.email.trim() === '') {
+            found.email = 'Остави е-пошта за да ти ги пратиме деталите.';
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+            found.email = 'Провери ја е-поштата.';
+        }
     }
 
     return found;
@@ -374,14 +383,16 @@ const inputClass =
                                     <p v-if="errors.phone" class="mt-2 text-sm text-[#ff8a80]">{{ errors.phone }}</p>
                                 </div>
                                 <div>
-                                    <label for="email" class="mb-1.5 block text-sm font-medium text-white/75">Е-пошта, ако сакаш</label>
+                                    <label for="email" class="mb-1.5 block text-sm font-medium text-white/75">Е-пошта</label>
                                     <input
                                         id="email"
                                         name="email"
                                         v-model="form.email"
                                         type="email"
                                         autocomplete="email"
+                                        inputmode="email"
                                         maxlength="255"
+                                        placeholder="ime@primer.com"
                                         :aria-invalid="!!errors.email"
                                         :class="inputClass"
                                     />
