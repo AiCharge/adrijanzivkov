@@ -139,13 +139,13 @@ const seats = seatsToReveal.slice(0, (4 - (revealed.length % 4)) % 4);
             </ul>
 
             <p v-reveal class="mt-10 text-white/70">
-                Имињата прво ги објавуваме на
+                За повеќе детали, провери ја нашата
                 <a
                     href="https://www.instagram.com/adrijanzivkov"
                     target="_blank"
                     rel="noopener"
                     class="font-semibold text-white underline decoration-[#bef264] decoration-2 underline-offset-4 transition hover:text-[#bef264]"
-                    >Instagram</a
+                    >Instagram страница</a
                 >.
             </p>
         </div>
