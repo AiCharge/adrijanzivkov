@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Mentors, jury and guests are revealed one by one: the confirmed ones are shown with their photo,
- * and the seats still to be revealed keep the question mark.
+ * and question-mark seats fill the rest of the last row of four, so every row is complete.
  */
 interface Revealed {
     name: string;
@@ -34,9 +34,21 @@ const revealed: Revealed[] = [
         title: 'Partner at Zephyr Angels',
         photo: '/images/competition/mentors/gogo-rafajlovski.webp',
     },
+    {
+        name: 'Нино Карас',
+        role: 'Работилница',
+        title: 'President and Co-founder of Brummell',
+        photo: '/images/competition/mentors/nino-karas.webp',
+    },
 ];
 
-const seats: Seat[] = [{ role: 'Ментор', note: 'цел ден до вашиот тим' }];
+const seatsToReveal: Seat[] = [
+    { role: 'Ментор', note: 'цел ден до вашиот тим' },
+    { role: 'Гостин', note: 'приказна што инспирира' },
+    { role: 'Ментор', note: 'цел ден до вашиот тим' },
+];
+
+const seats = seatsToReveal.slice(0, (4 - (revealed.length % 4)) % 4);
 </script>
 
 <template>
