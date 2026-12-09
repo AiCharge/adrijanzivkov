@@ -31,7 +31,10 @@ Route::post('/natprevar', [CompetitionApplicationController::class, 'store'])
     ->middleware('throttle:20,1')
     ->name('competition-applications.store');
 
-Route::get('/vo-cest-na-adrijan.pdf', SupporterPresentationController::class)->name('supporter-presentation');
+// The CDN keeps anything ending in .pdf in the browser for four hours, so the file lives at an address without it.
+// The .pdf address is in emails and news texts already sent, so it forwards there.
+Route::get('/vo-cest-na-adrijan', SupporterPresentationController::class)->name('supporter-presentation');
+Route::redirect('/vo-cest-na-adrijan.pdf', '/vo-cest-na-adrijan');
 
 // Companies and people who want to cover something tell us here; nobody pays through the site.
 Route::get('/poddrska', [SupporterOfferController::class, 'create'])->name('supporter-offers.create');

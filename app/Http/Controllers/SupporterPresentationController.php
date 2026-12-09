@@ -8,10 +8,10 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 class SupporterPresentationController extends Controller
 {
     /**
-     * The presentation for supporters, at the address already sent in emails.
+     * The presentation for supporters. The old .pdf address in emails forwards here.
      *
-     * The CDN stretches any public cache time to four hours, so after an update people kept seeing the old file.
-     * It is sent as private and no-cache instead, so the browser asks every time and gets a short 304 while
+     * After an update people kept seeing the old file, because the CDN kept copies for four hours.
+     * It is sent as private and no-cache, so the browser asks every time and gets a short 304 while
      * the file is the same. The ETag comes from the file contents. There is no Last-Modified, because every
      * deploy stamps the same date on all files, and an old copy would then look current.
      */
