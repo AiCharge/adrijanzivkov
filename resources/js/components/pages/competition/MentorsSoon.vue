@@ -47,10 +47,22 @@ const revealed: Revealed[] = [
         photo: '/images/competition/mentors/nino-karas.webp',
     },
     {
+        name: 'Александар Целески',
+        role: 'Спринт',
+        title: 'Executive Director, DUEL Consulting',
+        photo: '/images/competition/mentors/aleksandar-celeski.webp',
+    },
+    {
         name: 'Дамјан Дано',
         role: 'Ментор',
         title: 'Founder of Aqtos',
         photo: '/images/competition/mentors/damjan-dano.webp',
+    },
+    {
+        name: 'Ивана Станковиќ',
+        role: 'Ментор',
+        title: 'Country Program Officer, Swiss Entrepreneurship Program',
+        photo: '/images/competition/mentors/ivana-stankovic.webp',
     },
 ];
 
