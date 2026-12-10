@@ -47,6 +47,12 @@ const revealed: Revealed[] = [
         photo: '/images/competition/mentors/nino-karas.webp',
     },
     {
+        name: 'Марио Мијатовиќ',
+        role: 'Мастерклас',
+        title: 'Co-founder & CEO of DIA, Head of Partnerships at Startup Club Skopje',
+        photo: '/images/competition/mentors/mario-mijatovic.webp',
+    },
+    {
         name: 'Александар Целески',
         role: 'Спринт',
         title: 'Executive Director, DUEL Consulting',
@@ -63,6 +69,12 @@ const revealed: Revealed[] = [
         role: 'Ментор',
         title: 'Country Program Officer, Swiss Entrepreneurship Program',
         photo: '/images/competition/mentors/ivana-stankovic.webp',
+    },
+    {
+        name: 'Сашо Јовановски',
+        role: 'Ментор',
+        title: 'President of Startup Club Skopje',
+        photo: '/images/competition/mentors/sasho-jovanovski.webp',
     },
 ];
 
