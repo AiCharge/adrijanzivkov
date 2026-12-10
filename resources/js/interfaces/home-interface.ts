@@ -6,5 +6,4 @@ export interface HomeActionsInterface {
 export interface HomeCompetitionInterface {
     isOpen: boolean;
     closesAt: string;
-    teams: number;
 }

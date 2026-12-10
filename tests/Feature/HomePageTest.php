@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\CompetitionApplicationStatus;
 use App\Models\CompetitionApplication;
 use App\Models\News;
 use Illuminate\Support\Facades\Date;
@@ -18,15 +17,14 @@ it('counts the actions from the published news', function () {
             ->where('actions.since', fn (string $since) => str_starts_with($since, '2025-12-24')));
 });
 
-it('mentions the competition with the teams that were not rejected', function () {
+it('mentions the competition without saying how many teams applied', function () {
     Date::setTestNow(Date::parse('2026-12-10 12:00:00', 'Europe/Skopje'));
     CompetitionApplication::factory()->count(2)->create();
-    CompetitionApplication::factory()->create(['status' => CompetitionApplicationStatus::Rejected]);
 
     $this->get('/')
         ->assertInertia(fn (Assert $page) => $page
             ->where('competition.isOpen', true)
-            ->where('competition.teams', 2));
+            ->missing('competition.teams'));
 });
 
 it('keeps mentioning the competition until the day ends at 18:30', function () {

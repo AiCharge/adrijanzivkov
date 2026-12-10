@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\CompetitionApplicationStatus;
 use App\Models\CompetitionApplication;
 use App\Models\DonationNeed;
 use App\Models\News;
@@ -22,7 +21,6 @@ class HomeController extends Controller
             'competition' => CompetitionApplication::hasEnded() ? null : [
                 'isOpen' => CompetitionApplication::isOpen(),
                 'closesAt' => CompetitionApplication::closesAt()->toIso8601String(),
-                'teams' => CompetitionApplication::query()->whereNot('status', CompetitionApplicationStatus::Rejected)->count(),
             ],
             'donationNeeds' => DonationNeed::notArchived()->latest()->take(6)->get(),
         ])->withViewData([

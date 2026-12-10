@@ -22,7 +22,7 @@ import { useElementVisibility, useWindowScroll } from '@vueuse/core';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 /** The page behind the flyer's QR code. It has its own look and no site navigation, so nothing leads away from applying. */
-const props = defineProps<{ isOpen: boolean; closesAt: string; minMembers: number; maxMembers: number; teams: number }>();
+const props = defineProps<{ isOpen: boolean; closesAt: string; minMembers: number; maxMembers: number }>();
 
 const prizes = [
     { place: '1. место', amount: '2.500', first: true },
@@ -333,7 +333,7 @@ onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
         </section>
 
         <section v-if="isOpen" class="mx-auto max-w-7xl px-5 pt-20 sm:px-8 lg:pt-36">
-            <TeamUp :teams="teams" />
+            <TeamUp />
             <DeadlineCountdown :closes-at="closesAt" class="mt-16 lg:mt-24" @start="start()" />
         </section>
 

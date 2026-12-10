@@ -31,8 +31,7 @@ it('shows the application page at the address printed on the flyer', function ()
             ->component('Competition')
             ->where('isOpen', true)
             ->where('minMembers', 3)
-            ->where('maxMembers', 5)
-            ->where('teams', 0));
+            ->where('maxMembers', 5));
 });
 
 it('gives link previews the share image size and a url that changes with the image', function () {
@@ -45,12 +44,11 @@ it('gives link previews the share image size and a url that changes with the ima
         ->assertSee('<meta property="og:image:height" content="630" />', false);
 });
 
-it('counts the teams that applied, without the rejected ones', function () {
+it('does not show how many teams applied', function () {
     CompetitionApplication::factory()->count(3)->create();
-    CompetitionApplication::factory()->create(['status' => CompetitionApplicationStatus::Rejected]);
 
     $this->get(route('competition-applications.create'))
-        ->assertInertia(fn (Assert $page) => $page->where('teams', 3));
+        ->assertInertia(fn (Assert $page) => $page->missing('teams'));
 });
 
 it('stores an application as new', function () {

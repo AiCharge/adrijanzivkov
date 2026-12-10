@@ -4,8 +4,6 @@ import { useClipboard } from '@vueuse/core';
 import { computed, ref } from 'vue';
 
 /** Most people come alone: a few ready messages to bring two friends in, in their own voice. */
-const props = defineProps<{ teams: number }>();
-
 const url = 'https://adrijanzivkov.org/natprevar';
 
 const moods = [
@@ -57,8 +55,6 @@ const links = computed(() => [
 /** The classic handset, drawn inside each app's bubble. */
 const handset =
     'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z';
-
-const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријавија ${props.teams} тима. Местата се до 20 тима.` : 'Местата се до 20 тима.'));
 </script>
 
 <template>
@@ -70,13 +66,6 @@ const teamsText = computed(() => (props.teams >= 3 ? `Веќе се пријав
             <p v-reveal="80" class="mt-5 max-w-md text-lg leading-relaxed text-white/65">
                 Ти требаат уште двајца. Не мора да се најпаметните во класот, туку луѓе со кои ти е убаво кога работите заедно. Испрати им порака
                 сега, додека ти е во глава.
-            </p>
-            <p
-                v-reveal="140"
-                class="mt-6 inline-flex items-center gap-2.5 rounded-full bg-white/[.06] py-1.5 pr-4 pl-3 text-sm font-medium text-white/80 ring-1 ring-white/12"
-            >
-                <span class="size-2 rounded-full bg-[#bef264]"></span>
-                {{ teamsText }}
             </p>
         </div>
 

@@ -8,9 +8,6 @@ import { computed } from 'vue';
 
 const props = defineProps<{ competition: HomeCompetitionInterface }>();
 
-/** Shown from three teams on, so an early, almost empty list does not discourage anyone. */
-const teams = computed(() => (props.competition.teams >= 3 ? `Досега се пријавија ${props.competition.teams} тима.` : null));
-
 const status = computed(() => {
     if (!props.competition.isOpen) {
         return 'Пријавувањето е завршено. Дојди и поддржи ги младите.';
@@ -37,7 +34,6 @@ const status = computed(() => {
                 <p class="mt-3 max-w-xl leading-relaxed text-soft">
                     Адријан веруваше во добрите идеи. Затоа млади од цела Македонија ќе ги претстават своите во Кочани, пред публика и жири, а трите
                     најдобри тима добиваат 5.000 евра награди. {{ status }}
-                    {{ teams }}
                 </p>
             </div>
             <span class="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-3 text-[15px] font-medium ring-1 ring-ink/10">
