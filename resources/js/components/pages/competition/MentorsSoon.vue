@@ -1,13 +1,14 @@
 <script setup lang="ts">
 /**
- * Mentors, jury and guests are revealed one by one: the confirmed ones are shown with their photo,
- * and question-mark seats fill the rest of the last row of four, so every row is complete.
+ * The people of the day, grouped by what they do: the moderator, the jury, the masterclasses and sprint, and the mentors.
+ * Each group has its label on the left and its people on the right, three to a row on large screens.
+ * Question-mark seats fill the mentors' last row, because more mentors are still being revealed.
  */
-interface Revealed {
+interface Person {
     name: string;
-    role: string;
     title: string;
     photo: string;
+    session?: string;
 }
 
 interface Seat {
@@ -15,82 +16,107 @@ interface Seat {
     note: string;
 }
 
-const revealed: Revealed[] = [
+interface Group {
+    title: string;
+    note: string;
+    people: Person[];
+    seats?: Seat[];
+}
+
+const groups: Group[] = [
     {
-        name: 'Благица Ефтимова',
-        role: 'Модератор',
-        title: 'Global MRM Lead, Swiss Entrepreneurship Program',
-        photo: '/images/competition/mentors/blagica-eftimova.webp',
+        title: 'Модератор',
+        note: 'Го води целиот ден, од отворањето до победниците.',
+        people: [
+            {
+                name: 'Благица Ефтимова',
+                title: 'Global MRM Lead, Swiss Entrepreneurship Program',
+                photo: '/images/competition/mentors/blagica-eftimova.webp',
+                session: 'Цел ден на сцената',
+            },
+        ],
     },
     {
-        name: 'Сања Митровска',
-        role: 'Жири',
-        title: 'Founder of The Founder Games | Guinness World Record Holder',
-        photo: '/images/competition/mentors/sanja-mitrovska.webp',
+        title: 'Жири',
+        note: 'Ги слушаат вашите идеи и ги избираат победниците.',
+        people: [
+            {
+                name: 'Сања Митровска',
+                title: 'Founder of The Founder Games | Guinness World Record Holder',
+                photo: '/images/competition/mentors/sanja-mitrovska.webp',
+            },
+            {
+                name: 'Моника Ризовска Таневска',
+                title: 'Founder of Davleo, President at Women in Tech Macedonia',
+                photo: '/images/competition/mentors/monika-rizovska.webp',
+            },
+            {
+                name: 'Гого Рафајловски',
+                title: 'Partner at Zephyr Angels',
+                photo: '/images/competition/mentors/gogo-rafajlovski.webp',
+            },
+        ],
     },
     {
-        name: 'Моника Ризовска Таневска',
-        role: 'Жири',
-        title: 'Founder of Davleo, President at Women in Tech Macedonia',
-        photo: '/images/competition/mentors/monika-rizovska.webp',
+        title: 'Мастеркласи и спринт',
+        note: 'Ве водат од проблемот до решението и до пичот на сцена.',
+        people: [
+            {
+                name: 'Нино Карас',
+                title: 'President and Co-founder of Brummell',
+                photo: '/images/competition/mentors/nino-karas.webp',
+                session: 'Мастерклас 1 · 11:30',
+            },
+            {
+                name: 'Марио Мијатовиќ',
+                title: 'Co-founder & CEO of DIA, Head of Partnerships at Startup Club Skopje',
+                photo: '/images/competition/mentors/mario-mijatovic.webp',
+                session: 'Мастерклас 2 · 13:30',
+            },
+            {
+                name: 'Александар Целески',
+                title: 'Executive Director, DUEL Consulting',
+                photo: '/images/competition/mentors/aleksandar-celeski.webp',
+                session: 'Спринт · 14:00',
+            },
+        ],
     },
     {
-        name: 'Гого Рафајловски',
-        role: 'Жири',
-        title: 'Partner at Zephyr Angels',
-        photo: '/images/competition/mentors/gogo-rafajlovski.webp',
-    },
-    {
-        name: 'Нино Карас',
-        role: 'Мастерклас',
-        title: 'President and Co-founder of Brummell',
-        photo: '/images/competition/mentors/nino-karas.webp',
-    },
-    {
-        name: 'Марио Мијатовиќ',
-        role: 'Мастерклас',
-        title: 'Co-founder & CEO of DIA, Head of Partnerships at Startup Club Skopje',
-        photo: '/images/competition/mentors/mario-mijatovic.webp',
-    },
-    {
-        name: 'Александар Целески',
-        role: 'Спринт',
-        title: 'Executive Director, DUEL Consulting',
-        photo: '/images/competition/mentors/aleksandar-celeski.webp',
-    },
-    {
-        name: 'Дамјан Дано',
-        role: 'Ментор',
-        title: 'Founder of Aqtos',
-        photo: '/images/competition/mentors/damjan-dano.webp',
-    },
-    {
-        name: 'Ивана Станковиќ',
-        role: 'Ментор',
-        title: 'Country Program Officer, Swiss Entrepreneurship Program',
-        photo: '/images/competition/mentors/ivana-stankovic.webp',
-    },
-    {
-        name: 'Сашо Јовановски',
-        role: 'Ментор',
-        title: 'President of Startup Club Skopje',
-        photo: '/images/competition/mentors/sasho-jovanovski.webp',
-    },
-    {
-        name: 'Васко Карангелески',
-        role: 'Ментор',
-        title: 'Founder & Managing Director of BRULZ®, Fractional CRO at Factum AI',
-        photo: '/images/competition/mentors/vasko-karangeleski.webp',
+        title: 'Ментори',
+        note: 'Цел ден до вашиот тим, од првата идеја до сцената.',
+        people: [
+            {
+                name: 'Дамјан Дано',
+                title: 'Founder of Aqtos',
+                photo: '/images/competition/mentors/damjan-dano.webp',
+            },
+            {
+                name: 'Ивана Станковиќ',
+                title: 'Country Program Officer, Swiss Entrepreneurship Program',
+                photo: '/images/competition/mentors/ivana-stankovic.webp',
+            },
+            {
+                name: 'Сашо Јовановски',
+                title: 'President of Startup Club Skopje',
+                photo: '/images/competition/mentors/sasho-jovanovski.webp',
+            },
+            {
+                name: 'Васко Карангелески',
+                title: 'Founder & Managing Director of BRULZ®, Fractional CRO at Factum AI',
+                photo: '/images/competition/mentors/vasko-karangeleski.webp',
+            },
+        ],
+        seats: [
+            { role: 'Ментор', note: 'цел ден до вашиот тим' },
+            { role: 'Гостин', note: 'приказна што инспирира' },
+        ],
     },
 ];
 
-const seatsToReveal: Seat[] = [
-    { role: 'Ментор', note: 'цел ден до вашиот тим' },
-    { role: 'Гостин', note: 'приказна што инспирира' },
-    { role: 'Ментор', note: 'цел ден до вашиот тим' },
-];
-
-const seats = seatsToReveal.slice(0, (4 - (revealed.length % 4)) % 4);
+/** Only as many seats as it takes to complete the last row of three. */
+function seatsFor(group: Group): Seat[] {
+    return (group.seats ?? []).slice(0, (3 - (group.people.length % 3)) % 3);
+}
 </script>
 
 <template>
@@ -125,50 +151,65 @@ const seats = seatsToReveal.slice(0, (4 - (revealed.length % 4)) % 4);
                 на сцена.
             </p>
 
-            <ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-                <li
-                    v-for="(person, index) in revealed"
-                    :key="person.name"
-                    v-reveal="index * 90"
-                    class="relative overflow-hidden rounded-3xl bg-white/[.04] p-3 ring-1 ring-white/12 transition duration-500 hover:ring-[#bef264]/60 sm:p-4"
-                >
-                    <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#0d2a1b]">
-                        <img :src="person.photo" :alt="person.name" width="600" height="750" loading="lazy" class="size-full object-cover" />
-                        <span
-                            class="absolute top-2 left-2 rounded-full bg-[#bef264] px-2 py-1 font-[Montserrat] text-[9px] font-black tracking-[0.04em] whitespace-nowrap text-[#04140b] uppercase sm:top-2.5 sm:left-2.5 sm:px-2.5 sm:text-[11px] sm:tracking-[0.1em]"
-                            >{{ person.role }}</span
-                        >
-                    </div>
-                    <p class="mt-4 font-[Montserrat] text-[13px] font-black break-words uppercase sm:text-lg sm:tracking-wide">{{ person.name }}</p>
-                    <p class="mt-0.5 text-sm leading-snug text-white/60">{{ person.title }}</p>
-                </li>
-                <li
-                    v-for="(seat, index) in seats"
-                    :key="index"
-                    v-reveal="(index + revealed.length) * 90"
-                    class="group relative overflow-hidden rounded-3xl bg-white/[.04] p-3 ring-1 ring-white/12 transition duration-500 hover:ring-[#bef264]/60 sm:p-4"
-                >
-                    <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_30%,#1c6b3f,#0d2a1b_70%)]">
-                        <svg viewBox="0 0 100 125" class="absolute inset-x-0 bottom-0 w-full text-white/12 blur-[1.5px]" aria-hidden="true">
-                            <circle cx="50" cy="50" r="21" fill="currentColor" />
-                            <path d="M8 125c0-27 19-45 42-45s42 18 42 45Z" fill="currentColor" />
-                        </svg>
-                        <span
-                            class="absolute inset-0 grid place-items-center font-[Montserrat] text-6xl font-black text-[#bef264] transition duration-500 group-hover:scale-110 sm:text-7xl"
-                            >?</span
-                        >
-                        <span
-                            class="shine absolute inset-0 motion-reduce:hidden"
-                            :style="{ animationDelay: `${(index + revealed.length) * 0.6}s` }"
-                            aria-hidden="true"
-                        ></span>
-                    </div>
-                    <p class="mt-4 font-[Montserrat] text-[13px] font-black break-words uppercase sm:text-lg sm:tracking-wide">{{ seat.role }}</p>
-                    <p class="mt-0.5 text-sm text-white/60">{{ seat.note }}</p>
-                </li>
-            </ul>
+            <section
+                v-for="(group, groupIndex) in groups"
+                :key="group.title"
+                :class="groupIndex === 0 ? 'mt-14' : 'mt-12'"
+                class="grid gap-5 border-t border-white/12 pt-8 lg:grid-cols-4 lg:gap-6"
+            >
+                <div v-reveal>
+                    <p class="font-mono text-xs tracking-[0.2em] text-[#bef264] uppercase">{{ String(groupIndex + 1).padStart(2, '0') }}</p>
+                    <h3 class="mt-2 font-[Montserrat] text-2xl font-black text-white uppercase">{{ group.title }}</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-white/60">{{ group.note }}</p>
+                </div>
+                <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:col-span-3">
+                    <li
+                        v-for="(person, index) in group.people"
+                        :key="person.name"
+                        v-reveal="index * 90"
+                        class="relative overflow-hidden rounded-3xl bg-white/[.04] p-3 ring-1 ring-white/12 transition duration-500 hover:ring-[#bef264]/60 sm:p-4"
+                    >
+                        <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#0d2a1b]">
+                            <img :src="person.photo" :alt="person.name" width="600" height="750" loading="lazy" class="size-full object-cover" />
+                            <span
+                                v-if="person.session"
+                                class="absolute top-2 left-2 rounded-full bg-[#bef264] px-2 py-1 font-[Montserrat] text-[9px] font-black tracking-[0.04em] whitespace-nowrap text-[#04140b] uppercase sm:top-2.5 sm:left-2.5 sm:px-2.5 sm:text-[11px] sm:tracking-[0.1em]"
+                                >{{ person.session }}</span
+                            >
+                        </div>
+                        <p class="mt-4 font-[Montserrat] text-[13px] font-black break-words uppercase sm:text-lg sm:tracking-wide">
+                            {{ person.name }}
+                        </p>
+                        <p class="mt-0.5 text-sm leading-snug text-white/60">{{ person.title }}</p>
+                    </li>
+                    <li
+                        v-for="(seat, index) in seatsFor(group)"
+                        :key="`seat-${index}`"
+                        v-reveal="(index + group.people.length) * 90"
+                        class="group relative overflow-hidden rounded-3xl bg-white/[.04] p-3 ring-1 ring-white/12 transition duration-500 hover:ring-[#bef264]/60 sm:p-4"
+                    >
+                        <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_30%,#1c6b3f,#0d2a1b_70%)]">
+                            <svg viewBox="0 0 100 125" class="absolute inset-x-0 bottom-0 w-full text-white/12 blur-[1.5px]" aria-hidden="true">
+                                <circle cx="50" cy="50" r="21" fill="currentColor" />
+                                <path d="M8 125c0-27 19-45 42-45s42 18 42 45Z" fill="currentColor" />
+                            </svg>
+                            <span
+                                class="absolute inset-0 grid place-items-center font-[Montserrat] text-6xl font-black text-[#bef264] transition duration-500 group-hover:scale-110 sm:text-7xl"
+                                >?</span
+                            >
+                            <span
+                                class="shine absolute inset-0 motion-reduce:hidden"
+                                :style="{ animationDelay: `${(index + group.people.length) * 0.6}s` }"
+                                aria-hidden="true"
+                            ></span>
+                        </div>
+                        <p class="mt-4 font-[Montserrat] text-[13px] font-black break-words uppercase sm:text-lg sm:tracking-wide">{{ seat.role }}</p>
+                        <p class="mt-0.5 text-sm text-white/60">{{ seat.note }}</p>
+                    </li>
+                </ul>
+            </section>
 
-            <p v-reveal class="mt-10 text-white/70">
+            <p v-reveal class="mt-12 text-white/70">
                 За повеќе детали, провери ја нашата
                 <a
                     href="https://www.instagram.com/adrijanzivkov"
