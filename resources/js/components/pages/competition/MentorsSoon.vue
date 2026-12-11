@@ -76,6 +76,12 @@ const revealed: Revealed[] = [
         title: 'President of Startup Club Skopje',
         photo: '/images/competition/mentors/sasho-jovanovski.webp',
     },
+    {
+        name: 'Васко Карангелески',
+        role: 'Ментор',
+        title: 'Founder & Managing Director of BRULZ®, Fractional CRO at Factum AI',
+        photo: '/images/competition/mentors/vasko-karangeleski.webp',
+    },
 ];
 
 const seatsToReveal: Seat[] = [
