@@ -11,6 +11,7 @@ const supporters: Supporter[] = [
     { name: 'Амор', logo: '/images/supporters/amor.webp', url: 'https://www.facebook.com/restoranamor/' },
     { name: 'AutoWelt', logo: '/images/supporters/autowelt.webp', url: 'https://autowelt.mk' },
     { name: 'Prime Class', logo: '/images/supporters/primeclass.webp', url: 'https://primeclass.mk' },
+    { name: 'Jumis Luxury', logo: '/images/supporters/jumisluxury.webp', url: 'https://jumisluxury.mk' },
 ];
 
 /** Every supporter followed by an open spot, repeated until one copy is wider than a large screen, so the loop never shows a gap. */
