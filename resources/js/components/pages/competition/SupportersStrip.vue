@@ -1,10 +1,19 @@
 <script setup lang="ts">
 import { create } from '@/actions/App/Http/Controllers/SupporterOfferController';
-/** A moving row of the event's supporters, with open „your logo here“ spots so other companies see there is room for them. */
+/**
+ * The event's supporters. The main supporters move in a big row of logos, with one open „your logo here“ spot per loop
+ * so other companies see there is room for them. Everyone who helped with something smaller is thanked below, in small type.
+ * No amounts or levels are named anywhere: the size of the logo is the only difference.
+ */
 interface Supporter {
     name: string;
     logo: string;
     url: string;
+}
+
+interface SmallSupporter {
+    name: string;
+    url?: string;
 }
 
 const supporters: Supporter[] = [
@@ -14,9 +23,14 @@ const supporters: Supporter[] = [
     { name: 'Jumis Luxury', logo: '/images/supporters/jumisluxury.webp', url: 'https://jumisluxury.mk' },
 ];
 
-/** Every supporter followed by an open spot, repeated until one copy is wider than a large screen, so the loop never shows a gap. */
-const group: (Supporter | null)[] = supporters.flatMap((supporter) => [supporter, null]);
-const row = Array.from({ length: Math.ceil(9 / group.length) }, () => group).flat();
+const smallSupporters: SmallSupporter[] = [];
+
+/**
+ * One loop is every main supporter and then a single open spot. It is repeated until one copy is wider than a very wide screen,
+ * so the moving row never shows a gap.
+ */
+const group: (Supporter | null)[] = [...supporters, null];
+const row = Array.from({ length: Math.ceil(8 / group.length) }, () => group).flat();
 
 const offerUrl = create.url();
 </script>
@@ -39,9 +53,9 @@ const offerUrl = create.url();
             </a>
         </div>
 
-        <div class="strip mt-10 overflow-hidden py-3 lg:mt-14">
-            <div class="track flex w-max" :style="{ animationDuration: `${row.length * 4.5}s` }">
-                <ul v-for="copy in 2" :key="copy" class="flex shrink-0 gap-5 pr-5" :aria-hidden="copy === 2 ? 'true' : undefined">
+        <div class="strip mt-10 overflow-hidden py-4 lg:mt-14">
+            <div class="track flex w-max" :style="{ animationDuration: `${row.length * 5}s` }">
+                <ul v-for="copy in 2" :key="copy" class="flex shrink-0 gap-6 pr-6" :aria-hidden="copy === 2 ? 'true' : undefined">
                     <li v-for="(supporter, index) in row" :key="index" class="shrink-0">
                         <a
                             v-if="supporter"
@@ -50,15 +64,15 @@ const offerUrl = create.url();
                             rel="noopener"
                             :tabindex="copy === 2 ? -1 : undefined"
                             :aria-label="supporter.name"
-                            class="flex h-40 w-56 items-center justify-center rounded-2xl bg-white/[.04] px-5 ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-[#bef264]/50 sm:w-64"
+                            class="flex h-48 w-72 items-center justify-center rounded-3xl bg-white/[.05] px-8 ring-1 ring-white/12 transition hover:-translate-y-1 hover:ring-[#bef264]/50 sm:h-56 sm:w-96"
                         >
-                            <img :src="supporter.logo" :alt="supporter.name" class="h-28 w-auto max-w-full object-contain" loading="lazy" />
+                            <img :src="supporter.logo" :alt="supporter.name" class="h-32 w-auto max-w-full object-contain sm:h-40" loading="lazy" />
                         </a>
                         <a
                             v-else
                             :href="offerUrl"
                             :tabindex="copy === 2 ? -1 : undefined"
-                            class="group flex h-40 w-56 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/20 px-5 text-center text-white/45 transition hover:border-[#bef264]/70 hover:bg-white/[.03] hover:text-white sm:w-64"
+                            class="group flex h-48 w-56 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-white/20 px-5 text-center text-white/45 transition hover:border-[#bef264]/70 hover:bg-white/[.03] hover:text-white sm:h-56 sm:w-64"
                         >
                             <span
                                 class="grid size-9 place-items-center rounded-full border-2 border-current text-xl leading-none font-bold"
@@ -70,6 +84,24 @@ const offerUrl = create.url();
                     </li>
                 </ul>
             </div>
+        </div>
+
+        <div v-if="smallSupporters.length" class="mx-auto mt-8 max-w-7xl px-5 sm:px-8">
+            <p class="text-center text-sm leading-relaxed text-white/45">
+                <span class="mr-2 font-mono text-[11px] tracking-[0.2em] text-white/55 uppercase">Ни помагаат и</span>
+                <template v-for="(supporter, index) in smallSupporters" :key="supporter.name">
+                    <span v-if="index > 0" class="mx-2 text-white/25" aria-hidden="true">·</span>
+                    <a
+                        v-if="supporter.url"
+                        :href="supporter.url"
+                        target="_blank"
+                        rel="noopener"
+                        class="font-semibold text-white/70 transition hover:text-[#bef264]"
+                        >{{ supporter.name }}</a
+                    >
+                    <span v-else class="font-semibold text-white/70">{{ supporter.name }}</span>
+                </template>
+            </p>
         </div>
     </div>
 </template>
@@ -84,8 +116,14 @@ const offerUrl = create.url();
         animation: supporters linear infinite;
     }
 
-    .strip:hover .track,
-    .strip:focus-within .track {
+    /* Pause only while a mouse is over the row, or while a keyboard user is on one of its links. A click or a tap never stops it. */
+    @media (hover: hover) {
+        .strip:hover .track {
+            animation-play-state: paused;
+        }
+    }
+
+    .strip:has(a:focus-visible) .track {
         animation-play-state: paused;
     }
 }
