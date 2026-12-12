@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
- * The people of the day, grouped by what they do: the moderator, the jury, the masterclasses and sprint, and the mentors.
- * Each group has its label on the left and its people on the right, three to a row on large screens.
- * Question-mark seats fill the mentors' last row, because more mentors are still being revealed.
+ * The people of the day, grouped by what they do: the moderator, the jury, the masterclasses and sprints, and the mentors.
+ * Each group has its label on the left and its people on the right, four to a row on large screens.
+ * Question-mark seats complete a group's last row where more people of that group are still being revealed.
  */
 interface Person {
     name: string;
@@ -56,9 +56,10 @@ const groups: Group[] = [
                 photo: '/images/competition/mentors/gogo-rafajlovski.webp',
             },
         ],
+        seats: [{ role: 'Жири', note: 'се открива наскоро' }],
     },
     {
-        title: 'Мастеркласи и спринт',
+        title: 'Мастеркласи и спринтови',
         note: 'Ве водат од проблемот до решението и до пичот на сцена.',
         people: [
             {
@@ -74,10 +75,16 @@ const groups: Group[] = [
                 session: 'Мастерклас 2 · 13:30',
             },
             {
+                name: 'Васко Карангелески',
+                title: 'Founder & Managing Director of BRULZ®, Fractional CRO at Factum AI',
+                photo: '/images/competition/mentors/vasko-karangeleski.webp',
+                session: 'Спринт 1 · 12:15',
+            },
+            {
                 name: 'Александар Целески',
                 title: 'Executive Director, DUEL Consulting',
                 photo: '/images/competition/mentors/aleksandar-celeski.webp',
-                session: 'Спринт · 14:00',
+                session: 'Спринт 2 · 14:00',
             },
         ],
     },
@@ -100,11 +107,6 @@ const groups: Group[] = [
                 title: 'President of Startup Club Skopje',
                 photo: '/images/competition/mentors/sasho-jovanovski.webp',
             },
-            {
-                name: 'Васко Карангелески',
-                title: 'Founder & Managing Director of BRULZ®, Fractional CRO at Factum AI',
-                photo: '/images/competition/mentors/vasko-karangeleski.webp',
-            },
         ],
         seats: [
             { role: 'Ментор', note: 'цел ден до вашиот тим' },
@@ -113,9 +115,9 @@ const groups: Group[] = [
     },
 ];
 
-/** Only as many seats as it takes to complete the last row of three. */
+/** Only as many seats as it takes to complete the last row of four. */
 function seatsFor(group: Group): Seat[] {
-    return (group.seats ?? []).slice(0, (3 - (group.people.length % 3)) % 3);
+    return (group.seats ?? []).slice(0, (4 - (group.people.length % 4)) % 4);
 }
 </script>
 
@@ -155,14 +157,14 @@ function seatsFor(group: Group): Seat[] {
                 v-for="(group, groupIndex) in groups"
                 :key="group.title"
                 :class="groupIndex === 0 ? 'mt-14' : 'mt-12'"
-                class="grid gap-5 border-t border-white/12 pt-8 lg:grid-cols-4 lg:gap-6"
+                class="grid gap-5 border-t border-white/12 pt-8 lg:grid-cols-5 lg:gap-6"
             >
                 <div v-reveal>
                     <p class="font-mono text-xs tracking-[0.2em] text-[#bef264] uppercase">{{ String(groupIndex + 1).padStart(2, '0') }}</p>
                     <h3 class="mt-2 font-[Montserrat] text-2xl font-black text-white uppercase">{{ group.title }}</h3>
                     <p class="mt-2 text-sm leading-relaxed text-white/60">{{ group.note }}</p>
                 </div>
-                <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:col-span-3">
+                <ul class="grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-4 lg:grid-cols-4">
                     <li
                         v-for="(person, index) in group.people"
                         :key="person.name"
