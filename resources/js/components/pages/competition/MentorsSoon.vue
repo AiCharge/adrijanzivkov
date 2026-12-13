@@ -83,7 +83,7 @@ const groups: Group[] = [
             {
                 name: 'Александар Целески',
                 title: 'Executive Director, DUEL Consulting',
-                photo: '/images/competition/mentors/aleksandar-celeski.webp',
+                photo: '/images/competition/mentors/aleksandar-celeski-color.webp',
                 session: 'Спринт 2 · 14:00',
             },
         ],
