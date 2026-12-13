@@ -55,6 +55,11 @@ const groups: Group[] = [
                 title: 'Partner at Zephyr Angels',
                 photo: '/images/competition/mentors/gogo-rafajlovski.webp',
             },
+            {
+                name: 'Владимир Трајковиќ',
+                title: 'Professor at FINKI, Ss. Cyril and Methodius University',
+                photo: '/images/competition/mentors/vladimir-trajkovik.webp',
+            },
         ],
         seats: [{ role: 'Жири', note: 'се открива наскоро' }],
     },
