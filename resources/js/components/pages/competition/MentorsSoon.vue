@@ -3,8 +3,8 @@
  * The people of the day, grouped by what they do: the moderator, the jury, the masterclasses and sprints, and the mentors.
  * Each group has its label on the left and its people on the right, four to a row on large screens.
  * Question-mark seats complete a group's last row where more people of that group are still being revealed.
- * The jury of five goes three to a row instead (three and two), and on phones the fifth card is centred under the others,
- * so nobody is left alone on a row.
+ * The jury of five has no seats: its cards keep the same size as everyone's, but its second row starts after three people
+ * (three and two), and on smaller screens the fifth card is centred under the others, so nobody is left alone on a row.
  */
 interface Person {
     name: string;
@@ -23,7 +23,7 @@ interface Group {
     note: string;
     people: Person[];
     seats?: Seat[];
-    threeAcross?: boolean;
+    threeAndTwo?: boolean;
 }
 
 const groups: Group[] = [
@@ -42,7 +42,7 @@ const groups: Group[] = [
     {
         title: 'Жири',
         note: 'Ги слушаат вашите идеи и ги избираат победниците.',
-        threeAcross: true,
+        threeAndTwo: true,
         people: [
             {
                 name: 'Сања Митровска',
@@ -177,15 +177,17 @@ function seatsFor(group: Group): Seat[] {
                     <h3 class="mt-2 font-[Montserrat] text-2xl font-black text-white uppercase">{{ group.title }}</h3>
                     <p class="mt-2 text-sm leading-relaxed text-white/60">{{ group.note }}</p>
                 </div>
-                <ul :class="group.threeAcross ? 'sm:grid-cols-3' : 'lg:grid-cols-4'" class="grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-4">
+                <ul class="grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-4 lg:grid-cols-4">
                     <li
                         v-for="(person, index) in group.people"
                         :key="person.name"
                         v-reveal="index * 90"
                         :class="
-                            group.threeAcross && index === group.people.length - 1
-                                ? 'col-span-2 mx-auto w-[calc(50%-0.375rem)] sm:col-span-1 sm:mx-0 sm:w-auto'
-                                : ''
+                            group.threeAndTwo && index === 3
+                                ? 'lg:col-start-1'
+                                : group.threeAndTwo && index === group.people.length - 1
+                                  ? 'col-span-2 mx-auto w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.625rem)] lg:col-span-1 lg:mx-0 lg:w-auto'
+                                  : ''
                         "
                         class="relative overflow-hidden rounded-3xl bg-white/[.04] p-3 ring-1 ring-white/12 transition duration-500 hover:ring-[#bef264]/60 sm:p-4"
                     >
