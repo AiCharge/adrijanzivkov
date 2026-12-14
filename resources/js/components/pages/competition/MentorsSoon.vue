@@ -120,6 +120,11 @@ const groups: Group[] = [
                 title: 'President of Startup Club Skopje',
                 photo: '/images/competition/mentors/sasho-jovanovski.webp',
             },
+            {
+                name: 'Бојана Трајковска',
+                title: 'Co-Founder and CEO at VITECH',
+                photo: '/images/competition/mentors/bojana-trajkovska.webp',
+            },
         ],
         seats: [
             { role: 'Ментор', note: 'цел ден до вашиот тим' },
