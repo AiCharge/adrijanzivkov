@@ -60,8 +60,12 @@ const groups: Group[] = [
                 title: 'Professor at FINKI, Ss. Cyril and Methodius University',
                 photo: '/images/competition/mentors/vladimir-trajkovik.webp',
             },
+            {
+                name: 'Ели Жабевска',
+                title: 'Principal at South Central Ventures',
+                photo: '/images/competition/mentors/eli-zhabevska.webp',
+            },
         ],
-        seats: [{ role: 'Жири', note: 'се открива наскоро' }],
     },
     {
         title: 'Мастеркласи и спринтови',
