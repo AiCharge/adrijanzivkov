@@ -125,10 +125,16 @@ const groups: Group[] = [
                 title: 'Co-Founder and CEO at VITECH',
                 photo: '/images/competition/mentors/bojana-trajkovska.webp',
             },
+            {
+                name: 'Светлана Кордумова',
+                title: 'Founder and CEO at Pixyle AI',
+                photo: '/images/competition/mentors/svetlana-kordumova.webp',
+            },
         ],
         seats: [
             { role: 'Ментор', note: 'цел ден до вашиот тим' },
             { role: 'Гостин', note: 'приказна што инспирира' },
+            { role: 'Ментор', note: 'го откриваме наскоро' },
         ],
     },
 ];
