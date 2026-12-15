@@ -17,7 +17,7 @@ import PrizePodium from '@/components/pages/competition/PrizePodium.vue';
 import SupportersStrip from '@/components/pages/competition/SupportersStrip.vue';
 import TeamUp from '@/components/pages/competition/TeamUp.vue';
 import WordReveal from '@/components/base/effects/WordReveal.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import { useElementVisibility, useWindowScroll } from '@vueuse/core';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
@@ -106,8 +106,27 @@ function scrollToTop(): void {
     window.scrollTo({ top: 0 });
 }
 
-onMounted(() => (document.documentElement.style.backgroundColor = '#03190e'));
-onBeforeUnmount(() => (document.documentElement.style.backgroundColor = ''));
+/** Browsers fire a timer at once when its delay does not fit in 32 bits, so a deadline further away than that waits for the next visit. */
+const longestTimerDelay = 2_147_483_647;
+let closingTimer: ReturnType<typeof setTimeout> | undefined;
+
+/** A page left open past the deadline asks the server again, so the form gives way to „Пријавувањето е завршено“ without a refresh. */
+function closeWhenTimeIsUp(): void {
+    const delay = new Date(props.closesAt).getTime() - Date.now() + 1000;
+
+    if (props.isOpen && delay < longestTimerDelay) {
+        closingTimer = setTimeout(() => router.reload({ only: ['isOpen'] }), Math.max(delay, 0));
+    }
+}
+
+onMounted(() => {
+    document.documentElement.style.backgroundColor = '#03190e';
+    closeWhenTimeIsUp();
+});
+onBeforeUnmount(() => {
+    document.documentElement.style.backgroundColor = '';
+    clearTimeout(closingTimer);
+});
 </script>
 
 <template>
