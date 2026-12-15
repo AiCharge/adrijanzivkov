@@ -130,6 +130,11 @@ const groups: Group[] = [
                 title: 'Founder and CEO at Pixyle AI',
                 photo: '/images/competition/mentors/svetlana-kordumova.webp',
             },
+            {
+                name: 'Марина Нацка',
+                title: 'Professor at FASF, Ss. Cyril and Methodius University',
+                photo: '/images/competition/mentors/marina-nacka.webp',
+            },
         ],
         seats: [
             { role: 'Ментор', note: 'цел ден до вашиот тим' },
