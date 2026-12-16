@@ -41,7 +41,7 @@ const collage = [
     },
     {
         src: '/images/competition/easter.webp',
-        alt: 'Волонтери на фондацијата со семејство',
+        alt: 'Волонтери на здружението со семејство',
         caption: 'Велигден',
         spot: 'right-0 top-[6%]',
         tilt: 'rotate-1',
@@ -49,7 +49,7 @@ const collage = [
     },
     {
         src: '/images/competition/volunteer.webp',
-        alt: 'Волонтер со маица на фондацијата',
+        alt: 'Волонтер со маица на здружението',
         caption: 'Да внесеме топлина',
         spot: 'left-[10%] bottom-0',
         tilt: 'rotate-0',
@@ -145,7 +145,7 @@ onBeforeUnmount(() => {
                     @click="scrollToTop"
                 >
                     <CompetitionMark class="size-7 text-[#bef264]" />
-                    Фондација „Адријан Живков“
+                    Здружение „Адријан Живков“
                 </button>
                 <p class="mono hidden items-center gap-2.5 rounded-full px-4 py-2 text-[11px] text-white/70 ring-1 ring-white/12 md:flex">
                     <span class="size-1.5 rounded-full bg-[#ff5a5a] shadow-[0_0_0_4px_rgba(255,90,90,.18)]"></span>

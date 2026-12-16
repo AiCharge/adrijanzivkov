@@ -21,7 +21,7 @@ defineProps<{
         />
 
         <div class="mb-8 flex flex-col items-center gap-2">
-            <LogoLight class="h-9 w-auto" aria-label="Фондација Адријан Живков" />
+            <LogoLight class="h-9 w-auto" aria-label="Здружение Адријан Живков" />
             <span class="text-[10px] font-semibold tracking-[0.22em] text-emerald-200 uppercase">Администрација</span>
         </div>
 
@@ -34,7 +34,7 @@ defineProps<{
             <slot />
         </main>
 
-        <p class="mt-6 text-xs text-white/50">Фондација „Адријан Живков" · Администрација</p>
+        <p class="mt-6 text-xs text-white/50">Здружение „Адријан Живков" · Администрација</p>
 
         <Toaster />
     </div>

@@ -13,7 +13,7 @@ const contacts = [
     <section id="contact" class="bg-mist">
         <AppContainer class="grid gap-10 py-16 lg:grid-cols-2 lg:gap-24 lg:py-32">
             <div v-reveal>
-                <h2 class="heading">Стапи во контакт со Фондацијата</h2>
+                <h2 class="heading">Стапи во контакт со Здружението</h2>
                 <p class="mt-5 max-w-md text-lg leading-relaxed text-soft">
                     Нашата мисија е да донесеме надеж и поддршка таму каде што најмногу недостига.
                 </p>

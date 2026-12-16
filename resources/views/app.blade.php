@@ -25,7 +25,7 @@
         }
     @endphp
 
-    <title inertia>{{ config('app.name', 'Fondacija Adrijan Zhivkov') }}</title>
+    <title inertia>{{ config('app.name', 'Zdruzhenie Adrijan Zhivkov') }}</title>
 
     <meta name="description" content="{{ $description }}">
     <meta property="og:type" content="website" />

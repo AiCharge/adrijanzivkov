@@ -17,7 +17,7 @@ class NewsController extends Controller
         ])->withViewData([
             'meta' => [
                 'title' => 'Новости',
-                'description' => 'Следете ги најновите вести и активности на Фондацијата „Адријан Живков".',
+                'description' => 'Следете ги најновите вести и активности на Здружението „Адријан Живков".',
                 'image' => url('/images/meta/default.jpg'),
             ],
         ]);

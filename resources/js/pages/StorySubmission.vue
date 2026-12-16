@@ -120,7 +120,7 @@ function submit(): void {
                                         class="font-medium text-primary underline underline-offset-2 hover:text-primary-dark"
                                         >Политиката за приватност</Link
                                     >
-                                    на Фондацијата „Адријан Живков".
+                                    на Здружението „Адријан Живков".
                                 </span>
                             </label>
                             <p v-if="form.errors.agreed" class="text-sm text-[#c2372c]">{{ form.errors.agreed }}</p>

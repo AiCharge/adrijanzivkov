@@ -100,7 +100,7 @@ onUnmounted(() => removeSuccessListener?.());
                                 class="ring-sidebar-border hidden aspect-square size-8 rounded-md ring-1 group-data-[collapsible=icon]:block"
                             />
                             <div class="flex flex-col gap-1.5 group-data-[collapsible=icon]:hidden">
-                                <LogoLight class="h-7 w-auto" aria-label="Фондација Адријан Живков" />
+                                <LogoLight class="h-7 w-auto" aria-label="Здружение Адријан Живков" />
                                 <span class="text-sidebar-primary text-[10px] font-semibold tracking-[0.18em] uppercase">Администрација</span>
                             </div>
                         </SidebarMenuButton>

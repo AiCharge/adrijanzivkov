@@ -13,7 +13,7 @@ import { X } from '@lucide/vue';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
 const links = [
-    { label: 'За фондацијата', href: AboutController.url() },
+    { label: 'За здружението', href: AboutController.url() },
     { label: 'Нашата мисија', href: HomeController.url() + '#our-mission' },
     { label: 'Новости', href: newsIndex.url() },
     { label: 'Донации', href: donationNeedsIndex.url() },

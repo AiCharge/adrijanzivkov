@@ -12,7 +12,7 @@ import { Link } from '@inertiajs/vue3';
 const navigationLinks = [
     { label: 'За Адријан', href: HomeController.url() + '#about-adrijan' },
     { label: 'Нашата мисија', href: HomeController.url() + '#our-mission' },
-    { label: 'За фондацијата', href: AboutController.url() },
+    { label: 'За здружението', href: AboutController.url() },
     { label: 'Новости', href: newsIndex.url() },
     { label: 'Сподели идеја, изгради бизнис', href: competition.url() },
     { label: 'Контакт', href: HomeController.url() + '#contact' },
@@ -31,7 +31,7 @@ const legalLinks = [
                 <Link :href="HomeController.url()" class="block w-fit" aria-label="Почетна">
                     <LogoDark class="h-9 w-auto" />
                 </Link>
-                <p class="mt-5 max-w-xs leading-relaxed text-soft">Фондација посветена на помош, надеж и инспирација за луѓе кои имаат потреба.</p>
+                <p class="mt-5 max-w-xs leading-relaxed text-soft">Здружение посветено на помош, надеж и инспирација за луѓе кои имаат потреба.</p>
             </div>
 
             <nav class="flex flex-col gap-3 text-[15px]" aria-label="Навигација">
@@ -48,7 +48,7 @@ const legalLinks = [
             </nav>
         </AppContainer>
         <AppContainer class="pb-8 text-sm text-soft">
-            &copy; {{ new Date().getFullYear() }} Фондација „Адријан Живков“. Пријатели и семејство, во чест на Адријан.
+            &copy; {{ new Date().getFullYear() }} Здружение „Адријан Живков“. Пријатели и семејство, во чест на Адријан.
         </AppContainer>
     </footer>
 </template>

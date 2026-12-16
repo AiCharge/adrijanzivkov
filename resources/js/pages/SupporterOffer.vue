@@ -103,7 +103,7 @@ const inputClass =
             <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
                 <Link :href="competition.url()" class="flex items-center gap-2.5 text-sm font-medium tracking-tight">
                     <CompetitionMark class="size-7 text-[#bef264]" />
-                    Фондација „Адријан Живков“
+                    Здружение „Адријан Живков“
                 </Link>
                 <Link :href="competition.url()" class="text-sm text-white/65 hover:text-white">
                     <span aria-hidden="true">←</span> За натпреварот
