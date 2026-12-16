@@ -135,6 +135,11 @@ const groups: Group[] = [
                 title: 'Professor at FASF, Ss. Cyril and Methodius University',
                 photo: '/images/competition/mentors/marina-nacka.webp',
             },
+            {
+                name: 'Александар Савов',
+                title: 'COO at Microtica',
+                photo: '/images/competition/mentors/aleksandar-savov.webp',
+            },
         ],
         seats: [
             { role: 'Ментор', note: 'цел ден до вашиот тим' },
