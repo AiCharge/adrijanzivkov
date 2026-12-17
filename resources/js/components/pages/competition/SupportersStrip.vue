@@ -2,8 +2,8 @@
 import { create } from '@/actions/App/Http/Controllers/SupporterOfferController';
 /**
  * The event's supporters. The main supporters move in a big row of logos, with one open „your logo here“ spot per loop
- * so other companies see there is room for them. Everyone who helped with something smaller is thanked below, in small type.
- * No amounts or levels are named anywhere: the size of the logo is the only difference.
+ * so other companies see there is room for them. Everyone who helped with something smaller is thanked below with a smaller logo,
+ * or by name when there is no logo. No amounts or levels are named anywhere: the size of the logo is the only difference.
  */
 interface Supporter {
     name: string;
@@ -13,6 +13,7 @@ interface Supporter {
 
 interface SmallSupporter {
     name: string;
+    logo?: string;
     url?: string;
 }
 
@@ -22,8 +23,8 @@ const supporters: Supporter[] = [
 ];
 
 const smallSupporters: SmallSupporter[] = [
-    { name: 'Prime Class', url: 'https://primeclass.mk' },
-    { name: 'Амор', url: 'https://www.facebook.com/restoranamor/' },
+    { name: 'Prime Class', logo: '/images/supporters/primeclass.webp', url: 'https://primeclass.mk' },
+    { name: 'Амор', logo: '/images/supporters/amor.webp', url: 'https://www.facebook.com/restoranamor/' },
 ];
 
 /**
@@ -87,22 +88,29 @@ const offerUrl = create.url();
             </div>
         </div>
 
-        <div v-if="smallSupporters.length" class="mx-auto mt-8 max-w-7xl px-5 sm:px-8">
-            <p class="text-center text-sm leading-relaxed text-white/45">
-                <span class="mr-2 font-mono text-[11px] tracking-[0.2em] text-white/55 uppercase">Ни помагаат и</span>
-                <template v-for="(supporter, index) in smallSupporters" :key="supporter.name">
-                    <span v-if="index > 0" class="mx-2 text-white/25" aria-hidden="true">·</span>
-                    <a
-                        v-if="supporter.url"
+        <div v-if="smallSupporters.length" class="mx-auto mt-10 max-w-7xl px-5 sm:px-8">
+            <p class="text-center font-mono text-[11px] tracking-[0.2em] text-white/55 uppercase">Ни помагаат и</p>
+            <ul class="mt-5 flex flex-wrap justify-center gap-4">
+                <li v-for="supporter in smallSupporters" :key="supporter.name">
+                    <component
+                        :is="supporter.url ? 'a' : 'div'"
                         :href="supporter.url"
-                        target="_blank"
-                        rel="noopener"
-                        class="font-semibold text-white/70 transition hover:text-[#bef264]"
-                        >{{ supporter.name }}</a
+                        :target="supporter.url ? '_blank' : undefined"
+                        :rel="supporter.url ? 'noopener' : undefined"
+                        :aria-label="supporter.logo ? supporter.name : undefined"
+                        class="flex h-24 w-44 items-center justify-center rounded-2xl bg-white/[.04] px-5 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:ring-[#bef264]/50 sm:h-28 sm:w-52"
                     >
-                    <span v-else class="font-semibold text-white/70">{{ supporter.name }}</span>
-                </template>
-            </p>
+                        <img
+                            v-if="supporter.logo"
+                            :src="supporter.logo"
+                            :alt="supporter.name"
+                            class="max-h-16 w-auto max-w-full object-contain"
+                            loading="lazy"
+                        />
+                        <span v-else class="text-center font-semibold text-white/70">{{ supporter.name }}</span>
+                    </component>
+                </li>
+            </ul>
         </div>
     </div>
 </template>
