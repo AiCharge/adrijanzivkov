@@ -19,11 +19,12 @@ interface SmallSupporter {
 const supporters: Supporter[] = [
     { name: 'AutoWelt', logo: '/images/supporters/autowelt.webp', url: 'https://autowelt.mk' },
     { name: 'Jumis Luxury', logo: '/images/supporters/jumisluxury.webp', url: 'https://jumisluxury.mk' },
-    { name: 'Prime Class', logo: '/images/supporters/primeclass.webp', url: 'https://primeclass.mk' },
-    { name: 'Амор', logo: '/images/supporters/amor.webp', url: 'https://www.facebook.com/restoranamor/' },
 ];
 
-const smallSupporters: SmallSupporter[] = [];
+const smallSupporters: SmallSupporter[] = [
+    { name: 'Prime Class', url: 'https://primeclass.mk' },
+    { name: 'Амор', url: 'https://www.facebook.com/restoranamor/' },
+];
 
 /**
  * One loop is every main supporter and then a single open spot. It is repeated until one copy is wider than a very wide screen,
