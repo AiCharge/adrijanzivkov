@@ -11,17 +11,18 @@ import '../../css/fonts.css';
 
 /**
  * Where a company or a person says what they would like to cover. It is only an offer to talk:
- * no money is asked for here, because supporters pay the suppliers or the winners themselves.
+ * no money is asked for here. Prizes are donated to the association under a written agreement,
+ * and everything else is paid to the suppliers directly.
  */
 defineProps<{ interests: SupporterOfferInterestOptionInterface[] }>();
 
 const steps = [
     { number: '01', title: 'Пополнете ја формата', text: 'Кажете ни што би сакале да покриете. Ова не е обврска.' },
-    { number: '02', title: 'Ќе Ве контактираме', text: 'Заедно ги договараме деталите и Ве поврзуваме со фирмата или со победниците.' },
+    { number: '02', title: 'Ќе Ве контактираме', text: 'Заедно ги договараме деталите. За наградите потпишуваме договор за донација.' },
     {
         number: '03',
-        title: 'Плаќате директно',
-        text: 'На фирмата, која Ви издава фактура на Ваше име, или на победниците. Парите не минуваат преку нас.',
+        title: 'Секој денар е видлив',
+        text: 'Наградите ги донирате на сметката на Здружението, кое ги исплаќа на победниците. Сè друго го плаќате директно на фирмата, со фактура на Ваше име.',
     },
 ];
 
@@ -128,7 +129,7 @@ const inputClass =
                 </h1>
                 <p class="rise mt-8 max-w-2xl text-lg leading-relaxed text-white/70 sm:text-xl" style="--delay: 200ms">
                     Поддржете го натпреварот за идеи на младите и новогодишните пакетчиња за децата во Кочани, во чест на Адријан Живков.
-                    <span class="text-white">Плаќате директно на фирмата или на победниците.</span>
+                    <span class="text-white">Наградите ги донирате на Здружението со писмен договор, а сè друго го плаќате директно на фирмата.</span>
                 </p>
                 <p class="rise mt-4 max-w-2xl leading-relaxed text-white/50" style="--delay: 260ms">
                     Досега ова најчесто го правевме сами, со донации од семејството, пријателите и луѓе што го познаваа Адријан. Сами не можеме да го
@@ -160,7 +161,8 @@ const inputClass =
                     <span v-else class="font-black text-[#bef264]">.</span>
                 </h2>
                 <p class="mt-6 text-lg leading-relaxed text-white/70">
-                    Ќе Ве контактираме на телефонот што го оставивте за да ги договориме деталите. Сè се плаќа директно на фирмите или на победниците.
+                    Ќе Ве контактираме на телефонот што го оставивте за да ги договориме деталите. Наградите се донираат на сметката на Здружението со
+                    писмен договор, а сè друго се плаќа директно на фирмите.
                 </p>
                 <Link
                     :href="competition.url()"
@@ -339,7 +341,9 @@ const inputClass =
                         </span>
                         <span class="text-[#bef264]" aria-hidden="true">→</span>
                     </a>
-                    <p class="px-2 text-sm leading-relaxed text-white/50">Парите не минуваат преку нас и никој од нас нема корист од ова.</p>
+                    <p class="px-2 text-sm leading-relaxed text-white/50">
+                        Здружението ги исплаќа наградите до последниот денар и никој од нас нема корист од ова.
+                    </p>
                 </aside>
             </div>
         </section>

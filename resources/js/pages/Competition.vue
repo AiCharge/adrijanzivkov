@@ -250,7 +250,8 @@ onBeforeUnmount(() => {
                             </dd>
                         </div>
                     </dl>
-                    <div class="mt-7 flex items-center gap-4 rounded-2xl bg-[#bef264]/[.06] px-5 py-4 ring-1 ring-[#bef264]/30">
+                    <p class="mono mt-3 text-[10px] text-white/40">Бруто, по тим</p>
+                    <div class="mt-6 flex items-center gap-4 rounded-2xl bg-[#bef264]/[.06] px-5 py-4 ring-1 ring-[#bef264]/30">
                         <span class="font-mono text-3xl font-bold text-[#bef264] tabular-nums">03:00</span>
                         <span class="mono text-[10px] leading-relaxed text-white/60">на сцена<br />во финалето</span>
                     </div>
@@ -306,8 +307,8 @@ onBeforeUnmount(() => {
                                 поддржувачите на настанот.
                             </p>
                             <p class="mt-3 max-w-sm text-[11px] leading-snug text-white/45">
-                                Наградите ги исплаќаат поддржувачите директно на победниците. Парите не минуваат преку нас и никој од нас нема никаква
-                                корист.
+                                Износите се бруто, по тим, и се исплаќаат во денари. Поддржувачите ги донираат на Здружението, кое ги исплаќа на
+                                победниците. Никој од нас нема никаква корист.
                             </p>
                         </div>
                         <PrizePodium />
