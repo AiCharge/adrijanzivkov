@@ -25,7 +25,7 @@ const supporters: Supporter[] = [
 const smallSupporters: SmallSupporter[] = [
     { name: 'Prime Class', logo: '/images/supporters/primeclass.webp', url: 'https://primeclass.mk' },
     { name: 'Амор', logo: '/images/supporters/amor.webp', url: 'https://www.facebook.com/restoranamor/' },
-    { name: 'EAM T-Shirt Industry', logo: '/images/supporters/eam.webp' },
+    { name: 'EAM T-Shirt Industry', logo: '/images/supporters/eam.webp', url: 'https://eam.mk/' },
 ];
 
 /**
