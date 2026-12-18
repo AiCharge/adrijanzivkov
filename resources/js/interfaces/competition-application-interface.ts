@@ -8,6 +8,10 @@ export interface CompetitionCallSummaryInterface {
     teams: number;
     called: number;
     confirmed: number;
+    /** Accepted teams we couldn't reach, including the ones we sent a message to. */
+    noAnswer: number;
+    messageSent: number;
+    declined: number;
     attending: number;
     minors: number;
     laptops: number;

@@ -190,6 +190,10 @@ it('shows how the calls to the accepted teams are going', function () {
         ['is_attending' => null, 'tshirt_size' => 'M'],
     )->create();
     CompetitionApplication::factory()->create(['status' => CompetitionApplicationStatus::Accepted, 'brings_laptop' => false]);
+    CompetitionApplication::factory()->create(['status' => CompetitionApplicationStatus::Accepted, 'call_status' => CompetitionCallStatus::NoAnswer]);
+    CompetitionApplication::factory()->create(['status' => CompetitionApplicationStatus::Accepted, 'call_status' => CompetitionCallStatus::MessageSent]);
+    CompetitionApplication::factory()->create(['status' => CompetitionApplicationStatus::Accepted, 'call_status' => CompetitionCallStatus::Declined]);
+    CompetitionApplication::factory()->create(['status' => CompetitionApplicationStatus::Rejected, 'call_status' => CompetitionCallStatus::Declined]);
     $rejected = CompetitionApplication::factory()->create([
         'status' => CompetitionApplicationStatus::Rejected,
         'call_status' => CompetitionCallStatus::Confirmed,
@@ -201,9 +205,12 @@ it('shows how the calls to the accepted teams are going', function () {
         ->get(route('admin.competition-applications.index', ['search' => 'Осогово']))
         ->assertInertia(fn (Assert $page) => $page
             ->where('calls', [
-                'teams' => 2,
-                'called' => 1,
+                'teams' => 5,
+                'called' => 4,
                 'confirmed' => 1,
+                'noAnswer' => 2,
+                'messageSent' => 1,
+                'declined' => 1,
                 'attending' => 1,
                 'minors' => 1,
                 'laptops' => 1,

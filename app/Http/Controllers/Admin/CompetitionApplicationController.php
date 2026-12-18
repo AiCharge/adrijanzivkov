@@ -122,8 +122,9 @@ class CompetitionApplicationController extends Controller
      * How the calls to the accepted teams are going, for the numbers above the list.
      *
      * Members who said they won't come are left out of the minors and the t-shirts; members not asked yet still count.
+     * Teams that don't answer include the ones we already sent a message to, since we haven't reached them either.
      *
-     * @return array{teams: int, called: int, confirmed: int, attending: int, minors: int, laptops: int, withoutLaptop: int, tshirts: array<string, int>}
+     * @return array{teams: int, called: int, confirmed: int, noAnswer: int, messageSent: int, declined: int, attending: int, minors: int, laptops: int, withoutLaptop: int, tshirts: array<string, int>}
      */
     private function callSummary(): array
     {
@@ -136,6 +137,9 @@ class CompetitionApplicationController extends Controller
             'teams' => (clone $accepted)->count(),
             'called' => (clone $accepted)->where('call_status', '!=', CompetitionCallStatus::NotCalled)->count(),
             'confirmed' => (clone $accepted)->where('call_status', CompetitionCallStatus::Confirmed)->count(),
+            'noAnswer' => (clone $accepted)->whereIn('call_status', [CompetitionCallStatus::NoAnswer, CompetitionCallStatus::MessageSent])->count(),
+            'messageSent' => (clone $accepted)->where('call_status', CompetitionCallStatus::MessageSent)->count(),
+            'declined' => (clone $accepted)->where('call_status', CompetitionCallStatus::Declined)->count(),
             'attending' => (clone $acceptedParticipants)->where('is_attending', true)->count(),
             'minors' => (clone $comingParticipants)->where('is_minor', true)->count(),
             'laptops' => (clone $accepted)->where('brings_laptop', true)->count(),

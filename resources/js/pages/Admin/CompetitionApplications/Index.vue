@@ -43,6 +43,12 @@ function callStatusOption(value: string): CompetitionCallStatusOptionInterface |
 const callNumbers = computed((): { label: string; value: string; note?: string }[] => [
     { label: 'Јавени тимови', value: `${props.calls.called} / ${props.calls.teams}` },
     { label: 'Потврдени тимови', value: String(props.calls.confirmed) },
+    {
+        label: 'Не се јавуваат',
+        value: String(props.calls.noAnswer),
+        note: props.calls.messageSent ? `${props.calls.messageSent} со пратена порака` : '',
+    },
+    { label: 'Не доаѓаат', value: String(props.calls.declined) },
     { label: 'Учесници што доаѓаат', value: String(props.calls.attending) },
     { label: 'Под 18', value: String(props.calls.minors) },
     { label: 'Носат лаптоп', value: `${props.calls.laptops}`, note: props.calls.withoutLaptop ? `${props.calls.withoutLaptop} без лаптоп` : '' },
@@ -57,7 +63,7 @@ const tshirtTotal = computed(() => tshirtSizes.value.reduce((sum, [, count]) => 
     <div class="space-y-6">
         <PageHeader title="Пријави за натпревар" description="Тимовите пријавени за „Сподели идеја, изгради бизнис“." />
 
-        <div class="grid grid-cols-2 gap-4 lg:grid-cols-5">
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-7">
             <Card v-for="number in callNumbers" :key="number.label" class="gap-1 py-4">
                 <CardContent class="px-4">
                     <p class="text-muted-foreground text-sm">{{ number.label }}</p>
