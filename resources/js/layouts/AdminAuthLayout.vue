@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/sonner';
 import 'vue-sonner/style.css';
 
 /**
- * The administrator's sign-in page: one card in the middle of the screen, with the foundation's mark on top.
+ * The administrator's sign-in page: one card in the middle of the screen, with the association's mark on top.
  */
 defineProps<{
     title: string;

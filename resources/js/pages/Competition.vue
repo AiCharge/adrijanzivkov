@@ -2,6 +2,7 @@
 import { Gift } from '@lucide/vue';
 import ApplicationForm from '@/components/pages/competition/ApplicationForm.vue';
 import CompetitionMark from '@/components/pages/competition/CompetitionMark.vue';
+import CompetitionRules from '@/components/pages/competition/CompetitionRules.vue';
 import '../../css/fonts.css';
 import EventTicker from '@/components/pages/competition/EventTicker.vue';
 import ForKocani from '@/components/pages/competition/ForKocani.vue';
@@ -443,6 +444,11 @@ onBeforeUnmount(() => {
         <section class="mx-auto grid max-w-7xl gap-8 px-5 py-20 sm:px-8 lg:grid-cols-[18rem_1fr] lg:gap-20 lg:py-32">
             <h2 v-reveal class="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">Прашања</h2>
             <FaqList />
+        </section>
+
+        <section class="mx-auto grid max-w-7xl gap-8 px-5 pb-20 sm:px-8 lg:grid-cols-[18rem_1fr] lg:gap-20 lg:pb-32">
+            <h2 v-reveal class="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">Правила</h2>
+            <CompetitionRules />
         </section>
 
         <footer class="border-t border-white/10">

@@ -4,7 +4,7 @@ import { useElementVisibility, usePreferredReducedMotion, useResizeObserver } fr
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 /**
- * The lines around the foundation's mark, drawn as a living field: they breathe, and make room for the pointer.
+ * The lines around the association's mark, drawn as a living field: they breathe, and make room for the pointer.
  */
 const props = withDefaults(defineProps<{ showMark?: boolean }>(), { showMark: true });
 

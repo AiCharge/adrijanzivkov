@@ -2,7 +2,7 @@
 import { MARK_OUTLINE } from '@/lib/competition-logo';
 
 /**
- * Lines spreading out from the foundation's mark, like warmth. `progress` (0 to 1) says how many of them are lit.
+ * Lines spreading out from the association's mark, like warmth. `progress` (0 to 1) says how many of them are lit.
  */
 const props = withDefaults(defineProps<{ progress?: number; rings?: number }>(), { progress: 1, rings: 34 });
 
