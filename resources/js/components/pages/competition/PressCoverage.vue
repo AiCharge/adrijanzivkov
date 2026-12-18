@@ -68,8 +68,11 @@ const articles: Article[] = [
     },
 ];
 
-/** The media that confirmed they will cover the final, all in alphabetical order. */
-const finalMedia = ['Гласно', 'Кристијан Ландов', 'Радио Кочани', 'ТВ Кочани'];
+/** The national media that confirmed they will cover the final: shown bigger, before the local media. */
+const nationalMedia = ['Кристијан Ландов'];
+
+/** The local media that confirmed they will cover the final, in alphabetical order. */
+const localMedia = ['Гласно', 'Комарец', 'Радио Кочани', 'ТВ Кочани'];
 
 /** A small tilt that repeats every three cards, so the clippings look pinned up by hand on wide screens. */
 const tilts = ['lg:-rotate-[1.2deg]', 'lg:rotate-[0.9deg]', 'lg:-rotate-[0.6deg]', 'lg:rotate-[1.1deg]'];
@@ -127,15 +130,32 @@ const tilts = ['lg:-rotate-[1.2deg]', 'lg:rotate-[0.9deg]', 'lg:-rotate-[0.6deg]
                 <span class="size-2 rounded-full bg-[#ff5a5a] shadow-[0_0_0_4px_rgba(255,90,90,.18)]"></span>
                 На финалето · 22.12
             </p>
-            <ul class="flex flex-wrap gap-2">
-                <li
-                    v-for="guest in finalMedia"
-                    :key="guest"
-                    class="rounded-full px-4 py-2 font-[Montserrat] text-sm font-extrabold tracking-wide uppercase ring-1 ring-white/15"
-                >
-                    {{ guest }}
-                </li>
-            </ul>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+                <ul class="flex flex-wrap gap-2" aria-label="Национални медиуми">
+                    <li
+                        v-for="guest in nationalMedia"
+                        :key="guest"
+                        class="inline-flex items-center gap-3 rounded-full bg-[#bef264] py-2 pr-6 pl-2 text-[#062a18]"
+                    >
+                        <span class="rounded-full bg-[#062a18] px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] text-[#bef264] uppercase"
+                            >Национално</span
+                        >
+                        <span class="font-[Montserrat] text-lg font-black tracking-wide uppercase sm:text-xl">{{ guest }}</span>
+                    </li>
+                </ul>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="mr-1 font-mono text-[10px] tracking-[0.16em] text-white/50 uppercase">Локални</span>
+                    <ul class="contents" aria-label="Локални медиуми">
+                        <li
+                            v-for="guest in localMedia"
+                            :key="guest"
+                            class="rounded-full px-3.5 py-1.5 font-[Montserrat] text-xs font-extrabold tracking-wide uppercase ring-1 ring-white/15"
+                        >
+                            {{ guest }}
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </div>
 </template>
