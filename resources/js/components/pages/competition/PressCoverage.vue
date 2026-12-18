@@ -68,6 +68,9 @@ const articles: Article[] = [
     },
 ];
 
+/** The media that confirmed they will cover the final, in alphabetical order, with Кристијан Ландов's show after the outlets. */
+const finalMedia = ['Гласно', 'Радио Кочани', 'ТВ Кочани', 'ТВ емисијата на Кристијан Ландов'];
+
 /** A small tilt that repeats every three cards, so the clippings look pinned up by hand on wide screens. */
 const tilts = ['lg:-rotate-[1.2deg]', 'lg:rotate-[0.9deg]', 'lg:-rotate-[0.6deg]', 'lg:rotate-[1.1deg]'];
 </script>
@@ -115,6 +118,25 @@ const tilts = ['lg:-rotate-[1.2deg]', 'lg:rotate-[0.9deg]', 'lg:-rotate-[0.6deg]
                 </a>
             </li>
         </ul>
+
+        <div
+            v-reveal
+            class="mt-16 flex flex-col gap-4 rounded-3xl bg-white/[.04] px-6 py-5 ring-1 ring-white/12 sm:flex-row sm:items-center sm:gap-6 sm:px-8"
+        >
+            <p class="flex shrink-0 items-center gap-2.5 font-mono text-[11px] tracking-[0.16em] text-white/70 uppercase">
+                <span class="size-2 rounded-full bg-[#ff5a5a] shadow-[0_0_0_4px_rgba(255,90,90,.18)]"></span>
+                На финалето · 22.12
+            </p>
+            <ul class="flex flex-wrap gap-2">
+                <li
+                    v-for="guest in finalMedia"
+                    :key="guest"
+                    class="rounded-full px-4 py-2 font-[Montserrat] text-sm font-extrabold tracking-wide uppercase ring-1 ring-white/15"
+                >
+                    {{ guest }}
+                </li>
+            </ul>
+        </div>
     </div>
 </template>
 
