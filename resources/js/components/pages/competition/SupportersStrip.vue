@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { create } from '@/actions/App/Http/Controllers/SupporterOfferController';
 /**
  * The event's supporters. The main supporters move in a big row of logos, with one open „your logo here“ spot per loop
  * so other companies see there is room for them. Everyone who helped with something smaller is thanked below with a smaller logo,
  * or by name when there is no logo. No amounts or levels are named anywhere: the size of the logo is the only difference.
+ * A company that wants to join calls Славче, Adrijan's brother: companies would rather talk to a person than fill in a form.
  */
 interface Supporter {
     name: string;
@@ -34,7 +34,8 @@ const smallSupporters: SmallSupporter[] = [
 const group: (Supporter | null)[] = [...supporters, null];
 const row = Array.from({ length: Math.ceil(8 / group.length) }, () => group).flat();
 
-const offerUrl = create.url();
+const phone = '+389 77 720 475';
+const phoneUrl = `tel:${phone.replaceAll(' ', '')}`;
 </script>
 
 <template>
@@ -48,10 +49,10 @@ const offerUrl = create.url();
             </div>
             <a
                 v-reveal="80"
-                :href="offerUrl"
+                :href="phoneUrl"
                 class="inline-flex items-center gap-2 rounded-full bg-white/[.06] px-5 py-2.5 font-[Montserrat] text-sm font-extrabold tracking-wide text-white uppercase ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:ring-[#bef264]/60"
             >
-                Вашата фирма тука? <span aria-hidden="true">→</span>
+                Вашата фирма тука? Јавете се на Славче <span class="text-[#bef264] tabular-nums">{{ phone }}</span>
             </a>
         </div>
 
@@ -72,7 +73,8 @@ const offerUrl = create.url();
                         </a>
                         <a
                             v-else
-                            :href="offerUrl"
+                            :href="phoneUrl"
+                            :aria-label="`Вашето лого тука: јавете се на Славче, ${phone}`"
                             :tabindex="copy === 2 ? -1 : undefined"
                             class="group flex h-48 w-56 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-white/20 px-5 text-center text-white/45 transition hover:border-[#bef264]/70 hover:bg-white/[.03] hover:text-white sm:h-56 sm:w-64"
                         >
@@ -82,6 +84,7 @@ const offerUrl = create.url();
                                 >+</span
                             >
                             <span class="font-[Montserrat] text-sm font-black tracking-[0.06em] uppercase">Вашето лого тука</span>
+                            <span class="text-xs font-semibold tabular-nums">Славче · {{ phone }}</span>
                         </a>
                     </li>
                 </ul>
