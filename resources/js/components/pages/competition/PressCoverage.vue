@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
- * Every outlet that wrote about the competition, each as the same paper clipping with its own headline, in alphabetical order:
- * no outlet is bigger or comes first because we like it more. The same list is on the press slide of the supporter presentation
- * (deck.py): add a new article to both.
+ * Every outlet that wrote about the competition, each as the same paper clipping with its own headline. Скопје1, Слободен печат,
+ * Infomax, IT.mk and Пари come first, in the order Jordancho chose (18 Dec); the rest follow in alphabetical order.
+ * The same list is on the press slide of the supporter presentation (deck.py): add a new article to both.
  */
 interface Article {
     outlet: string;
@@ -13,10 +13,16 @@ interface Article {
 
 const articles: Article[] = [
     {
-        outlet: 'Журнал',
+        outlet: 'Скопје1',
+        date: '5.12.2026',
+        headline: 'Во чест на Адријан, кој загина во „Пулс“: 5.000 евра за најдобрите бизнис-идеи на младите',
+        url: 'https://skopje1.mk/vo-chest-na-adrijan-koj-zagina-vo-puls-5000-evra-za-najdobrite-biznis-idei-na-mladite',
+    },
+    {
+        outlet: 'Слободен печат',
         date: '16.12.2026',
-        headline: 'Во спомен на Адријан Живков, кој загина во „Пулс“: 5.000 евра за најдобрите бизнис-идеи на младите',
-        url: 'https://zurnal.mk/vo-spomen-na-adri%D1%98an-zhivkov-ko%D1%98-zagina-vo-puls-5-000-evra-za-na%D1%98dobrite-biznis-idei-na-mladite/',
+        headline: 'Во спомен на Адријан Живков, 5.000 евра за бизнис-идеи',
+        url: 'https://www.slobodenpecat.mk/spomen-adrijan-5-000-evra-za-najdobrite-biznis-idei/',
     },
     {
         outlet: 'Infomax',
@@ -31,6 +37,18 @@ const articles: Article[] = [
         url: 'https://it.mk/spodeli-ideja-izgradi-biznis-natprevar-za-mladi-pretpriemachi-so-nagraden-fond-od-5-000-evra/',
     },
     {
+        outlet: 'Пари',
+        date: '5.12.2026',
+        headline: 'Фонд од 5.000 евра за младински бизнис-идеи',
+        url: 'https://pari.com.mk/fond-od-5-000-evra-za-mladinski-biznis-idei/',
+    },
+    {
+        outlet: 'Журнал',
+        date: '16.12.2026',
+        headline: 'Во спомен на Адријан Живков, кој загина во „Пулс“: 5.000 евра за најдобрите бизнис-идеи на младите',
+        url: 'https://zurnal.mk/vo-spomen-na-adri%D1%98an-zhivkov-ko%D1%98-zagina-vo-puls-5-000-evra-za-na%D1%98dobrite-biznis-idei-na-mladite/',
+    },
+    {
         outlet: 'Комарец',
         date: '5.12.2026',
         headline: 'Млади со идеи, на сцена во Кочани: 5.000 евра за најдобрите, во спомен на Адријан Живков',
@@ -43,33 +61,15 @@ const articles: Article[] = [
         url: 'https://libertas.mk/vo-chest-na-adrijan-koj-zagina-vo-puls-5-000-evra-za-najdobrite-biznis-idei-na-mladite/',
     },
     {
-        outlet: 'Пари',
-        date: '5.12.2026',
-        headline: 'Фонд од 5.000 евра за младински бизнис-идеи',
-        url: 'https://pari.com.mk/fond-od-5-000-evra-za-mladinski-biznis-idei/',
-    },
-    {
         outlet: 'Радио Кочани',
         date: '5.12.2026',
         headline: 'Во чест на Адријан, кој загина во „Пулс“: 5.000 евра за најдобрите бизнис-идеи на младите',
         url: 'https://radiokocani.mk/30313/',
     },
-    {
-        outlet: 'Скопје1',
-        date: '5.12.2026',
-        headline: 'Во чест на Адријан, кој загина во „Пулс“: 5.000 евра за најдобрите бизнис-идеи на младите',
-        url: 'https://skopje1.mk/vo-chest-na-adrijan-koj-zagina-vo-puls-5000-evra-za-najdobrite-biznis-idei-na-mladite',
-    },
-    {
-        outlet: 'Слободен печат',
-        date: '16.12.2026',
-        headline: 'Во спомен на Адријан Живков, 5.000 евра за бизнис-идеи',
-        url: 'https://www.slobodenpecat.mk/spomen-adrijan-5-000-evra-za-najdobrite-biznis-idei/',
-    },
 ];
 
-/** The media that confirmed they will cover the final, in alphabetical order, with Кристијан Ландов's show after the outlets. */
-const finalMedia = ['Гласно', 'Радио Кочани', 'ТВ Кочани', 'ТВ емисијата на Кристијан Ландов'];
+/** The media that confirmed they will cover the final, all in alphabetical order. */
+const finalMedia = ['Гласно', 'Кристијан Ландов', 'Радио Кочани', 'ТВ Кочани'];
 
 /** A small tilt that repeats every three cards, so the clippings look pinned up by hand on wide screens. */
 const tilts = ['lg:-rotate-[1.2deg]', 'lg:rotate-[0.9deg]', 'lg:-rotate-[0.6deg]', 'lg:rotate-[1.1deg]'];
