@@ -8,7 +8,7 @@
 interface Supporter {
     name: string;
     logo: string;
-    url: string;
+    url?: string;
 }
 
 interface SmallSupporter {
@@ -20,6 +20,7 @@ interface SmallSupporter {
 const supporters: Supporter[] = [
     { name: 'AutoWelt', logo: '/images/supporters/autowelt.webp', url: 'https://autowelt.mk' },
     { name: 'Jumis Luxury', logo: '/images/supporters/jumisluxury.webp', url: 'https://jumisluxury.mk' },
+    { name: 'Колор Тим', logo: '/images/supporters/kolortim.webp' },
 ];
 
 const smallSupporters: SmallSupporter[] = [
@@ -61,17 +62,18 @@ const phoneUrl = `tel:${phone.replaceAll(' ', '')}`;
             <div class="track flex w-max" :style="{ animationDuration: `${row.length * 5}s` }">
                 <ul v-for="copy in 2" :key="copy" class="flex shrink-0 gap-6 pr-6" :aria-hidden="copy === 2 ? 'true' : undefined">
                     <li v-for="(supporter, index) in row" :key="index" class="shrink-0">
-                        <a
+                        <component
+                            :is="supporter.url ? 'a' : 'div'"
                             v-if="supporter"
                             :href="supporter.url"
-                            target="_blank"
-                            rel="noopener"
-                            :tabindex="copy === 2 ? -1 : undefined"
+                            :target="supporter.url ? '_blank' : undefined"
+                            :rel="supporter.url ? 'noopener' : undefined"
+                            :tabindex="copy === 2 && supporter.url ? -1 : undefined"
                             :aria-label="supporter.name"
                             class="flex h-48 w-72 items-center justify-center rounded-3xl bg-white/[.05] px-8 ring-1 ring-white/12 transition hover:-translate-y-1 hover:ring-[#bef264]/50 sm:h-56 sm:w-96"
                         >
                             <img :src="supporter.logo" :alt="supporter.name" class="h-32 w-auto max-w-full object-contain sm:h-40" loading="lazy" />
-                        </a>
+                        </component>
                         <a
                             v-else
                             :href="phoneUrl"
