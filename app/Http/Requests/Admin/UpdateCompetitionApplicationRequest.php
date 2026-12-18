@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Enums\CompetitionApplicationStatus;
 use App\Enums\CompetitionCallStatus;
+use App\Enums\TshirtSize;
 use App\Models\CompetitionApplication;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -31,6 +32,7 @@ class UpdateCompetitionApplicationRequest extends FormRequest
             'notes' => ['nullable', 'string', 'max:10000'],
             'call_status' => ['sometimes', 'required', Rule::enum(CompetitionCallStatus::class)],
             'email' => ['sometimes', 'nullable', 'email', 'max:255'],
+            'brings_laptop' => ['sometimes', 'nullable', 'boolean'],
             'participants' => ['sometimes', 'array', 'max:'.config('competition.max_members')],
             'participants.*.id' => [
                 'nullable',
@@ -41,6 +43,7 @@ class UpdateCompetitionApplicationRequest extends FormRequest
             'participants.*.birth_year' => ['nullable', 'integer', 'between:1990,2020'],
             'participants.*.is_minor' => ['nullable', 'boolean'],
             'participants.*.is_attending' => ['nullable', 'boolean'],
+            'participants.*.tshirt_size' => ['nullable', Rule::enum(TshirtSize::class)],
         ];
     }
 
@@ -63,6 +66,7 @@ class UpdateCompetitionApplicationRequest extends FormRequest
             'participants.*.name.max' => 'Името може да содржи најмногу 100 знаци.',
             'participants.*.birth_year.integer' => 'Годиштето е број, на пример 2008.',
             'participants.*.birth_year.between' => 'Годиштето треба да е меѓу 1990 и 2020.',
+            'participants.*.tshirt_size.enum' => 'Изберете големина од листата.',
         ];
     }
 }

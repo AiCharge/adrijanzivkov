@@ -2,6 +2,7 @@
 
 use App\Enums\CompetitionApplicationStatus;
 use App\Enums\CompetitionCallStatus;
+use App\Enums\TshirtSize;
 use App\Models\CompetitionApplication;
 use App\Models\CompetitionParticipant;
 use App\Models\User;
@@ -83,7 +84,7 @@ it('rejects an invalid status', function () {
     expect($application->fresh()->status)->toBe(CompetitionApplicationStatus::New);
 });
 
-it('saves the call: names, years, answers and who is left out', function () {
+it('saves the call: names, years, answers, sizes, the laptop and who is left out', function () {
     Date::setTestNow('2026-12-18 10:00:00');
     $application = CompetitionApplication::factory()->create(['status' => CompetitionApplicationStatus::Accepted, 'email' => null]);
     [$ana, $marko, $vera] = CompetitionParticipant::factory()->for($application)
@@ -95,11 +96,12 @@ it('saves the call: names, years, answers and who is left out', function () {
         ->put(route('admin.competition-applications.update', $application), [
             'status' => 'accepted',
             'call_status' => 'confirmed',
+            'brings_laptop' => true,
             'email' => 'tim@primer.com',
             'participants' => [
-                ['id' => $marko->id, 'name' => 'Марко Марковски', 'birth_year' => 2009, 'is_minor' => true, 'is_attending' => true],
-                ['id' => $ana->id, 'name' => 'Ана Петрова', 'birth_year' => 2005, 'is_minor' => false, 'is_attending' => true],
-                ['id' => null, 'name' => 'Нов Член', 'birth_year' => null, 'is_minor' => null, 'is_attending' => null],
+                ['id' => $marko->id, 'name' => 'Марко Марковски', 'birth_year' => 2009, 'is_minor' => true, 'is_attending' => true, 'tshirt_size' => 'M'],
+                ['id' => $ana->id, 'name' => 'Ана Петрова', 'birth_year' => 2005, 'is_minor' => false, 'is_attending' => true, 'tshirt_size' => 'XS'],
+                ['id' => null, 'name' => 'Нов Член', 'birth_year' => null, 'is_minor' => null, 'is_attending' => null, 'tshirt_size' => null],
             ],
         ])
         ->assertRedirect(route('admin.competition-applications.edit', $application))
@@ -109,11 +111,12 @@ it('saves the call: names, years, answers and who is left out', function () {
         ->call_status->toBe(CompetitionCallStatus::Confirmed)
         ->called_at->toDateTimeString()->toBe('2026-12-18 10:00:00')
         ->email->toBe('tim@primer.com')
-        ->and($application->participants()->get()->map->only(['position', 'name', 'birth_year', 'is_minor', 'is_attending'])->all())
+        ->brings_laptop->toBeTrue()
+        ->and($application->participants()->get()->map->only(['position', 'name', 'birth_year', 'is_minor', 'is_attending', 'tshirt_size'])->all())
         ->toBe([
-            ['position' => 1, 'name' => 'Марко Марковски', 'birth_year' => 2009, 'is_minor' => true, 'is_attending' => true],
-            ['position' => 2, 'name' => 'Ана Петрова', 'birth_year' => 2005, 'is_minor' => false, 'is_attending' => true],
-            ['position' => 3, 'name' => 'Нов Член', 'birth_year' => null, 'is_minor' => null, 'is_attending' => null],
+            ['position' => 1, 'name' => 'Марко Марковски', 'birth_year' => 2009, 'is_minor' => true, 'is_attending' => true, 'tshirt_size' => TshirtSize::M],
+            ['position' => 2, 'name' => 'Ана Петрова', 'birth_year' => 2005, 'is_minor' => false, 'is_attending' => true, 'tshirt_size' => TshirtSize::Xs],
+            ['position' => 3, 'name' => 'Нов Член', 'birth_year' => null, 'is_minor' => null, 'is_attending' => null, 'tshirt_size' => null],
         ]);
 
     $this->assertModelMissing($vera);
@@ -159,17 +162,18 @@ it('refuses a member of another team', function () {
         ->and($other->fresh()->name)->toBe('Туѓ Член');
 });
 
-it('asks for a name and a real year of birth', function () {
+it('asks for a name, a real year of birth and a size from the list', function () {
     $application = CompetitionApplication::factory()->create();
 
     $this->actingAs(User::factory()->create())
         ->put(route('admin.competition-applications.update', $application), [
             'status' => 'new',
-            'participants' => [['name' => '', 'birth_year' => 1985]],
+            'participants' => [['name' => '', 'birth_year' => 1985, 'tshirt_size' => 'XXXL']],
         ])
         ->assertSessionHasErrors([
             'participants.0.name' => 'Напишете име и презиме.',
             'participants.0.birth_year' => 'Годиштето треба да е меѓу 1990 и 2020.',
+            'participants.0.tshirt_size' => 'Изберете големина од листата.',
         ]);
 });
 
@@ -178,21 +182,36 @@ it('shows how the calls to the accepted teams are going', function () {
         'team_name' => 'Осогово',
         'status' => CompetitionApplicationStatus::Accepted,
         'call_status' => CompetitionCallStatus::Confirmed,
+        'brings_laptop' => true,
     ]);
-    CompetitionParticipant::factory()->for($called)->count(2)->sequence(
-        ['is_attending' => true, 'is_minor' => true],
-        ['is_attending' => false, 'is_minor' => true],
+    CompetitionParticipant::factory()->for($called)->count(3)->sequence(
+        ['is_attending' => true, 'is_minor' => true, 'tshirt_size' => 'M'],
+        ['is_attending' => false, 'is_minor' => true, 'tshirt_size' => 'L'],
+        ['is_attending' => null, 'tshirt_size' => 'M'],
     )->create();
-    CompetitionApplication::factory()->create(['status' => CompetitionApplicationStatus::Accepted]);
-    $rejected = CompetitionApplication::factory()->create(['status' => CompetitionApplicationStatus::Rejected, 'call_status' => CompetitionCallStatus::Confirmed]);
-    CompetitionParticipant::factory()->for($rejected)->create(['is_attending' => true]);
+    CompetitionApplication::factory()->create(['status' => CompetitionApplicationStatus::Accepted, 'brings_laptop' => false]);
+    $rejected = CompetitionApplication::factory()->create([
+        'status' => CompetitionApplicationStatus::Rejected,
+        'call_status' => CompetitionCallStatus::Confirmed,
+        'brings_laptop' => true,
+    ]);
+    CompetitionParticipant::factory()->for($rejected)->create(['is_attending' => true, 'tshirt_size' => 'S']);
 
     $this->actingAs(User::factory()->create())
         ->get(route('admin.competition-applications.index', ['search' => 'Осогово']))
         ->assertInertia(fn (Assert $page) => $page
-            ->where('calls', ['teams' => 2, 'called' => 1, 'confirmed' => 1, 'attending' => 1, 'minors' => 1])
+            ->where('calls', [
+                'teams' => 2,
+                'called' => 1,
+                'confirmed' => 1,
+                'attending' => 1,
+                'minors' => 1,
+                'laptops' => 1,
+                'withoutLaptop' => 1,
+                'tshirts' => ['XS' => 0, 'S' => 0, 'M' => 2, 'L' => 0, 'XL' => 0, 'XXL' => 0],
+            ])
             ->has('callStatuses', 5)
-            ->where('competitionApplications.data.0.participants_count', 2)
+            ->where('competitionApplications.data.0.participants_count', 3)
             ->where('competitionApplications.data.0.attending_count', 1));
 });
 
@@ -206,5 +225,6 @@ it('points to the next accepted team still to call', function () {
         ->get(route('admin.competition-applications.edit', $current))
         ->assertInertia(fn (Assert $page) => $page
             ->where('nextToCall', $next->id)
+            ->where('tshirtSizes', ['XS', 'S', 'M', 'L', 'XL', 'XXL'])
             ->where('minorFromYear', 2009));
 });

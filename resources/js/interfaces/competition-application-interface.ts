@@ -10,6 +10,10 @@ export interface CompetitionCallSummaryInterface {
     confirmed: number;
     attending: number;
     minors: number;
+    laptops: number;
+    withoutLaptop: number;
+    /** How many t-shirts of each size, for the members who come or were not asked yet. */
+    tshirts: Record<string, number>;
 }
 
 export interface CompetitionParticipantInterface {
@@ -20,6 +24,7 @@ export interface CompetitionParticipantInterface {
     birth_year: number | null;
     is_minor: boolean | null;
     is_attending: boolean | null;
+    tshirt_size: string | null;
 }
 
 export interface CompetitionApplicationInterface {
@@ -33,6 +38,7 @@ export interface CompetitionApplicationInterface {
     status: string;
     call_status: string;
     called_at: string | null;
+    brings_laptop: boolean | null;
     notes: string | null;
     created_at: string;
     participants?: CompetitionParticipantInterface[];

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\CompetitionApplicationStatus;
 use App\Enums\CompetitionCallStatus;
+use App\Enums\TshirtSize;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateCompetitionApplicationRequest;
 use App\Models\CompetitionApplication;
@@ -57,6 +58,7 @@ class CompetitionApplicationController extends Controller
             'competitionApplication' => $competitionApplication->load('participants'),
             'statuses' => CompetitionApplicationStatus::options(),
             'callStatuses' => CompetitionCallStatus::options(),
+            'tshirtSizes' => TshirtSize::values(),
             'minorFromYear' => $minorFromYear,
             'nextToCall' => CompetitionApplication::query()
                 ->where('status', CompetitionApplicationStatus::Accepted)
@@ -90,7 +92,7 @@ class CompetitionApplicationController extends Controller
     /**
      * Saves the members in the order they were listed: changed rows are updated, new rows added and rows left out removed.
      *
-     * @param  list<array{id?: int|null, name: string, birth_year?: int|null, is_minor?: bool|null, is_attending?: bool|null}>  $participants
+     * @param  list<array{id?: int|null, name: string, birth_year?: int|null, is_minor?: bool|null, is_attending?: bool|null, tshirt_size?: string|null}>  $participants
      */
     private function syncParticipants(CompetitionApplication $competitionApplication, array $participants): void
     {
@@ -101,6 +103,7 @@ class CompetitionApplicationController extends Controller
                 'birth_year' => $participant['birth_year'] ?? null,
                 'is_minor' => $participant['is_minor'] ?? null,
                 'is_attending' => $participant['is_attending'] ?? null,
+                'tshirt_size' => $participant['tshirt_size'] ?? null,
             ];
 
             if (isset($participant['id'])) {
@@ -118,20 +121,28 @@ class CompetitionApplicationController extends Controller
     /**
      * How the calls to the accepted teams are going, for the numbers above the list.
      *
-     * @return array{teams: int, called: int, confirmed: int, attending: int, minors: int}
+     * Members who said they won't come are left out of the minors and the t-shirts; members not asked yet still count.
+     *
+     * @return array{teams: int, called: int, confirmed: int, attending: int, minors: int, laptops: int, withoutLaptop: int, tshirts: array<string, int>}
      */
     private function callSummary(): array
     {
         $accepted = CompetitionApplication::query()->where('status', CompetitionApplicationStatus::Accepted);
         $acceptedParticipants = CompetitionParticipant::query()
             ->whereHas('competitionApplication', fn (Builder $query) => $query->where('status', CompetitionApplicationStatus::Accepted));
+        $comingParticipants = (clone $acceptedParticipants)->where(fn (Builder $query) => $query->whereNull('is_attending')->orWhere('is_attending', true));
 
         return [
             'teams' => (clone $accepted)->count(),
             'called' => (clone $accepted)->where('call_status', '!=', CompetitionCallStatus::NotCalled)->count(),
             'confirmed' => (clone $accepted)->where('call_status', CompetitionCallStatus::Confirmed)->count(),
             'attending' => (clone $acceptedParticipants)->where('is_attending', true)->count(),
-            'minors' => (clone $acceptedParticipants)->where('is_minor', true)->where(fn (Builder $query) => $query->whereNull('is_attending')->orWhere('is_attending', true))->count(),
+            'minors' => (clone $comingParticipants)->where('is_minor', true)->count(),
+            'laptops' => (clone $accepted)->where('brings_laptop', true)->count(),
+            'withoutLaptop' => (clone $accepted)->where('brings_laptop', false)->count(),
+            'tshirts' => collect(TshirtSize::values())->mapWithKeys(fn (string $size): array => [
+                $size => (clone $comingParticipants)->where('tshirt_size', $size)->count(),
+            ])->all(),
         ];
     }
 }

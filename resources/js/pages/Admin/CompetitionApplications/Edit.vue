@@ -25,6 +25,7 @@ const props = defineProps<{
     competitionApplication: CompetitionApplicationInterface;
     statuses: CompetitionApplicationStatusOptionInterface[];
     callStatuses: CompetitionCallStatusOptionInterface[];
+    tshirtSizes: string[];
     minorFromYear: number;
     nextToCall: number | null;
 }>();
@@ -41,6 +42,7 @@ interface ParticipantRow {
     birth_year: string;
     is_minor: Answer;
     is_attending: Answer;
+    tshirt_size: string;
 }
 
 const maxMembers = 5;
@@ -49,6 +51,9 @@ const yesNo: { value: Answer; label: string }[] = [
     { value: 'yes', label: 'Да' },
     { value: 'no', label: 'Не' },
 ];
+
+/** The sizes as buttons; an empty value means the size is not known yet. */
+const sizes = computed(() => props.tshirtSizes.map((size) => ({ value: size, label: size })));
 
 /** The ways a call can end, as buttons; „not called“ is only where every team starts. */
 const callResults = computed(() => props.callStatuses.filter((status) => status.value !== 'not_called'));
@@ -68,6 +73,7 @@ function fromAnswer(answer: Answer): boolean | null {
 const form = useForm({
     status: props.competitionApplication.status,
     call_status: props.competitionApplication.call_status,
+    brings_laptop: toAnswer(props.competitionApplication.brings_laptop),
     email: props.competitionApplication.email ?? '',
     notes: props.competitionApplication.notes ?? '',
     participants: (props.competitionApplication.participants ?? []).map((participant): ParticipantRow => ({
@@ -77,6 +83,7 @@ const form = useForm({
         birth_year: participant.birth_year === null ? '' : String(participant.birth_year),
         is_minor: toAnswer(participant.is_minor),
         is_attending: toAnswer(participant.is_attending),
+        tshirt_size: participant.tshirt_size ?? '',
     })),
 });
 
@@ -105,7 +112,15 @@ function setBirthYear(row: ParticipantRow, value: string | number): void {
 }
 
 function addParticipant(): void {
-    form.participants.push({ id: null, submitted_name: null, name: '', birth_year: '', is_minor: 'unknown', is_attending: 'unknown' });
+    form.participants.push({
+        id: null,
+        submitted_name: null,
+        name: '',
+        birth_year: '',
+        is_minor: 'unknown',
+        is_attending: 'unknown',
+        tshirt_size: '',
+    });
 }
 
 function removeParticipant(position: number): void {
@@ -116,6 +131,7 @@ function removeParticipant(position: number): void {
 function submit(goToNext = false): void {
     form.transform((data) => ({
         ...data,
+        brings_laptop: fromAnswer(data.brings_laptop),
         email: data.email.trim() === '' ? null : data.email.trim(),
         participants: data.participants.map((row) => ({
             id: row.id,
@@ -123,6 +139,7 @@ function submit(goToNext = false): void {
             birth_year: row.birth_year === '' ? null : Number(row.birth_year),
             is_minor: fromAnswer(row.is_minor),
             is_attending: fromAnswer(row.is_attending),
+            tshirt_size: row.tshirt_size === '' ? null : row.tshirt_size,
         })),
     })).put(update(props.competitionApplication.id).url, {
         preserveScroll: true,
@@ -135,7 +152,7 @@ function submit(goToNext = false): void {
 }
 
 const message =
-    'Здраво! Од Здружение „Адријан Живков“: вашиот тим е прифатен на „Сподели идеја, изгради бизнис“. Вторник, 22.12, Амор, ул. Крижевска 15А, Кочани. Регистрација 10:30, почеток 11:00. Ве молиме пратете ни го целото име и презиме и годиштето на секој член и потврдете дали доаѓаат сите.';
+    'Здраво! Од Здружение „Адријан Живков“: вашиот тим е прифатен на „Сподели идеја, изгради бизнис“. Вторник, 22.12, Амор, ул. Крижевска 15А, Кочани. Регистрација 10:30, почеток 11:00. Ве молиме пратете ни го целото име и презиме, годиштето и големината на маица (XS–XXL) на секој член, потврдете дали доаѓаат сите и дали ќе донесете барем еден лаптоп.';
 
 const copied = ref(false);
 
@@ -156,6 +173,8 @@ const ask = [
     '„Ќе ви ги прочитам имињата како ги напишавте.“ За секој член: дали доаѓа, дали името е точно (ако не е, поправи го на кирилица, со него ги печатиме акредитациите и сертификатите) и кое годиште е.',
     'Ако некој е 2008 годиште, прашај го денот: роден/а по 22.12.2008 значи под 18. Тогаш треба согласност од родител, што ќе ја пратиме на е-пошта.',
     'Ако некој е 2001 годиште или постар, запиши го во белешките и кажи му дека ќе му се јавиме (натпреварот е до 24 години).',
+    'Која големина на маица носи секој член (XS, S, M, L, XL, XXL)? Маицата ја добиваат на настанот.',
+    '„Дали ќе донесете барем еден лаптоп? Ќе ви треба за да ја подготвите презентацијата.“ Доволен е еден по тим. Ако немаат, запиши „Не“, ќе најдеме решение.',
     'Ако нема е-пошта, земи ја.',
     'Ако нешто се смени и некој не може да дојде, да ни се јави најдоцна до 21.12.',
 ];
@@ -238,7 +257,7 @@ const doubles = [
                 <CardHeader>
                     <CardTitle class="text-lg">2. Членови</CardTitle>
                     <CardDescription>
-                        За секој член: дали доаѓа, точното име на кирилица (со него ги печатиме акредитациите) и годиштето.
+                        За секој член: дали доаѓа, точното име на кирилица (со него ги печатиме акредитациите), годиштето и големината на маица.
                     </CardDescription>
                 </CardHeader>
                 <CardContent class="space-y-4">
@@ -282,6 +301,11 @@ const doubles = [
                             </Field>
                         </div>
 
+                        <Field>
+                            <FieldLabel>Маица</FieldLabel>
+                            <ChoiceButtons v-model="row.tshirt_size" :options="sizes" clearable clear-value="" label="Големина на маица" />
+                        </Field>
+
                         <p
                             v-if="row.birth_year === String(borderYear)"
                             class="rounded-md bg-amber-500/10 px-3 py-2 text-sm text-amber-700 dark:text-amber-400"
@@ -323,6 +347,17 @@ const doubles = [
                                 Прв повик: {{ formatDateTime(competitionApplication.called_at) }}
                             </p>
                             <FieldError :errors="[form.errors.call_status]" />
+                        </Field>
+                        <Field :data-invalid="!!form.errors.brings_laptop">
+                            <FieldLabel>Носат барем еден лаптоп?</FieldLabel>
+                            <ChoiceButtons
+                                v-model="form.brings_laptop"
+                                :options="yesNo"
+                                clearable
+                                clear-value="unknown"
+                                label="Носат барем еден лаптоп?"
+                            />
+                            <FieldError :errors="[form.errors.brings_laptop]" />
                         </Field>
                         <Field :data-invalid="!!form.errors.email">
                             <FieldLabel for="email">Е-пошта на тимот</FieldLabel>

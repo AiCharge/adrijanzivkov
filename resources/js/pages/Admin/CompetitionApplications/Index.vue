@@ -39,27 +39,49 @@ function callStatusOption(value: string): CompetitionCallStatusOptionInterface |
     return props.callStatuses.find((status) => status.value === value);
 }
 
-/** How the calls to the accepted teams are going. */
-const callNumbers = computed(() => [
+/** How the calls to the accepted teams are going; a note under a number flags what still needs sorting out. */
+const callNumbers = computed((): { label: string; value: string; note?: string }[] => [
     { label: 'Јавени тимови', value: `${props.calls.called} / ${props.calls.teams}` },
     { label: 'Потврдени тимови', value: String(props.calls.confirmed) },
     { label: 'Учесници што доаѓаат', value: String(props.calls.attending) },
     { label: 'Под 18', value: String(props.calls.minors) },
+    { label: 'Носат лаптоп', value: `${props.calls.laptops}`, note: props.calls.withoutLaptop ? `${props.calls.withoutLaptop} без лаптоп` : '' },
 ]);
+
+/** The t-shirt count for the order to EAM, only the sizes someone picked. */
+const tshirtSizes = computed(() => Object.entries(props.calls.tshirts).filter(([, count]) => count > 0));
+const tshirtTotal = computed(() => tshirtSizes.value.reduce((sum, [, count]) => sum + count, 0));
 </script>
 
 <template>
     <div class="space-y-6">
         <PageHeader title="Пријави за натпревар" description="Тимовите пријавени за „Сподели идеја, изгради бизнис“." />
 
-        <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div class="grid grid-cols-2 gap-4 lg:grid-cols-5">
             <Card v-for="number in callNumbers" :key="number.label" class="gap-1 py-4">
                 <CardContent class="px-4">
                     <p class="text-muted-foreground text-sm">{{ number.label }}</p>
                     <p class="mt-1 text-2xl font-semibold tabular-nums">{{ number.value }}</p>
+                    <p v-if="number.note" class="text-xs text-amber-700 dark:text-amber-400">{{ number.note }}</p>
                 </CardContent>
             </Card>
         </div>
+
+        <Card class="gap-1 py-4">
+            <CardContent class="flex flex-wrap items-baseline gap-x-6 gap-y-2 px-4">
+                <p class="text-muted-foreground text-sm">Маици за EAM</p>
+                <p v-if="tshirtTotal === 0" class="text-muted-foreground text-sm">Уште нема запишани големини.</p>
+                <template v-else>
+                    <p v-for="[size, count] in tshirtSizes" :key="size" class="tabular-nums">
+                        <span class="text-muted-foreground text-sm">{{ size }}</span>
+                        <span class="ml-1.5 text-lg font-semibold">{{ count }}</span>
+                    </p>
+                    <p class="ml-auto text-sm tabular-nums">
+                        Вкупно <span class="font-semibold">{{ tshirtTotal }}</span>
+                    </p>
+                </template>
+            </CardContent>
+        </Card>
 
         <Card class="gap-0 py-0">
             <CardContent class="flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center">
@@ -92,6 +114,7 @@ const callNumbers = computed(() => [
                         <TableHead>Статус</TableHead>
                         <TableHead>Повик</TableHead>
                         <TableHead>Доаѓаат</TableHead>
+                        <TableHead>Лаптоп</TableHead>
                         <TableHead class="pr-4">Примено</TableHead>
                     </TableRow>
                 </TableHeader>
@@ -128,13 +151,16 @@ const callNumbers = computed(() => [
                         <TableCell class="whitespace-nowrap tabular-nums"
                             >{{ application.attending_count ?? 0 }} / {{ application.participants_count ?? 0 }}</TableCell
                         >
+                        <TableCell :class="application.brings_laptop === false ? 'text-amber-700 dark:text-amber-400' : 'text-muted-foreground'">{{
+                            application.brings_laptop === null ? '–' : application.brings_laptop ? 'Да' : 'Не'
+                        }}</TableCell>
                         <TableCell class="text-muted-foreground pr-4 whitespace-nowrap tabular-nums">{{
                             formatDateTime(application.created_at)
                         }}</TableCell>
                     </TableRow>
 
                     <TableRow v-if="competitionApplications.data.length === 0">
-                        <TableCell colspan="8" class="h-40 text-center">
+                        <TableCell colspan="9" class="h-40 text-center">
                             <div class="text-muted-foreground flex flex-col items-center gap-2">
                                 <Inbox class="size-6" />
                                 Нема пријави за овие филтри.

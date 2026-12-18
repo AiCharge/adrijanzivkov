@@ -53,6 +53,7 @@ class CompetitionApplication extends Model
             'status' => CompetitionApplicationStatus::class,
             'call_status' => CompetitionCallStatus::class,
             'called_at' => 'datetime',
+            'brings_laptop' => 'boolean',
         ];
     }
 }
