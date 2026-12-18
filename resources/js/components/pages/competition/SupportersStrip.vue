@@ -27,11 +27,11 @@ const supporters: Supporter[] = [
 
 const smallSupporters: SmallSupporter[] = [
     { name: 'ALPIN KOM', logo: '/images/supporters/alpinkom.webp', url: 'https://www.alpinkom.mk/' },
-    { name: 'Prime Class', logo: '/images/supporters/primeclass.webp', url: 'https://primeclass.mk' },
     { name: 'Амор', logo: '/images/supporters/amor.webp', url: 'https://www.facebook.com/restoranamor/' },
     { name: 'EAM T-Shirt Industry', logo: '/images/supporters/eam.webp', url: 'https://eam.mk/' },
     { name: 'Angels Boutique', logo: '/images/supporters/angels.webp', url: 'https://www.facebook.com/boutiqueangelskochani1/' },
     { name: 'Грга Транс', logo: '/images/supporters/grgatrans.webp', url: 'https://www.grga.mk/' },
+    { name: 'Prime Class', logo: '/images/supporters/primeclass.webp', url: 'https://primeclass.mk' },
 ];
 
 /** A main supporter's share of the row: two, three or four to a row, with a short last row centred. */
