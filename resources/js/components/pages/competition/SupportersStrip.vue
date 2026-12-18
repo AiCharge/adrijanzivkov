@@ -21,6 +21,7 @@ const supporters: Supporter[] = [
     { name: 'AutoWelt', logo: '/images/supporters/autowelt.webp', url: 'https://autowelt.mk' },
     { name: 'Jumis Luxury', logo: '/images/supporters/jumisluxury.webp', url: 'https://jumisluxury.mk' },
     { name: 'Колор Тим', logo: '/images/supporters/kolortim.webp' },
+    { name: 'Електро Анев', logo: '/images/supporters/elektroanev.webp', url: 'https://elektro-anev.com/en/' },
 ];
 
 const smallSupporters: SmallSupporter[] = [
