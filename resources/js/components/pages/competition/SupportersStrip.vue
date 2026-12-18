@@ -30,6 +30,7 @@ const smallSupporters: SmallSupporter[] = [
     { name: 'Амор', logo: '/images/supporters/amor.webp', url: 'https://www.facebook.com/restoranamor/' },
     { name: 'EAM T-Shirt Industry', logo: '/images/supporters/eam.webp', url: 'https://eam.mk/' },
     { name: 'Angels Boutique', logo: '/images/supporters/angels.webp', url: 'https://www.facebook.com/boutiqueangelskochani1/' },
+    { name: 'Грга Транс', logo: '/images/supporters/grgatrans.webp', url: 'https://www.grga.mk/' },
 ];
 
 /**
@@ -97,9 +98,9 @@ const phoneUrl = `tel:${phone.replaceAll(' ', '')}`;
             </div>
         </div>
 
-        <div v-if="smallSupporters.length" class="mx-auto mt-10 max-w-7xl px-5 sm:px-8">
+        <div v-if="smallSupporters.length" class="mx-auto mt-12 max-w-7xl px-5 sm:px-8">
             <p class="text-center font-mono text-[11px] tracking-[0.2em] text-white/55 uppercase">Ни помагаат и</p>
-            <ul class="mt-5 flex flex-wrap justify-center gap-4">
+            <ul class="mt-6 flex flex-wrap justify-center gap-4">
                 <li v-for="supporter in smallSupporters" :key="supporter.name">
                     <component
                         :is="supporter.url ? 'a' : 'div'"
@@ -107,13 +108,13 @@ const phoneUrl = `tel:${phone.replaceAll(' ', '')}`;
                         :target="supporter.url ? '_blank' : undefined"
                         :rel="supporter.url ? 'noopener' : undefined"
                         :aria-label="supporter.logo ? supporter.name : undefined"
-                        class="flex h-24 w-44 items-center justify-center rounded-2xl bg-white/[.04] px-5 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:ring-[#bef264]/50 sm:h-28 sm:w-52"
+                        class="flex h-28 w-40 items-center justify-center rounded-3xl bg-white/[.05] px-5 ring-1 ring-white/12 transition hover:-translate-y-1 hover:ring-[#bef264]/50 sm:h-32 sm:w-52 lg:h-36 lg:w-56 lg:px-7"
                     >
                         <img
                             v-if="supporter.logo"
                             :src="supporter.logo"
                             :alt="supporter.name"
-                            class="max-h-16 w-auto max-w-full object-contain"
+                            class="max-h-16 w-auto max-w-full object-contain sm:max-h-20 lg:max-h-24"
                             loading="lazy"
                         />
                         <span v-else class="text-center font-semibold text-white/70">{{ supporter.name }}</span>
