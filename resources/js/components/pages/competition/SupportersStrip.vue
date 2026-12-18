@@ -22,12 +22,14 @@ const supporters: Supporter[] = [
     { name: 'Jumis Luxury', logo: '/images/supporters/jumisluxury.webp', url: 'https://jumisluxury.mk' },
     { name: 'Колор Тим', logo: '/images/supporters/kolortim.webp', url: 'https://www.instagram.com/kolor_tim/' },
     { name: 'Електро Анев', logo: '/images/supporters/elektroanev.webp', url: 'https://elektro-anev.com/en/' },
+    { name: 'Бебеко', logo: '/images/supporters/bebeko.webp' },
 ];
 
 const smallSupporters: SmallSupporter[] = [
     { name: 'Prime Class', logo: '/images/supporters/primeclass.webp', url: 'https://primeclass.mk' },
     { name: 'Амор', logo: '/images/supporters/amor.webp', url: 'https://www.facebook.com/restoranamor/' },
     { name: 'EAM T-Shirt Industry', logo: '/images/supporters/eam.webp', url: 'https://eam.mk/' },
+    { name: 'Angels Boutique', logo: '/images/supporters/angels.webp', url: 'https://www.facebook.com/boutiqueangelskochani1/' },
 ];
 
 /**
