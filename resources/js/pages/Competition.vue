@@ -14,6 +14,7 @@ import HeroIdeaInput from '@/components/pages/competition/HeroIdeaInput.vue';
 import MentorsSoon from '@/components/pages/competition/MentorsSoon.vue';
 import OpenIdeas from '@/components/pages/competition/OpenIdeas.vue';
 import PitchMinutes from '@/components/pages/competition/PitchMinutes.vue';
+import PressCoverage from '@/components/pages/competition/PressCoverage.vue';
 import PrizePodium from '@/components/pages/competition/PrizePodium.vue';
 import SupportersStrip from '@/components/pages/competition/SupportersStrip.vue';
 import TeamUp from '@/components/pages/competition/TeamUp.vue';
@@ -320,6 +321,10 @@ onBeforeUnmount(() => {
 
         <section class="pt-20 lg:pt-32">
             <SupportersStrip />
+        </section>
+
+        <section class="pt-24 lg:pt-36">
+            <PressCoverage />
         </section>
 
         <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-40">
