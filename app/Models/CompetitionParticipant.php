@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\CompetitionParticipantFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+/** A member of a competition team, as confirmed on the call: the name for the accreditation, the year of birth and whether they come. */
+class CompetitionParticipant extends Model
+{
+    /** @use HasFactory<CompetitionParticipantFactory> */
+    use HasFactory;
+
+    protected $fillable = [
+        'position',
+        'submitted_name',
+        'name',
+        'birth_year',
+        'is_minor',
+        'is_attending',
+    ];
+
+    /**
+     * @return BelongsTo<CompetitionApplication, $this>
+     */
+    public function competitionApplication(): BelongsTo
+    {
+        return $this->belongsTo(CompetitionApplication::class);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'position' => 'integer',
+            'birth_year' => 'integer',
+            'is_minor' => 'boolean',
+            'is_attending' => 'boolean',
+        ];
+    }
+}

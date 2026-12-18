@@ -2,6 +2,26 @@ import type { StorySubmissionStatusOptionInterface } from '@/interfaces/story-su
 
 export type CompetitionApplicationStatusOptionInterface = StorySubmissionStatusOptionInterface;
 
+export type CompetitionCallStatusOptionInterface = StorySubmissionStatusOptionInterface;
+
+export interface CompetitionCallSummaryInterface {
+    teams: number;
+    called: number;
+    confirmed: number;
+    attending: number;
+    minors: number;
+}
+
+export interface CompetitionParticipantInterface {
+    id: number;
+    position: number;
+    submitted_name: string | null;
+    name: string;
+    birth_year: number | null;
+    is_minor: boolean | null;
+    is_attending: boolean | null;
+}
+
 export interface CompetitionApplicationInterface {
     id: number;
     idea: string;
@@ -11,6 +31,11 @@ export interface CompetitionApplicationInterface {
     email: string | null;
     school: string | null;
     status: string;
+    call_status: string;
+    called_at: string | null;
     notes: string | null;
     created_at: string;
+    participants?: CompetitionParticipantInterface[];
+    participants_count?: number;
+    attending_count?: number;
 }

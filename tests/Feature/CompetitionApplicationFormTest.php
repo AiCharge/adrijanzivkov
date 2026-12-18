@@ -63,6 +63,16 @@ it('stores an application as new', function () {
         ->status->toBe(CompetitionApplicationStatus::New);
 });
 
+it('lists every member for the call, in the order the team wrote them', function () {
+    $this->post(route('competition-applications.store'), validCompetitionApplication());
+
+    expect(CompetitionApplication::sole()->participants->map->only(['position', 'submitted_name', 'name'])->all())->toBe([
+        ['position' => 1, 'submitted_name' => 'Ана Петрова', 'name' => 'Ана Петрова'],
+        ['position' => 2, 'submitted_name' => 'Марко Марковски', 'name' => 'Марко Марковски'],
+        ['position' => 3, 'submitted_name' => 'Вера Илиева', 'name' => 'Вера Илиева'],
+    ]);
+});
+
 it('lets a team apply without an idea, to find one at the event', function () {
     $this->post(route('competition-applications.store'), validCompetitionApplication(['idea' => '']))
         ->assertSessionHasNoErrors();

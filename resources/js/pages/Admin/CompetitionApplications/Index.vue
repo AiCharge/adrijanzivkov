@@ -9,15 +9,23 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAdminFilters } from '@/composables/useAdminFilters';
 import type { PaginatedInterface } from '@/interfaces/paginated-interface';
-import type { CompetitionApplicationInterface, CompetitionApplicationStatusOptionInterface } from '@/interfaces/competition-application-interface';
+import type {
+    CompetitionApplicationInterface,
+    CompetitionApplicationStatusOptionInterface,
+    CompetitionCallStatusOptionInterface,
+    CompetitionCallSummaryInterface,
+} from '@/interfaces/competition-application-interface';
 import { formatDateTime } from '@/lib/formatters';
 import { Link, router } from '@inertiajs/vue3';
 import { Inbox, Search } from '@lucide/vue';
+import { computed } from 'vue';
 
 const props = defineProps<{
     competitionApplications: PaginatedInterface<CompetitionApplicationInterface>;
     statuses: CompetitionApplicationStatusOptionInterface[];
+    callStatuses: CompetitionCallStatusOptionInterface[];
     counts: Record<string, number>;
+    calls: CompetitionCallSummaryInterface;
     filters: { search: string; status: string };
 }>();
 
@@ -26,11 +34,32 @@ const filters = useAdminFilters(index().url, { ...props.filters });
 function statusOption(value: string): CompetitionApplicationStatusOptionInterface | undefined {
     return props.statuses.find((status) => status.value === value);
 }
+
+function callStatusOption(value: string): CompetitionCallStatusOptionInterface | undefined {
+    return props.callStatuses.find((status) => status.value === value);
+}
+
+/** How the calls to the accepted teams are going. */
+const callNumbers = computed(() => [
+    { label: 'Јавени тимови', value: `${props.calls.called} / ${props.calls.teams}` },
+    { label: 'Потврдени тимови', value: String(props.calls.confirmed) },
+    { label: 'Учесници што доаѓаат', value: String(props.calls.attending) },
+    { label: 'Под 18', value: String(props.calls.minors) },
+]);
 </script>
 
 <template>
     <div class="space-y-6">
         <PageHeader title="Пријави за натпревар" description="Тимовите пријавени за „Сподели идеја, изгради бизнис“." />
+
+        <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <Card v-for="number in callNumbers" :key="number.label" class="gap-1 py-4">
+                <CardContent class="px-4">
+                    <p class="text-muted-foreground text-sm">{{ number.label }}</p>
+                    <p class="mt-1 text-2xl font-semibold tabular-nums">{{ number.value }}</p>
+                </CardContent>
+            </Card>
+        </div>
 
         <Card class="gap-0 py-0">
             <CardContent class="flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center">
@@ -61,6 +90,8 @@ function statusOption(value: string): CompetitionApplicationStatusOptionInterfac
                         <TableHead>Телефон</TableHead>
                         <TableHead>Идеја</TableHead>
                         <TableHead>Статус</TableHead>
+                        <TableHead>Повик</TableHead>
+                        <TableHead>Доаѓаат</TableHead>
                         <TableHead class="pr-4">Примено</TableHead>
                     </TableRow>
                 </TableHeader>
@@ -77,7 +108,7 @@ function statusOption(value: string): CompetitionApplicationStatusOptionInterfac
                                 application.team_name
                             }}</Link>
                         </TableCell>
-                        <TableCell class="tabular-nums">{{ application.members.length }}</TableCell>
+                        <TableCell class="tabular-nums">{{ application.participants_count ?? application.members.length }}</TableCell>
                         <TableCell class="whitespace-nowrap tabular-nums">{{ application.phone }}</TableCell>
                         <TableCell class="text-muted-foreground max-w-md">
                             <p class="truncate" :title="application.idea">
@@ -89,13 +120,21 @@ function statusOption(value: string): CompetitionApplicationStatusOptionInterfac
                                 statusOption(application.status)?.label ?? application.status
                             }}</Badge>
                         </TableCell>
+                        <TableCell>
+                            <Badge :variant="callStatusOption(application.call_status)?.color ?? 'neutral'">{{
+                                callStatusOption(application.call_status)?.label ?? application.call_status
+                            }}</Badge>
+                        </TableCell>
+                        <TableCell class="whitespace-nowrap tabular-nums"
+                            >{{ application.attending_count ?? 0 }} / {{ application.participants_count ?? 0 }}</TableCell
+                        >
                         <TableCell class="text-muted-foreground pr-4 whitespace-nowrap tabular-nums">{{
                             formatDateTime(application.created_at)
                         }}</TableCell>
                     </TableRow>
 
                     <TableRow v-if="competitionApplications.data.length === 0">
-                        <TableCell colspan="6" class="h-40 text-center">
+                        <TableCell colspan="8" class="h-40 text-center">
                             <div class="text-muted-foreground flex flex-col items-center gap-2">
                                 <Inbox class="size-6" />
                                 Нема пријави за овие филтри.

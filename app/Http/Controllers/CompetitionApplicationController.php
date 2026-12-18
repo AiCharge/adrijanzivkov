@@ -28,10 +28,18 @@ class CompetitionApplicationController extends Controller
 
     public function store(StoreCompetitionApplicationRequest $request): RedirectResponse
     {
-        CompetitionApplication::create([
+        $application = CompetitionApplication::create([
             ...$request->safe()->except(['within_age', 'agreed']),
             'idea' => $request->validated('idea') ?? '',
         ]);
+
+        $application->participants()->createMany(
+            collect($request->validated('members'))->map(fn (string $name, int $index): array => [
+                'position' => $index + 1,
+                'submitted_name' => $name,
+                'name' => $name,
+            ])->all()
+        );
 
         return redirect()->route('competition-applications.create')
             ->with('success', 'Пријавата е примена.');
