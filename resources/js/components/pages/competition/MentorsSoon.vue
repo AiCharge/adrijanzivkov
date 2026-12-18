@@ -140,6 +140,11 @@ const groups: Group[] = [
                 title: 'COO at Microtica',
                 photo: '/images/competition/mentors/aleksandar-savov.webp',
             },
+            {
+                name: 'Димитар Бежановски',
+                title: 'Senior Software Engineer',
+                photo: '/images/competition/mentors/dimitar-bezhanovski.webp',
+            },
         ],
         seats: [
             { role: 'Ментор', note: 'цел ден до вашиот тим' },
