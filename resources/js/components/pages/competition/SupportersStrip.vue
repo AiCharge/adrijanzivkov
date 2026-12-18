@@ -17,7 +17,7 @@ const supporters: Supporter[] = [
     { name: 'Jumis Luxury', logo: '/images/supporters/jumisluxury.webp', url: 'https://jumisluxury.mk' },
     { name: 'Колор Тим', logo: '/images/supporters/kolortim.webp', url: 'https://www.instagram.com/kolor_tim/' },
     { name: 'Бебеко', logo: '/images/supporters/bebeko.webp', url: 'https://www.instagram.com/bebeko.mk/' },
-    { name: 'Aleks Stanovi', logo: '/images/supporters/aleksstanovi.webp' },
+    { name: 'Aleks Stanovi', logo: '/images/supporters/aleksstanovi.webp', url: 'https://aleks-stanovi.mk/' },
     { name: 'ALPIN KOM', logo: '/images/supporters/alpinkom.webp', url: 'https://www.alpinkom.mk/' },
     { name: 'Амор', logo: '/images/supporters/amor.webp', url: 'https://www.facebook.com/restoranamor/' },
     { name: 'EAM T-Shirt Industry', logo: '/images/supporters/eam.webp', url: 'https://eam.mk/' },
