@@ -15,6 +15,15 @@ Route::get('/', HomeController::class)->name('index');
 Route::get('/about', AboutController::class)->name('about');
 Route::resource('donation-needs', DonationNeedController::class)->only(['index', 'show']);
 Route::get('/news', [NewsController::class, 'index'])->name('news.index');
+
+// Two news addresses still said „fondacija“ after the titles became „Здружение“. The old addresses are shared on social media,
+// so they forward to the new ones. They come before the news route, which would otherwise answer them with a 404.
+Route::permanentRedirect(
+    '/news/fondacijata-adrijan-zivkov-so-veligdenska-akcija-xrana-podaroci-i-poddrska-za-semejstva-vo-potreba',
+    '/news/zdruzenieto-adrijan-zivkov-so-veligdenska-akcija-xrana-podaroci-i-poddrska-za-semejstva-vo-potreba',
+);
+Route::permanentRedirect('/news/so-srce-za-badnik-fondacija-adrijan-zivkov', '/news/so-srce-za-badnik-zdruzenie-adrijan-zivkov');
+
 Route::get('/news/{news:slug}', [NewsController::class, 'show'])->name('news.show');
 Route::get('/terms-of-use', [LegalController::class, 'terms'])->name('terms');
 Route::get('/privacy-policy', [LegalController::class, 'privacy'])->name('privacy');
