@@ -106,6 +106,11 @@ const groups: Group[] = [
         note: 'Цел ден до вашиот тим, од првата идеја до сцената.',
         people: [
             {
+                name: 'Игор Маџов',
+                title: 'Co-Founder & CIO at Finqup | President of Startup Macedonia',
+                photo: '/images/competition/mentors/igor-madzov.webp',
+            },
+            {
                 name: 'Дамјан Дано',
                 title: 'Founder of Aqtos',
                 photo: '/images/competition/mentors/damjan-dano.webp',
