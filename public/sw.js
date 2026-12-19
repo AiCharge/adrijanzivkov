@@ -1,9 +1,12 @@
 /*
  * Makes the site installable and keeps it usable on a weak connection.
- * Pages always come from the network first, so nothing goes stale; built files (their names change with
- * every build) and images are kept once seen. Forms, the admin and other sites are left alone.
+ * Pages always come from the network first, so nothing goes stale. Built files (their names change with every build)
+ * are kept once seen. Images are shown from the cache at once but checked again in the background, because an image
+ * can be replaced under the same name (a supporter's logo, a mentor's photo); kept forever, the old one would stay.
+ * Forms, the admin and other sites are left alone.
+ * Raise VERSION to throw away everything this worker has kept.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PAGES = `pages-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;
 
@@ -43,20 +46,27 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    if (url.pathname.startsWith('/build/') || url.pathname.startsWith('/images/') || url.pathname.startsWith('/icons/')) {
-        event.respondWith(
-            caches.match(request).then(
-                (cached) =>
-                    cached ||
-                    fetch(request).then((response) => {
-                        if (response.ok) {
-                            const copy = response.clone();
-                            caches.open(ASSETS).then((cache) => cache.put(request, copy));
-                        }
+    if (url.pathname.startsWith('/build/')) {
+        event.respondWith(caches.match(request).then((cached) => cached || fetchAndKeep(request)));
 
-                        return response;
-                    }),
-            ),
-        );
+        return;
+    }
+
+    if (url.pathname.startsWith('/images/') || url.pathname.startsWith('/icons/')) {
+        const fresh = fetchAndKeep(request);
+        event.waitUntil(fresh.catch(() => undefined));
+        event.respondWith(caches.match(request).then((cached) => cached || fresh));
     }
 });
+
+/** Fetches a file and keeps a copy of a good answer for the next visit. */
+function fetchAndKeep(request) {
+    return fetch(request).then((response) => {
+        if (response.ok) {
+            const copy = response.clone();
+            caches.open(ASSETS).then((cache) => cache.put(request, copy));
+        }
+
+        return response;
+    });
+}
