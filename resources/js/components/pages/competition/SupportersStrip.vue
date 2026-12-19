@@ -20,8 +20,8 @@ const supporters: Supporter[] = [
     { name: 'Aleks Stanovi', logo: '/images/supporters/aleksstanovi.webp', url: 'https://aleks-stanovi.mk/' },
     { name: 'ALPIN KOM', logo: '/images/supporters/alpinkom.webp', url: 'https://www.alpinkom.mk/' },
     { name: 'Амор', logo: '/images/supporters/amor.webp', url: 'https://www.facebook.com/restoranamor/' },
-    { name: 'EAM T-Shirt Industry', logo: '/images/supporters/eam.webp', url: 'https://eam.mk/' },
     { name: 'Грга Транс', logo: '/images/supporters/grgatrans.webp', url: 'https://www.grga.mk/' },
+    { name: 'EAM T-Shirt Industry', logo: '/images/supporters/eam.webp', url: 'https://eam.mk/' },
     { name: 'Angels Boutique', logo: '/images/supporters/angels.webp', url: 'https://www.facebook.com/boutiqueangelskochani1/' },
     { name: 'Prime Class', logo: '/images/supporters/primeclass.webp', url: 'https://primeclass.mk' },
 ];
