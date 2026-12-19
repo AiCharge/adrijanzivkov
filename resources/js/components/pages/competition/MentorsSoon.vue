@@ -5,6 +5,7 @@
  * Question-mark seats complete a group's last row where more people of that group are still being revealed.
  * The jury of five has no seats: its cards keep the same size as everyone's, but its second row starts after three people
  * (three and two), and on smaller screens the fifth card is centred under the others, so nobody is left alone on a row.
+ * A centred group (the mentors, since everyone is announced) keeps the same card size and centres a short last row instead.
  */
 interface Person {
     name: string;
@@ -24,6 +25,7 @@ interface Group {
     people: Person[];
     seats?: Seat[];
     threeAndTwo?: boolean;
+    centred?: boolean;
 }
 
 const groups: Group[] = [
@@ -151,11 +153,7 @@ const groups: Group[] = [
                 photo: '/images/competition/mentors/dimitar-bezhanovski.webp',
             },
         ],
-        seats: [
-            { role: 'Ментор', note: 'цел ден до вашиот тим' },
-            { role: 'Гостин', note: 'приказна што инспирира' },
-            { role: 'Ментор', note: 'го откриваме наскоро' },
-        ],
+        centred: true,
     },
 ];
 
@@ -186,10 +184,9 @@ function seatsFor(group: Group): Seat[] {
                     class="size-3.5"
                     aria-hidden="true"
                 >
-                    <rect x="5" y="11" width="14" height="10" rx="2" />
-                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>
-                Ги откриваме еден по еден
+                Сите се потврдени
             </p>
             <h2 v-reveal class="mt-5 max-w-3xl text-white">Големи имиња. <span class="text-[#bef264]">Еден ден со тебе.</span></h2>
             <p v-reveal="80" class="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
@@ -208,17 +205,19 @@ function seatsFor(group: Group): Seat[] {
                     <h3 class="mt-2 font-[Montserrat] text-2xl font-black text-white uppercase">{{ group.title }}</h3>
                     <p class="mt-2 text-sm leading-relaxed text-white/60">{{ group.note }}</p>
                 </div>
-                <ul class="grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-4 lg:grid-cols-4">
+                <ul :class="group.centred ? 'flex flex-wrap justify-center' : 'grid grid-cols-2 lg:grid-cols-4'" class="gap-3 sm:gap-5 lg:col-span-4">
                     <li
                         v-for="(person, index) in group.people"
                         :key="person.name"
                         v-reveal="index * 90"
                         :class="
-                            group.threeAndTwo && index === 3
-                                ? 'lg:col-start-1'
-                                : group.threeAndTwo && index === group.people.length - 1
-                                  ? 'col-span-2 mx-auto w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.625rem)] lg:col-span-1 lg:mx-0 lg:w-auto'
-                                  : ''
+                            group.centred
+                                ? 'w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)]'
+                                : group.threeAndTwo && index === 3
+                                  ? 'lg:col-start-1'
+                                  : group.threeAndTwo && index === group.people.length - 1
+                                    ? 'col-span-2 mx-auto w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.625rem)] lg:col-span-1 lg:mx-0 lg:w-auto'
+                                    : ''
                         "
                         class="relative overflow-hidden rounded-3xl bg-white/[.04] p-3 ring-1 ring-white/12 transition duration-500 hover:ring-[#bef264]/60 sm:p-4"
                     >

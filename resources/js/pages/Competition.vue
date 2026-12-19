@@ -10,6 +10,7 @@ import VenueSection from '@/components/pages/competition/VenueSection.vue';
 import DayTimeline from '@/components/pages/competition/DayTimeline.vue';
 import DeadlineCountdown from '@/components/pages/competition/DeadlineCountdown.vue';
 import FaqList from '@/components/pages/competition/FaqList.vue';
+import ForTheTeams from '@/components/pages/competition/ForTheTeams.vue';
 import HeroIdeaInput from '@/components/pages/competition/HeroIdeaInput.vue';
 import MentorsSoon from '@/components/pages/competition/MentorsSoon.vue';
 import OpenIdeas from '@/components/pages/competition/OpenIdeas.vue';
@@ -219,7 +220,8 @@ onBeforeUnmount(() => {
                         </span>
                     </h1>
                     <p class="rise mt-8 font-[Lora] text-[clamp(1.35rem,2.2vw,1.8rem)] leading-snug text-[#e7f6d5] italic" style="--delay: 600ms">
-                        Немаш идеја? Не ти треба. <span class="text-white/50">Дојди, ќе ја најдеме заедно.</span>
+                        <template v-if="isOpen"> Немаш идеја? Не ти треба. <span class="text-white/50">Дојди, ќе ја најдеме заедно.</span> </template>
+                        <template v-else> Тимовите се спремни. <span class="text-white/50">Идејата ја градиме заедно, цел ден.</span> </template>
                     </p>
 
                     <p class="rise mt-4 max-w-lg leading-relaxed text-white/60 sm:text-[17px]" style="--delay: 750ms">
@@ -327,7 +329,7 @@ onBeforeUnmount(() => {
             <PressCoverage />
         </section>
 
-        <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-40">
+        <section v-if="isOpen" class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-40">
             <WordReveal
                 class="max-w-4xl font-[Montserrat] text-[clamp(1.75rem,4.6vw,3.25rem)] leading-[1.12] font-light tracking-[-0.035em]"
                 strong-class="font-bold text-[#bef264]"
@@ -335,7 +337,7 @@ onBeforeUnmount(() => {
             />
         </section>
 
-        <section class="border-y border-white/10 bg-white/[.02]">
+        <section v-if="isOpen" class="border-y border-white/10 bg-white/[.02]">
             <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-32">
                 <OpenIdeas @start="start()" />
             </div>
@@ -366,9 +368,12 @@ onBeforeUnmount(() => {
         <section id="prijava" ref="formSection" class="scroll-mt-[-2rem]">
             <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-36">
                 <ApplicationForm v-if="isOpen" ref="form" :min-members="minMembers" :max-members="maxMembers" />
-                <p v-else class="max-w-2xl text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
-                    Пријавувањето е завршено. <span class="text-[#bef264]">Дојди на 22 декември и поддржи ги тимовите.</span>
-                </p>
+                <template v-else>
+                    <p class="max-w-2xl text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.035em]">
+                        Пријавувањето е завршено. <span class="text-[#bef264]">Дојди на 22 декември и поддржи ги тимовите.</span>
+                    </p>
+                    <ForTheTeams />
+                </template>
             </div>
         </section>
 

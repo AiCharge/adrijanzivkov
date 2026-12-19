@@ -1,11 +1,14 @@
 <script setup lang="ts">
-/** A running strip with the event's key facts, like the ticker under a live broadcast. */
+/**
+ * A running strip with the event's key facts, like the ticker under a live broadcast.
+ * It never counts teams or participants: how many applied stays private.
+ */
 const words = [
     'Сезона 01',
     'За Кочани',
     'За млади од цела Македонија',
-    '30 тимови',
-    '150 млади',
+    'Ментори цел ден',
+    'Жири',
     '1 сцена',
     '10 финалисти',
     '5.000 € награди',
