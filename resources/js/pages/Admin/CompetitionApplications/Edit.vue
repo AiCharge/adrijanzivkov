@@ -39,6 +39,7 @@ interface ParticipantRow {
     id: number | null;
     submitted_name: string | null;
     name: string;
+    email: string;
     birth_year: string;
     is_minor: Answer;
     is_attending: Answer;
@@ -80,6 +81,7 @@ const form = useForm({
         id: participant.id,
         submitted_name: participant.submitted_name,
         name: participant.name,
+        email: participant.email ?? '',
         birth_year: participant.birth_year === null ? '' : String(participant.birth_year),
         is_minor: toAnswer(participant.is_minor),
         is_attending: toAnswer(participant.is_attending),
@@ -116,6 +118,7 @@ function addParticipant(): void {
         id: null,
         submitted_name: null,
         name: '',
+        email: '',
         birth_year: '',
         is_minor: 'unknown',
         is_attending: 'unknown',
@@ -136,6 +139,7 @@ function submit(goToNext = false): void {
         participants: data.participants.map((row) => ({
             id: row.id,
             name: row.name,
+            email: row.email.trim() === '' ? null : row.email.trim(),
             birth_year: row.birth_year === '' ? null : Number(row.birth_year),
             is_minor: fromAnswer(row.is_minor),
             is_attending: fromAnswer(row.is_attending),
@@ -152,7 +156,7 @@ function submit(goToNext = false): void {
 }
 
 const message =
-    'Здраво! Од Здружение „Адријан Живков“: вашиот тим е прифатен на „Сподели идеја, изгради бизнис“. Вторник, 22.12, Амор, ул. Крижевска 15А, Кочани. Регистрација 10:30, почеток 11:00. Ве молиме пратете ни го целото име и презиме, годиштето и големината на маица (XS–XXL) на секој член, потврдете дали доаѓаат сите и дали ќе донесете барем еден лаптоп.';
+    'Здраво! Од Здружение „Адријан Живков“: вашиот тим е прифатен на „Сподели идеја, изгради бизнис“. Вторник, 22.12, Амор, ул. Крижевска 15А, Кочани. Регистрација 10:30, почеток 11:00. Ве молиме пратете ни го целото име и презиме, е-поштата, годиштето и големината на маица (XS–XXL) на секој член, потврдете дали доаѓаат сите и дали ќе донесете барем еден лаптоп.';
 
 const copied = ref(false);
 
@@ -175,7 +179,7 @@ const ask = [
     'Ако некој е 2001 годиште или постар, запиши го во белешките и кажи му дека ќе му се јавиме (натпреварот е до 24 години).',
     'Која големина на маица носи секој член (XS, S, M, L, XL, XXL)? Маицата ја добиваат на настанот.',
     '„Дали ќе донесете барем еден лаптоп? Ќе ви треба за да ја подготвите презентацијата.“ Доволен е еден по тим. Ако немаат, запиши „Не“, ќе најдеме решение.',
-    'Ако нема е-пошта, земи ја.',
+    'Земи ја е-поштата на секој член: на неа ќе му го пратиме сертификатот.',
     'Ако нешто се смени и некој не може да дојде, да ни се јави најдоцна до 21.12.',
 ];
 
@@ -257,7 +261,8 @@ const doubles = [
                 <CardHeader>
                     <CardTitle class="text-lg">2. Членови</CardTitle>
                     <CardDescription>
-                        За секој член: дали доаѓа, точното име на кирилица (со него ги печатиме акредитациите), годиштето и големината на маица.
+                        За секој член: дали доаѓа, точното име на кирилица (со него ги печатиме акредитациите), е-поштата (на неа го праќаме
+                        сертификатот), годиштето и големината на маица.
                     </CardDescription>
                 </CardHeader>
                 <CardContent class="space-y-4">
@@ -274,6 +279,18 @@ const doubles = [
                                 Се пријавил/а како: {{ row.submitted_name }}
                             </p>
                             <FieldError :errors="[errors[`participants.${position}.name`]]" />
+                        </Field>
+
+                        <Field :data-invalid="!!errors[`participants.${position}.email`]">
+                            <FieldLabel :for="`participant-${position}-email`">Е-пошта</FieldLabel>
+                            <Input
+                                :id="`participant-${position}-email`"
+                                v-model="row.email"
+                                type="email"
+                                class="h-11 text-base"
+                                :aria-invalid="!!errors[`participants.${position}.email`]"
+                            />
+                            <FieldError :errors="[errors[`participants.${position}.email`]]" />
                         </Field>
 
                         <div class="grid gap-4 sm:grid-cols-3">

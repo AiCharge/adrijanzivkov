@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** A member of a competition team, as confirmed on the call: the name for the accreditation, the year of birth, whether they come and their t-shirt size. */
+/** A member of a competition team, as confirmed on the call: the name for the accreditation, the e-mail for the certificate, the year of birth, whether they come and their t-shirt size. */
 class CompetitionParticipant extends Model
 {
     /** @use HasFactory<CompetitionParticipantFactory> */
@@ -18,6 +18,7 @@ class CompetitionParticipant extends Model
         'position',
         'submitted_name',
         'name',
+        'email',
         'birth_year',
         'is_minor',
         'is_attending',

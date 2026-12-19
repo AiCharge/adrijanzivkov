@@ -84,7 +84,7 @@ it('rejects an invalid status', function () {
     expect($application->fresh()->status)->toBe(CompetitionApplicationStatus::New);
 });
 
-it('saves the call: names, years, answers, sizes, the laptop and who is left out', function () {
+it('saves the call: names, e-mails, years, answers, sizes, the laptop and who is left out', function () {
     Date::setTestNow('2026-12-18 10:00:00');
     $application = CompetitionApplication::factory()->create(['status' => CompetitionApplicationStatus::Accepted, 'email' => null]);
     [$ana, $marko, $vera] = CompetitionParticipant::factory()->for($application)
@@ -99,9 +99,9 @@ it('saves the call: names, years, answers, sizes, the laptop and who is left out
             'brings_laptop' => true,
             'email' => 'tim@primer.com',
             'participants' => [
-                ['id' => $marko->id, 'name' => 'Марко Марковски', 'birth_year' => 2009, 'is_minor' => true, 'is_attending' => true, 'tshirt_size' => 'M'],
-                ['id' => $ana->id, 'name' => 'Ана Петрова', 'birth_year' => 2005, 'is_minor' => false, 'is_attending' => true, 'tshirt_size' => 'XS'],
-                ['id' => null, 'name' => 'Нов Член', 'birth_year' => null, 'is_minor' => null, 'is_attending' => null, 'tshirt_size' => null],
+                ['id' => $marko->id, 'name' => 'Марко Марковски', 'email' => 'marko@primer.com', 'birth_year' => 2009, 'is_minor' => true, 'is_attending' => true, 'tshirt_size' => 'M'],
+                ['id' => $ana->id, 'name' => 'Ана Петрова', 'email' => null, 'birth_year' => 2005, 'is_minor' => false, 'is_attending' => true, 'tshirt_size' => 'XS'],
+                ['id' => null, 'name' => 'Нов Член', 'email' => 'nov@primer.com', 'birth_year' => null, 'is_minor' => null, 'is_attending' => null, 'tshirt_size' => null],
             ],
         ])
         ->assertRedirect(route('admin.competition-applications.edit', $application))
@@ -112,11 +112,11 @@ it('saves the call: names, years, answers, sizes, the laptop and who is left out
         ->called_at->toDateTimeString()->toBe('2026-12-18 10:00:00')
         ->email->toBe('tim@primer.com')
         ->brings_laptop->toBeTrue()
-        ->and($application->participants()->get()->map->only(['position', 'name', 'birth_year', 'is_minor', 'is_attending', 'tshirt_size'])->all())
+        ->and($application->participants()->get()->map->only(['position', 'name', 'email', 'birth_year', 'is_minor', 'is_attending', 'tshirt_size'])->all())
         ->toBe([
-            ['position' => 1, 'name' => 'Марко Марковски', 'birth_year' => 2009, 'is_minor' => true, 'is_attending' => true, 'tshirt_size' => TshirtSize::M],
-            ['position' => 2, 'name' => 'Ана Петрова', 'birth_year' => 2005, 'is_minor' => false, 'is_attending' => true, 'tshirt_size' => TshirtSize::Xs],
-            ['position' => 3, 'name' => 'Нов Член', 'birth_year' => null, 'is_minor' => null, 'is_attending' => null, 'tshirt_size' => null],
+            ['position' => 1, 'name' => 'Марко Марковски', 'email' => 'marko@primer.com', 'birth_year' => 2009, 'is_minor' => true, 'is_attending' => true, 'tshirt_size' => TshirtSize::M],
+            ['position' => 2, 'name' => 'Ана Петрова', 'email' => null, 'birth_year' => 2005, 'is_minor' => false, 'is_attending' => true, 'tshirt_size' => TshirtSize::Xs],
+            ['position' => 3, 'name' => 'Нов Член', 'email' => 'nov@primer.com', 'birth_year' => null, 'is_minor' => null, 'is_attending' => null, 'tshirt_size' => null],
         ]);
 
     $this->assertModelMissing($vera);
@@ -162,16 +162,17 @@ it('refuses a member of another team', function () {
         ->and($other->fresh()->name)->toBe('Туѓ Член');
 });
 
-it('asks for a name, a real year of birth and a size from the list', function () {
+it('asks for a name, a real e-mail, a real year of birth and a size from the list', function () {
     $application = CompetitionApplication::factory()->create();
 
     $this->actingAs(User::factory()->create())
         ->put(route('admin.competition-applications.update', $application), [
             'status' => 'new',
-            'participants' => [['name' => '', 'birth_year' => 1985, 'tshirt_size' => 'XXXL']],
+            'participants' => [['name' => '', 'email' => 'not-an-email', 'birth_year' => 1985, 'tshirt_size' => 'XXXL']],
         ])
         ->assertSessionHasErrors([
             'participants.0.name' => 'Напишете име и презиме.',
+            'participants.0.email' => 'Проверете ја е-поштата.',
             'participants.0.birth_year' => 'Годиштето треба да е меѓу 1990 и 2020.',
             'participants.0.tshirt_size' => 'Изберете големина од листата.',
         ]);

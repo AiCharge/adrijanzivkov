@@ -25,6 +25,7 @@ export interface CompetitionParticipantInterface {
     position: number;
     submitted_name: string | null;
     name: string;
+    email: string | null;
     birth_year: number | null;
     is_minor: boolean | null;
     is_attending: boolean | null;

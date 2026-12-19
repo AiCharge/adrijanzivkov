@@ -92,7 +92,7 @@ class CompetitionApplicationController extends Controller
     /**
      * Saves the members in the order they were listed: changed rows are updated, new rows added and rows left out removed.
      *
-     * @param  list<array{id?: int|null, name: string, birth_year?: int|null, is_minor?: bool|null, is_attending?: bool|null, tshirt_size?: string|null}>  $participants
+     * @param  list<array{id?: int|null, name: string, email?: string|null, birth_year?: int|null, is_minor?: bool|null, is_attending?: bool|null, tshirt_size?: string|null}>  $participants
      */
     private function syncParticipants(CompetitionApplication $competitionApplication, array $participants): void
     {
@@ -100,6 +100,7 @@ class CompetitionApplicationController extends Controller
             $attributes = [
                 'position' => $index + 1,
                 'name' => $participant['name'],
+                'email' => $participant['email'] ?? null,
                 'birth_year' => $participant['birth_year'] ?? null,
                 'is_minor' => $participant['is_minor'] ?? null,
                 'is_attending' => $participant['is_attending'] ?? null,
